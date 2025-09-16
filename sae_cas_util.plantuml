@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Eleve_Professeurs as el
+
+actor Moderateurs as modo
+rectangle "Astuschool" {
+    usecase "Authentification" as auth
+    usecase "Gérer emploi du temps" as edt
+    usecase "Gérer les amis" as ami
+    usecase "Gérer ressources partagés" as res_perso
+    usecase "Accéder aux ressources partagés" as res_shared
+    usecase "Vérifier les ressources partagés " as verif_res
+    usecase "Gérer ses groupes de révisions" as grp_perso
+    usecase "Accéder à la carte des bibliothèques " as map
+
+}
+
+el --> auth
+el --> ami
+el --> edt
+el --> res_perso
+el --> res_shared
+el --> grp_perso
+el --> map
+
+
+
+modo --> verif_res
+modo --> auth
+
+@enduml
