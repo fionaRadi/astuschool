@@ -13,6 +13,7 @@ rectangle "Astuschool" {
     usecase "Gérer ses groupes de révisions" as grp_perso
     usecase "Accéder à la carte des bibliothèques " as map
 
+
 }
 
 el --> auth
@@ -22,8 +23,11 @@ el --> res_perso
 el --> res_shared
 el --> grp_perso
 el --> map
-
-
+res_perso .> verif_res : <<include>>
+auth .> res_perso : <<extend>>
+auth .> verif_res : <<extend>>
+auth .> grp_perso : <<extend>>
+auth .> ami : <<extend>>
 
 modo --> verif_res
 modo --> auth
