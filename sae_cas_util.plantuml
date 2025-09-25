@@ -28,6 +28,7 @@ auth .> res_perso : <<extend>>
 auth .> verif_res : <<extend>>
 auth .> grp_perso : <<extend>>
 auth .> ami : <<extend>>
+auth.> edt : <<extend>>
 
 modo --> verif_res
 modo --> auth
