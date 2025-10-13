@@ -1,0 +1,17 @@
+@startuml Connexion
+actor "Utilisateur" as C
+participant "Système d'Authentification" as S
+
+activate S
+
+    S -> C : DemanderConnexion()
+    C -> S : FournirIdentifiants()
+    alt Identifiant correct
+        S -> C : LancerApplication()
+    else Identifiant incorrect
+        S -> C : Erreur("Mot de passe incorrect")
+    else mot de passe oublié
+        S -> C : RéinitialisationMotDePasse()
+    end
+deactivate S
+@enduml

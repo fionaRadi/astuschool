@@ -1,0 +1,23 @@
+@startuml general
+actor "Utilisateur" as C
+participant "Système d'authentification" as S
+
+C -> S : LancementApp()
+activate S
+C -> S : <<CU>> Authentification
+alt Client non authentifié
+    alt A un compte
+        ref over C, S
+            Connexion
+        end ref
+    else Pas de compte
+        ref over C,S 
+            CréerCompte
+        end ref
+    end
+else Client authentifié
+    S -> C : LancerApplication()
+end
+
+deactivate S
+@enduml
