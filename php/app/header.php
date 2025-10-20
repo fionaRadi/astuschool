@@ -1,7 +1,7 @@
 <?php
     session_start();
     if(!isset($_SESSION["user_id"])){
-        header("Location: ../index.html");
+        header("Location: ../../index.html");
     }
     if (!isset($_SESSION["current_page"])) {
         $_SESSION["current_page"] = "dashboard";
