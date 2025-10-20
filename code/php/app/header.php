@@ -1,3 +1,13 @@
+<?php
+    session_start();
+    if(!isset($_SESSION["user_id"])){
+        header("Location: ../index.html");
+    }
+    if (!isset($_SESSION["current_page"])) {
+        $_SESSION["current_page"] = "dashboard";
+    }
+    require "config.php";
+    ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,12 +18,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <?php
-    session_start();
-    if (!isset($_SESSION["current_page"])) {
-        $_SESSION["current_page"] = "dashboard";
-    }
-    ?>
     <header>
         <img src="../../image/logo.png" alt="AstuSchool" width="70">
         <nav class = "desktop-menu">
