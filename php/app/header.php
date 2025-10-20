@@ -6,6 +6,9 @@
     if (!isset($_SESSION["current_page"])) {
         $_SESSION["current_page"] = "dashboard";
     }
+    if (isset($_GET["page"])){
+        $_SESSION["current_page"] = $_GET["page"];
+    }
     require "../config.php";
     ?>
 <!DOCTYPE html>
@@ -44,7 +47,7 @@
         </nav>
         <aside class="header-right">
             <i class="fa-regular fa-bell"></i>
-            <a href="profile.php">
+            <a href="profile.php?page=dashboard">
                 <img  src="../../image/profile.png" alt="Profil" class="profile-pic">
             </a>
         </aside>

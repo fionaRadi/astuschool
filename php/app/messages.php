@@ -1,5 +1,5 @@
-<?php $_SESSION["current_page"] = "messages";
-include 'header.php'; ?>
+<?php include 'header.php'; 
+$_SESSION["current_page"] = "messages";?>
 
 <h1>messages</h1>
 
