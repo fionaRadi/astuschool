@@ -5,9 +5,9 @@ session_start();
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
     $email = $_POST["email"];
-    $status = $_POST["status"];
+    $account_type = $_POST["account_type"];
 
-    $sql = "SELECT * FROM as_users WHERE email = ?";
+    $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$email]);
     $user = $stmt->fetch();
@@ -22,9 +22,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     else{
         $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 
-        $sql = "INSERT INTO as_users (username, email, password, status) VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO as_utilisateur (username, email, password, account_type) VALUES (?, ?, ?, ?)";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$username, $email, $password, $status]);
+        $stmt->execute([$username, $email, $password, $account_type]);
 
         $_SESSION["succes"] = "Compte créé avec succès !";
         header("Location: login.php");

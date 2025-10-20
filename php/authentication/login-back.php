@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
     $password = $_POST["password"];
 
-    $sql = "SELECT * FROM as_users WHERE email = ?";
+    $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$email]);
     $user = $stmt->fetch();
@@ -15,8 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $_SESSION["user_id"] = $user["email"];
         $_SESSION["username"] = $user["username"];
-        $_SESSION["status"] = $user["status"];
-        if($_SESSION["status"]=="moderateur"){
+        $_SESSION["account_type"] = $user["account_type"];
+        if($_SESSION["account_type"]=="admin"){
             header("Location: ../modoapp/dashboard.php");
         }
         else{

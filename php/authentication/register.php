@@ -34,8 +34,8 @@ session_start();
                     <option value="Universite">Université</option>
                 </select>
                 <section class="radio-register">
-                    <label><input type="radio" name="status" value="eleve" required> Élève</label>
-                    <label><input type="radio" name="status" value="professeur" required> Professeur</label>
+                    <label><input type="radio" name="account_type" value="eleve" required> Élève</label>
+                    <label><input type="radio" name="account_type" value="professeur" required> Professeur</label>
                 </section>
                 <button class="btn btn-primary" type="submit">Créer un compte</button>
                 <button class="btn btn-secondary" onclick="location.href='login.php'">Se connecter</button>

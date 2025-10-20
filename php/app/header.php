@@ -6,7 +6,7 @@
     if (!isset($_SESSION["current_page"])) {
         $_SESSION["current_page"] = "dashboard";
     }
-    require "config.php";
+    require "../config.php";
     ?>
 <!DOCTYPE html>
 <html lang="fr">

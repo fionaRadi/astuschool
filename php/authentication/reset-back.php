@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
     else{
         $newPassword = password_hash($_POST["password"], PASSWORD_DEFAULT);
-        $sql = "UPDATE as_users SET password = ? WHERE email = ?";
+        $sql = "UPDATE as_utilisateur SET password = ? WHERE email = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$newPassword, $email]);
 
