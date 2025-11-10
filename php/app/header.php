@@ -1,5 +1,7 @@
 <?php
     session_start();
+    error_reporting(E_ALL);
+    ini_set("display_errors", 1);
     if(!isset($_SESSION["user_id"])){
         header("Location: ../../index.html");
     }
@@ -9,7 +11,7 @@
     if (isset($_GET["page"])){
         $_SESSION["current_page"] = $_GET["page"];
     }
-    require "../config.php";
+    require_once "../pdo.php";
     ?>
 <!DOCTYPE html>
 <html lang="fr">
