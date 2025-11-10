@@ -45,7 +45,7 @@ DROP TABLE IF EXISTS `as_appartient_groupe`;
 CREATE TABLE IF NOT EXISTS `as_appartient_groupe` (
   `id_user` int DEFAULT NULL,
   `id_group` int DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
