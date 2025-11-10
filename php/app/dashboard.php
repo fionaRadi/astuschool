@@ -17,28 +17,25 @@
 
         <section class="Carte-Accueil">
             <h2>Cartes</h2>
-            <div id="map">
-                <script>
-                    function initMap() {
-                        var location = { lat: 48.8566, lng: 2.3522 };
 
-                        var map = new google.maps.Map(document.getElementById("map"), {
-                            zoom: 12,
-                            center: location,
-                        });
+            <div id="map"></div>
+            <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-                        new google.maps.Marker({
-                            position: location,
-                            map: map,
-                            title: "Paris",
-                        });
-                    }
-                </script>
-                
-                <script async defer
-                    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA5mxJVm3ma5PAx63CQKVu4R1KOVMu8pIw&callback=initMap">
-                </script>
-            </div>
+            <script>
+                const map = L.map('map').setView([45.7640, 4.8357], 13);
+
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                const markers = <?php echo json_encode($markers); ?>;
+
+                markers.forEach(m => {
+                    L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name);
+                });
+            </script>
         </section>
 </section>
 </main>
