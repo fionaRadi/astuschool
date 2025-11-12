@@ -17,7 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["username"] = $user["username"];
         $_SESSION["account_type"] = $user["account_type"];
         if($_SESSION["account_type"]=="admin"){
-            header("Location: ../modoapp/dashboard.php");
+            header("Location: ../app/dashboard_admin.php");
         }
         else{
             header("Location: ../app/dashboard.php");

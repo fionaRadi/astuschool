@@ -25,6 +25,7 @@
                 <i class="fa-solid fa-paper-plane"></i>
                 <span>Messages</span>
             </a>
+             <a href="../logout.php" class="deco">Déconnexion</a>
         </nav>
     </footer>
 </body>

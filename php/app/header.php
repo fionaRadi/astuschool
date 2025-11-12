@@ -44,7 +44,9 @@
                     else{echo'';} ?>">
                 <span>Messages</span>
             </a>
+            <a href="../logout.php" class="deco">Déconnexion</a>
         </nav>
+        
         <aside class="header-right">
             <i class="fa-regular fa-bell"></i>
             <a href="profile.php?page=dashboard">
