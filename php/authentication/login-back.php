@@ -15,7 +15,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["email"] = $user["email"];
         $_SESSION["username"] = $user["username"];
         $_SESSION["account_type"] = $user["account_type"];
-        $_SESSION["user_id"] = $db->getUserIdByEmail($_SESSION["email"]);//a modif getUserByEmail
+        var_dump($db->getUserByEmail($_SESSION["email"]));
+        $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["id_user"];
         if($_SESSION["account_type"]=="admin"){
             header("Location: ../modoapp/dashboard.php");
         }

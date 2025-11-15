@@ -13,15 +13,25 @@ main {
   margin-top: 5em;
 }
 
-.container {
+
+.container,
+.profil-container {
   background: white;
-  padding: 30px;
   border-radius: 12px;
-  width: 320px;
   text-align: center;
 }
 
-button{
+.container {
+  width: 320px;
+  padding: 30px;
+}
+
+.profil-container {
+  width: 90%;
+  padding: 5%;
+}
+
+button {
   width: 100%;
   padding: 12px;
   margin-top: 15px;
@@ -182,6 +192,16 @@ header {
 }
 
 .profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.profile-pic-header {
   width: 35px;
   height: 35px;
   border-radius: 50%;
@@ -191,8 +211,56 @@ header {
   transition: all 0.2s;
 }
 
-.profile-pic:hover {
+.profile-pic-header:hover {
   transform: scale(1.05);
+}
+
+.profil-container-info {
+  width: 90%;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.profil-container-image-section {
+  background-color: #4a90e2;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: white;
+}
+
+.profil-container-info p {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profil-container-image-section i {
+  font-size: 20px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 15px 0;
+  margin: -20px auto 20px;
+  width: 90%;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.stat-item {
+  text-align: center;
 }
 
 

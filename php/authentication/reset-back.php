@@ -6,11 +6,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
     if ($_POST["password"]!=$_POST["confirm_password"]) {
         $_SESSION["error"] = "Les deux mot de passe sont different *";
+        $_SESSION["email"] = $email;
         header("Location: reset.php");
     }
     else{
         $db = new Mypdo();
-        $result = $db->resetPassword($_POST["password"]);
+        $result = $db->resetPassword($email, $_POST["password"]);
         if ($result->rowCount() > 0) {
             $_SESSION["succes"] = "Mot de passe réinitialisé avec succès !";
             header("Location: login.php");

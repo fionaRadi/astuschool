@@ -31,8 +31,8 @@ session_start();
                 <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe *" required>
 
                 <section class="radio-register">
-                    <label><input type="radio" name="account_type" value="eleve" <?php if(($_SESSION["account_type"]=="eleve")){echo "selected";}?> required> Élève</label>
-                    <label><input type="radio" name="account_type" value="professeur" <?php if(($_SESSION["account_type"]=="professeur")){echo "selected";}?> required> Professeur</label>
+                    <label><input type="radio" name="account_type" value="eleve" <?php if(isset($_SESSION["account_type"]) && ($_SESSION["account_type"]=="eleve")){echo "checked";}?> required> Élève</label>
+                    <label><input type="radio" name="account_type" value="professeur" <?php if(isset($_SESSION["account_type"]) && ($_SESSION["account_type"]=="professeur")){echo "checked";}?> required> Professeur</label>
                 </section>
                 <button class="btn btn-primary" type="submit">Créer un compte</button>
                 <button class="btn btn-secondary" onclick="location.href='login.php'">Se connecter</button>
@@ -41,3 +41,8 @@ session_start();
     </main>
 </body>
 </html>
+<?php
+unset($_SESSION["email"]);
+unset($_SESSION["username"]);
+unset($_SESSION["account_type"]);
+?>
