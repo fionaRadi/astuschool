@@ -11,7 +11,7 @@ session_start();
 </head>
 <body>
     <main>
-        <section class="container">
+        <section class="autentication-container">
             <h1>Créer un compte</h1>
             <?php
                 if(isset($_SESSION["error"])){
@@ -20,22 +20,19 @@ session_start();
                     <?php
                     unset($_SESSION["error"]);
                 }
+                if(isset($_SESSION["account_type"])){
+                    var_dump($_SESSION["account_type"]);
+                }
             ?>
             <form id="registerForm" action="register-back.php" method="POST">
-                <input type="email" name="email" placeholder="Email *" required>
-                <input type="text" name="username" placeholder="Identifiant *" required>
+                <input type="email" name="email" placeholder="Email *" <?php if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?> required>
+                <input type="text" name="username" placeholder="Identifiant *" <?php if(!empty($_SESSION["username"])){echo "value=".$_SESSION["username"];} ?> required>
                 <input type="password" name="password" placeholder="Mot de passe *" required>
                 <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe *" required>
 
-                <select name="etablissement" required>
-                    <option value="">Établissement *</option>
-                    <option value="Lycee">Lycée</option>
-                    <option value="College">Collège</option>
-                    <option value="Universite">Université</option>
-                </select>
                 <section class="radio-register">
-                    <label><input type="radio" name="account_type" value="eleve" required> Élève</label>
-                    <label><input type="radio" name="account_type" value="professeur" required> Professeur</label>
+                    <label><input type="radio" name="account_type" value="eleve" <?php if(isset($_SESSION["account_type"]) && ($_SESSION["account_type"]=="eleve")){echo "checked";}?> required> Élève</label>
+                    <label><input type="radio" name="account_type" value="professeur" <?php if(isset($_SESSION["account_type"]) && ($_SESSION["account_type"]=="professeur")){echo "checked";}?> required> Professeur</label>
                 </section>
                 <button class="btn btn-primary" type="submit">Créer un compte</button>
                 <button class="btn btn-secondary" onclick="location.href='login.php'">Se connecter</button>
@@ -44,3 +41,8 @@ session_start();
     </main>
 </body>
 </html>
+<?php
+unset($_SESSION["email"]);
+unset($_SESSION["username"]);
+unset($_SESSION["account_type"]);
+?>

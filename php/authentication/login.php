@@ -11,7 +11,7 @@ session_start();
 </head>
 <body>
     <main>
-        <section class="container">
+        <section class="autentication-container">
             <h1>Connexion</h1>
             <form id="loginForm" action="login-back.php" method="POST">
                 <?php

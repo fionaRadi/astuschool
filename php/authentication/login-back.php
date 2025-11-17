@@ -1,21 +1,22 @@
 <?php
-require '../config.php';
+require_once '../pdo.php';
 session_start();
+
+error_reporting(E_ALL);
+ini_set("display_errors", 1);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
     $password = $_POST["password"];
-
-    $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$email]);
-    $user = $stmt->fetch();
+    $db = new Mypdo();
+    $user = $db->getUserByEmail($email);
 
     if ($user && password_verify($password, $user["password"])) {
-
-        $_SESSION["user_id"] = $user["email"];
+        $_SESSION["email"] = $user["email"];
         $_SESSION["username"] = $user["username"];
         $_SESSION["account_type"] = $user["account_type"];
+        var_dump($db->getUserByEmail($_SESSION["email"]));
+        $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["id_user"];
         if($_SESSION["account_type"]=="admin"){
             header("Location: ../app/dashboard_admin.php");
         }
