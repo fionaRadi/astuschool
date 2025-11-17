@@ -5,7 +5,7 @@ class Mypdo
     public function __construct()
     {
         try {
-            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool", "root","");
             //$this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
@@ -56,10 +56,16 @@ class Mypdo
         return 15; //renvoi le nombre de doc partager
     }
 
+
     function getCoordonnees($bddLink){
         $sql = "SELECT longitude, latitude FROM as_bibliotheque";
         $res = $bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    function getBddLink(){
+        return $this->bddLink;
     }
 
 }
