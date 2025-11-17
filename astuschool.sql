@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1:3306
--- Généré le : lun. 10 nov. 2025 à 13:35
--- Version du serveur : 9.1.0
--- Version de PHP : 8.3.14
+-- Hôte : localhost
+-- Généré le : lun. 17 nov. 2025 à 15:47
+-- Version du serveur : 10.3.39-MariaDB
+-- Version de PHP : 8.2.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `astuschool`
+-- Base de données : `p2410537`
 --
 
 -- --------------------------------------------------------
@@ -27,13 +27,10 @@ SET time_zone = "+00:00";
 -- Structure de la table `as_amitie`
 --
 
-DROP TABLE IF EXISTS `as_amitie`;
-CREATE TABLE IF NOT EXISTS `as_amitie` (
-  `id_user1` int NOT NULL,
-  `id_user2` int NOT NULL,
-  PRIMARY KEY (`id_user1`,`id_user2`),
-  KEY `id_user2` (`id_user2`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_amitie` (
+  `id_user1` int(11) NOT NULL,
+  `id_user2` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -41,11 +38,10 @@ CREATE TABLE IF NOT EXISTS `as_amitie` (
 -- Structure de la table `as_appartient_groupe`
 --
 
-DROP TABLE IF EXISTS `as_appartient_groupe`;
-CREATE TABLE IF NOT EXISTS `as_appartient_groupe` (
-  `id_user` int DEFAULT NULL,
-  `id_group` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_appartient_groupe` (
+  `id_user` int(11) DEFAULT NULL,
+  `id_group` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -53,14 +49,11 @@ CREATE TABLE IF NOT EXISTS `as_appartient_groupe` (
 -- Structure de la table `as_a_consulte`
 --
 
-DROP TABLE IF EXISTS `as_a_consulte`;
-CREATE TABLE IF NOT EXISTS `as_a_consulte` (
-  `id_user` int NOT NULL,
-  `id_doc` int NOT NULL,
-  `date_consult` date NOT NULL,
-  PRIMARY KEY (`id_user`,`id_doc`),
-  KEY `id_doc` (`id_doc`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_a_consulte` (
+  `id_user` int(11) NOT NULL,
+  `id_doc` int(11) NOT NULL,
+  `date_consult` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -68,14 +61,32 @@ CREATE TABLE IF NOT EXISTS `as_a_consulte` (
 -- Structure de la table `as_a_planifie`
 --
 
-DROP TABLE IF EXISTS `as_a_planifie`;
-CREATE TABLE IF NOT EXISTS `as_a_planifie` (
-  `id_slot` int NOT NULL,
-  `id_user` int NOT NULL,
-  `slot_name` varchar(100) NOT NULL,
-  PRIMARY KEY (`id_slot`,`id_user`),
-  KEY `id_user` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_a_planifie` (
+  `id_slot` int(11) NOT NULL,
+  `id_user` int(11) NOT NULL,
+  `slot_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_bibliotheque`
+--
+
+CREATE TABLE `as_bibliotheque` (
+  `id_biblio` int(11) NOT NULL,
+  `nom` varchar(255) DEFAULT NULL,
+  `adresse` varchar(255) DEFAULT NULL,
+  `latitude` double(10,6) NOT NULL,
+  `longitude` double(10,6) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Déchargement des données de la table `as_bibliotheque`
+--
+
+INSERT INTO `as_bibliotheque` (`id_biblio`, `nom`, `adresse`, `latitude`, `longitude`) VALUES
+(1, 'BU Sciences Doua', '20 avenue Gaston Berger, BP 72215, 69622 Villeurbanne Cedex', 45.781970, 4.870480);
 
 -- --------------------------------------------------------
 
@@ -83,15 +94,13 @@ CREATE TABLE IF NOT EXISTS `as_a_planifie` (
 -- Structure de la table `as_creneau`
 --
 
-DROP TABLE IF EXISTS `as_creneau`;
-CREATE TABLE IF NOT EXISTS `as_creneau` (
-  `id_slot` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_creneau` (
+  `id_slot` int(11) NOT NULL,
   `place` varchar(100) NOT NULL,
   `day` date NOT NULL,
   `hour` varchar(10) NOT NULL,
-  `type` varchar(20) NOT NULL,
-  PRIMARY KEY (`id_slot`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `type` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -99,17 +108,15 @@ CREATE TABLE IF NOT EXISTS `as_creneau` (
 -- Structure de la table `as_doc`
 --
 
-DROP TABLE IF EXISTS `as_doc`;
-CREATE TABLE IF NOT EXISTS `as_doc` (
-  `id_doc` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_doc` (
+  `id_doc` int(11) NOT NULL,
   `doc_name` varchar(50) NOT NULL,
   `doc_content` varchar(500) NOT NULL,
-  `author` int NOT NULL,
+  `author` int(11) NOT NULL,
   `study_lvl` varchar(50) NOT NULL,
   `subject` varchar(100) NOT NULL,
-  `date_doc` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id_doc`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `date_doc` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -117,11 +124,9 @@ CREATE TABLE IF NOT EXISTS `as_doc` (
 -- Structure de la table `as_edt`
 --
 
-DROP TABLE IF EXISTS `as_edt`;
-CREATE TABLE IF NOT EXISTS `as_edt` (
-  `id_sched` int NOT NULL AUTO_INCREMENT,
-  PRIMARY KEY (`id_sched`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_edt` (
+  `id_sched` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -129,12 +134,10 @@ CREATE TABLE IF NOT EXISTS `as_edt` (
 -- Structure de la table `as_groupe_revision`
 --
 
-DROP TABLE IF EXISTS `as_groupe_revision`;
-CREATE TABLE IF NOT EXISTS `as_groupe_revision` (
-  `id_group` int NOT NULL AUTO_INCREMENT,
-  `group_name` varchar(100) NOT NULL,
-  PRIMARY KEY (`id_group`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_groupe_revision` (
+  `id_group` int(11) NOT NULL,
+  `group_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -142,15 +145,13 @@ CREATE TABLE IF NOT EXISTS `as_groupe_revision` (
 -- Structure de la table `as_message`
 --
 
-DROP TABLE IF EXISTS `as_message`;
-CREATE TABLE IF NOT EXISTS `as_message` (
-  `msg_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_message` (
+  `msg_id` int(11) NOT NULL,
   `msg_content` varchar(200) NOT NULL,
-  `id_author` int DEFAULT NULL,
-  `msg_vu` int NOT NULL,
-  `date_message` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`msg_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `id_author` int(11) DEFAULT NULL,
+  `msg_vu` int(11) NOT NULL,
+  `date_message` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -158,17 +159,13 @@ CREATE TABLE IF NOT EXISTS `as_message` (
 -- Structure de la table `as_utilisateur`
 --
 
-DROP TABLE IF EXISTS `as_utilisateur`;
-CREATE TABLE IF NOT EXISTS `as_utilisateur` (
-  `id_user` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_utilisateur` (
+  `id_user` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
-  `account_type` varchar(50) NOT NULL,
-  PRIMARY KEY (`id_user`),
-  UNIQUE KEY `email` (`email`),
-  UNIQUE KEY `pseudo` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+  `account_type` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_utilisateur`
@@ -176,6 +173,121 @@ CREATE TABLE IF NOT EXISTS `as_utilisateur` (
 
 INSERT INTO `as_utilisateur` (`id_user`, `email`, `username`, `password`, `account_type`) VALUES
 (1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin');
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `as_amitie`
+--
+ALTER TABLE `as_amitie`
+  ADD PRIMARY KEY (`id_user1`,`id_user2`),
+  ADD KEY `id_user2` (`id_user2`);
+
+--
+-- Index pour la table `as_a_consulte`
+--
+ALTER TABLE `as_a_consulte`
+  ADD PRIMARY KEY (`id_user`,`id_doc`),
+  ADD KEY `id_doc` (`id_doc`);
+
+--
+-- Index pour la table `as_a_planifie`
+--
+ALTER TABLE `as_a_planifie`
+  ADD PRIMARY KEY (`id_slot`,`id_user`),
+  ADD KEY `id_user` (`id_user`);
+
+--
+-- Index pour la table `as_bibliotheque`
+--
+ALTER TABLE `as_bibliotheque`
+  ADD PRIMARY KEY (`id_biblio`);
+
+--
+-- Index pour la table `as_creneau`
+--
+ALTER TABLE `as_creneau`
+  ADD PRIMARY KEY (`id_slot`);
+
+--
+-- Index pour la table `as_doc`
+--
+ALTER TABLE `as_doc`
+  ADD PRIMARY KEY (`id_doc`);
+
+--
+-- Index pour la table `as_edt`
+--
+ALTER TABLE `as_edt`
+  ADD PRIMARY KEY (`id_sched`);
+
+--
+-- Index pour la table `as_groupe_revision`
+--
+ALTER TABLE `as_groupe_revision`
+  ADD PRIMARY KEY (`id_group`);
+
+--
+-- Index pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  ADD PRIMARY KEY (`msg_id`);
+
+--
+-- Index pour la table `as_utilisateur`
+--
+ALTER TABLE `as_utilisateur`
+  ADD PRIMARY KEY (`id_user`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `pseudo` (`username`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `as_bibliotheque`
+--
+ALTER TABLE `as_bibliotheque`
+  MODIFY `id_biblio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT pour la table `as_creneau`
+--
+ALTER TABLE `as_creneau`
+  MODIFY `id_slot` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_doc`
+--
+ALTER TABLE `as_doc`
+  MODIFY `id_doc` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_edt`
+--
+ALTER TABLE `as_edt`
+  MODIFY `id_sched` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_groupe_revision`
+--
+ALTER TABLE `as_groupe_revision`
+  MODIFY `id_group` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_utilisateur`
+--
+ALTER TABLE `as_utilisateur`
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Contraintes pour les tables déchargées

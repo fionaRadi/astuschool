@@ -24,6 +24,7 @@
 </head>
 <body>
     <header>
+        guygFUEYZGYU
         <img src="../../image/logo.png" alt="AstuSchool" width="70">
         <nav class = "desktop-menu">
             <a href="dashboard.php?page=dashboard" class="<?php 
@@ -48,13 +49,16 @@
             </a>
             <a href="../logout.php" class="deco">Déconnexion</a>
         </nav>
-        
+        CCCCCCCCCCCCC
         <aside class="header-right">
             <i class="fa-regular fa-bell"></i>
             <a href="profil.php?page=dashboard">
                 <img  src="../../image/<?php $db = new Mypdo();
-                    echo $db-> getImageByUserId($_SESSION["user_id"]);?>" alt="Profil" class="profile-pic-header">
+                    echo $db-> getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic-header">
             </a>
         </aside>
+        UIQHLUGHIULQ
     </header>
+    BBBBBBBBBBBBBB
     <main>
+AAAAAAAAAAAAAAAA

@@ -1,13 +1,8 @@
 <?php include_once 'header.php'; 
-include_once '../pdo.php';
+
 
 $markers = [["lat" => 48.8566, "lng" => 2.3522, "name" => "Paris"], ["lat" => 43.2965, "lng" => 5.3698, "name" => "Marseille"]];
-$db = new Mypdo() ;
-$bibliotheques = $db->getCoordonnees();
 
-foreach($bibliotheques as $bibli){
-    $markers += ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]] ;
-}
 ?>
 
 
