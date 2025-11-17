@@ -11,7 +11,7 @@ session_start();
 </head>
 <body>
     <main>
-        <section class="container">
+        <section class="autentication-container">
             <h1>Réinitialisation du mot de passe</h1>
             <?php
                 if(isset($_SESSION["error"])){
