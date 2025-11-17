@@ -36,23 +36,28 @@ class Mypdo
         return $stmt;
     }
 
-    function changeUserName($UserId, $username){
-        //change le pseudo de l'utilisateur a partir de l'user ID
+    function changeUserName($userId, $username){
+        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET username = ? WHERE ? = id_user");
+        $res->execute([$username, $userId]);
+        return $res;
     }
 
-    function changeUserEmail($UserId, $email){
-        //change le mail de l'utilisateur a partir de l'user ID
+    function changeUserEmail($userId, $email){
+        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET email = ? WHERE ? = id_user");
+        $res->execute([$email, $userId]);
+        return $res;
+
     }
 
-    function getImageByUserId($UserId){
+    function getImageByUserId($userId){
         return "profil.png"; //renvoi le nom de la photo de profil
     }
 
-    function getNbConnectionByUserId($UserId){
+    function getNbConnectionByUserId($userId){
         return 127; //renvoi le nombre de connexions
     }
 
-    function getNbSharedDocumentsByUserId($UserId){
+    function getNbSharedDocumentsByUserId($userId){
         return 15; //renvoi le nombre de doc partager
     }
 
