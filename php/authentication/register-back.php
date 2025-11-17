@@ -1,15 +1,13 @@
 <?php
 session_start();
 require_once '../pdo.php';
-echo "connexion bdd";
+
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
-echo "connexion bdd";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST["username"];
     $email = $_POST["email"];
     $account_type = $_POST["account_type"];
-    echo "connexion bdd";
     $db = new Mypdo();
     $user = $db->getUserByEmail($email);
     if($user){
