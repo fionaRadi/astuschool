@@ -56,5 +56,11 @@ class Mypdo
         return 15; //renvoi le nombre de doc partager
     }
 
+    function getCoordonnees($bddLink){
+        $sql = "SELECT longitude, latitude FROM as_bibliotheque";
+        $res = $bddLink->query($sql);
+        return $res->fetchAll(PDO::FETCH_ASSOC);
+    }
+
 }
 ?>
