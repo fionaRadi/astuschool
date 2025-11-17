@@ -147,6 +147,8 @@ CREATE TABLE IF NOT EXISTS `as_message` (
   `msg_id` int NOT NULL AUTO_INCREMENT,
   `msg_content` varchar(200) NOT NULL,
   `id_author` int DEFAULT NULL,
+  `msg_vu` int NOT NULL,
+  `date_message` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`msg_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
