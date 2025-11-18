@@ -9,55 +9,33 @@ $startWeek = date('N', $firstDay);
 
 $db = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
 
+
 // Récupération des événements
-$req = $db->query("SELECT * FROM events WHERE MONTH(event_date)='$month' AND YEAR(event_date)='$year'");
+$req = $db->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
 $events = $req->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 
-<title>Calendrier</title>
+Emploi du temps
+Organisez vos cours et groupes de révision
 
 
 
-<div>
-<h2><?= date('F Y') ?></h2>
+<div class="panel">
 
-<div class="table">
+    <div class="calendar-header">
+        <button id="prev-month">←</button>
+        <h2 id="month-year"></h2>
+        <button id="next-month">→</button>
+    </div>
 
-    <!-- Noms des jours -->
-    <div>Lundi</div><div>Mardi</div><div>Mercredi</div>
-    <div>Jeudi</div><div>Vendredi</div><div>Samedi</div><div>Dimanche</div>
+    <div class="calendar-weekdays">
+        <div>L</div><div>M</div><div>M</div><div>J</div><div>V</div><div>S</div><div>D</div>
+    </div>
 
-    <!-- Cases vides -->
-    <?php for($i = 1; $i < $startWeek; $i++): ?>
-        <div></div>
-    <?php endfor; ?>
-
-    <!-- Jours -->
-    <?php for($d = 1; $d <= $daysInMonth; $d++): ?>
-        <?php
-        $date = "$year-$month-".str_pad($d, 2, "0", STR_PAD_LEFT);
-        ?>
-        <div class="day">
-            <strong><?= $d ?></strong>
-
-            <?php foreach($events as $ev): ?>
-                <?php if ($ev['event_date'] == $date): ?>
-                    <div class="event"><?= $ev['title'] ?></div>
-                <?php endif; ?>
-            <?php endforeach; ?>
-
-            <form method="POST" action="save_event.php">
-                <input type="hidden" name="date" value="<?= $date ?>">
-                <input type="text" name="title" placeholder="Ajouter…" style="width:100%">
-                <button type="submit">OK</button>
-            </form>
-        </div>
-    <?php endfor; ?>
-
+    <div class="calendar-days" id="calendar-days"></div>
 </div>
-</div>
-
+<script src="../../javascript/calendar.js"></script>
 </body>
 </html>
 
