@@ -95,9 +95,9 @@ class Mypdo
     }
 
 
-    function getCoordonnees(){
-        $sql = "SELECT longitude, latitude FROM as_bibliotheque";
-        $res = $this->bddLink->query($sql);
+    function getCoordonnees($bddLink){
+        $sql = "SELECT longitude, latitude, nom FROM as_bibliotheque";
+        $res = $bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
 

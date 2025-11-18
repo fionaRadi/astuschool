@@ -1,12 +1,13 @@
 <?php include_once 'header.php'; 
 include_once '../pdo.php';
 
-$markers = [["lat" => 48.8566, "lng" => 2.3522, "name" => "Paris"], ["lat" => 43.2965, "lng" => 5.3698, "name" => "Marseille"]];
+
 $db = new Mypdo() ;
-$bibliotheques = $db->getCoordonnees();
+$bddLink = $db->getBddLink();
+$bibliotheques = $db->getCoordonnees($bddLink);
 
 foreach($bibliotheques as $bibli){
-    $markers += ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]] ;
+    $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]];
 }
 ?>
 
@@ -57,4 +58,4 @@ foreach($bibliotheques as $bibli){
 </body>
 </html>
 <?php include 'footer.php'; 
-var_dump($markers);?>
+ ?>
