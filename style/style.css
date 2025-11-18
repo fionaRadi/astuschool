@@ -312,4 +312,8 @@ a:has(.profil-container-info){
   border: #000000 solid;
 }
 
-
+/*Calendrier*/
+body { font-family: Arial; display: flex; justify-content: center; }
+.table { display: grid; grid-template-columns: repeat(7, 140px); gap: 5px; }
+.day { border: 1px solid #ccc; padding: 10px; min-height: 100px; background: #fff; }
+.event { margin-top: 5px; padding: 3px; background: #3498db; color: white; border-radius: 4px; }
