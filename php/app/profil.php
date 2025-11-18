@@ -23,11 +23,11 @@ $db = new Mypdo();
 
         <section class="stats">
             <section class="stat-item">
-                <h3>127</h3>
+                <h3><?php echo $db->getNbConnectionByUserId($_SESSION["user_id"]);?></h3>
                 <p>Connexions</p>
             </section>
             <section class="stat-item">
-                <h3>15</h3>
+                <h3><?php echo $db->getNbSharedDocumentsByUserId($_SESSION["user_id"]);?></h3>
                 <p>Documents partagés</p>
             </section>
         </section>
@@ -44,9 +44,18 @@ $db = new Mypdo();
         <a href="dashboard.php">
             <section class="profil-container-info">
                 <section class="profil-container-image-section" style="background-color: green;">
-                    <i class="fas fa-user"></i>
+                    <i class="fa-solid fa-shield-halved"></i>
                 </section>
                 <p>Sécutité et confidentialité</p>
+            </section>
+        </a>
+
+        <a href="dashboard.php">
+            <section class="profil-container-info">
+                <section class="profil-container-image-section" style="background-color: purple;">
+                    <i class="fa-solid fa-star"></i>
+                </section>
+                <p>Abonnement Premium</p>
             </section>
         </a>
 
@@ -62,7 +71,7 @@ $db = new Mypdo();
         <a href="dashboard.php">
             <section class="profil-container-info">
                 <section class="profil-container-image-section" style="background-color: gray;">
-                    <i class="fa-regular fa-bell"></i>
+                    <i class="fa-solid fa-circle-question"></i>
                 </section>
                 <p>Aide et support</p>
             </section>

@@ -46,11 +46,15 @@
                     else{echo'';} ?>">
                 <span>Messages</span>
             </a>
-            <a href="../logout.php" class="deco">Déconnexion</a>
         </nav>
         
         <aside class="header-right">
             <i class="fa-regular fa-bell"></i>
+
+            <a href="../logout.php">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+
             <a href="profil.php?page=dashboard">
                 <img  src="../../image/<?php $db = new Mypdo();
                     echo $db-> getImageByUserId($_SESSION["user_id"]);?>" alt="Profil" class="profile-pic-header">

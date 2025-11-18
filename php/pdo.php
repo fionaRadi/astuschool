@@ -2,15 +2,20 @@
 class Mypdo
 {
     private $bddLink;
+    private $extensions = ['jpg', 'jpeg', 'png', 'webp'];
     public function __construct()
     {
         try {
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool", "root","");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");            
             //$this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
         }
+    }
+
+    function getAllowedExtensions(){
+        return $this->extensions;
     }
 
     function getUserByEmail($email){
@@ -49,22 +54,50 @@ class Mypdo
 
     }
 
+    function deleteImageByUserId($userId){
+        foreach ($this->extensions as $ext) {
+            if (file_exists("../../image/".$_SESSION["user_id"].".".$ext)) {
+                $imagePath = "../../image/".$_SESSION["user_id"].".".$ext;
+                unlink($imagePath);
+            }
+        }
+    }
+
+
     function getImageByUserId($userId){
-        return "profil.png"; //renvoi le nom de la photo de profil
+        $hasImage = false;
+
+        foreach ($this->extensions as $ext) {
+            if (file_exists("../../image/".$_SESSION["user_id"].".".$ext)) {
+                $imagePath = "../../image/".$_SESSION["user_id"].".".$ext;
+                $hasImage = true;
+                break;
+            }
+        }
+        if (!$hasImage) {
+            $imagePath = "../../image/default.png";
+        }
+        return $imagePath;
     }
 
     function getNbConnectionByUserId($userId){
-        return 127; //renvoi le nombre de connexions
+        $sql = "SELECT COUNT(amis) FROM as_amitie where id_user1 = ? OR where id_user2 = ?;";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$userId, $userId]);
+        return $stmt->fetchColumn();//renvoi le nombre de connexions
     }
 
     function getNbSharedDocumentsByUserId($userId){
-        return 15; //renvoi le nombre de doc partager
+        $sql = "SELECT COUNT(documents) FROM as_doc where author = ?;";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchColumn(); //renvoi le nombre de doc partager
     }
 
 
-    function getCoordonnees($bddLink){
+    function getCoordonnees(){
         $sql = "SELECT longitude, latitude FROM as_bibliotheque";
-        $res = $bddLink->query($sql);
+        $res = $this->bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
 
