@@ -81,14 +81,14 @@ class Mypdo
     }
 
     function getNbConnectionByUserId($userId){
-        $sql = "SELECT COUNT(amis) FROM as_amitie where id_user1 = ? OR where id_user2 = ?;";
+        $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId, $userId]);
         return $stmt->fetchColumn();//renvoi le nombre de connexions
     }
 
     function getNbSharedDocumentsByUserId($userId){
-        $sql = "SELECT COUNT(documents) FROM as_doc where author = ?;";
+        $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId]);
         return $stmt->fetchColumn(); //renvoi le nombre de doc partager
