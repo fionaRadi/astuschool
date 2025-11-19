@@ -12,23 +12,23 @@ foreach($bibliotheques as $bibli){
 ?>
 
 
-<section class="panel">
-        <section class="EDT-Accueil">
+<div class="panel">
+        <div class="EDT-Accueil">
             <h2>Emploi du temps</h2>
             <div class="lienEDT">
                 <p> a intégré </p>
             </div>
-        </section>
+        </div>
         
 
-        <section class="Docs-Accueil">
+        <div class="Docs-Accueil">
             <h2>Documents recemment consultés</h2>
             <div class="lienDocs">
                 <p> a intégré </p>
             </div>
-        </section>
+        </div>
 
-        <section class="Carte-Accueil">
+        <div class="Carte-Accueil">
             <h2>Cartes</h2>
 
             <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -52,8 +52,8 @@ foreach($bibliotheques as $bibli){
                 
 
             </script>
-        </section>
-</section>
+        </div>
+</div>
 </main>
 </body>
 </html>
