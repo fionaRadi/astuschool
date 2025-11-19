@@ -56,8 +56,8 @@ class Mypdo
 
     function deleteImageByUserId($userId){
         foreach ($this->extensions as $ext) {
-            if (file_exists("../../image/".$_SESSION["user_id"].".".$ext)) {
-                $imagePath = "../../image/".$_SESSION["user_id"].".".$ext;
+            if (file_exists("../../image/ProfilImage/".$_SESSION["user_id"].".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$_SESSION["user_id"].".".$ext;
                 unlink($imagePath);
             }
         }
@@ -68,14 +68,14 @@ class Mypdo
         $hasImage = false;
 
         foreach ($this->extensions as $ext) {
-            if (file_exists("../../image/".$_SESSION["user_id"].".".$ext)) {
-                $imagePath = "../../image/".$_SESSION["user_id"].".".$ext;
+            if (file_exists("../../image/ProfilImage/".$_SESSION["user_id"].".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$_SESSION["user_id"].".".$ext;
                 $hasImage = true;
                 break;
             }
         }
         if (!$hasImage) {
-            $imagePath = "../../image/default.png";
+            $imagePath = "../../image/ProfilImage/profil.png";
         }
         return $imagePath;
     }

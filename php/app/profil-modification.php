@@ -6,7 +6,7 @@ $db = new Mypdo();
 
     <h1>Modifier le Profil</h1>
     
-    <img  src="../../image/<?php echo $db-> getImageByUserId($_SESSION["user_id"]);?>" alt="Profil" class="profile-pic">
+    <img  src="../../image/ProfilImage/<?php echo $db-> getImageByUserId($_SESSION["user_id"]);?>" alt="Profil" class="profile-pic">
     <form method="post" action="profil-modification-back.php" enctype="multipart/form-data">
         <label>
         <?php

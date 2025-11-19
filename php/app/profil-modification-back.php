@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
         if (in_array($extension, $db->getAllowedExtensions())) {
             $db->deleteImageByUserId($_SESSION["user_id"]);
             $imageName = $_SESSION["user_id"].".".$extension; 
-            move_uploaded_file($tmpName, '../../image/'. $imageName);
+            move_uploaded_file($tmpName, '../../image/ProfilImage/'. $imageName);
         }
         else {
             $message = "l'image a pas la bonne extention(";

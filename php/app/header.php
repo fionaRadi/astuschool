@@ -12,6 +12,7 @@
         $_SESSION["current_page"] = $_GET["page"];
     }
     require_once "../pdo.php";
+    $db = new Mypdo();
     ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -56,8 +57,7 @@
             </a>
 
             <a href="profil.php?page=dashboard">
-                <img  src="../../image/<?php $db = new Mypdo();
-                    echo $db-> getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic-header">
+                <img  src="../../image/ProfilImage/<?php echo $db-> getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic-header">
             </a>
         </aside>
 

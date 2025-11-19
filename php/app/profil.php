@@ -15,7 +15,7 @@ $db = new Mypdo();
     }
     ?>
 
-    <img src="../../image/<?php echo $db->getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic">
+    <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic">
     <h3><?php echo $_SESSION["username"]; ?></h3>
     <p><?php echo $_SESSION["email"]; ?></p>
 
@@ -31,52 +31,52 @@ $db = new Mypdo();
                 <p>Documents partagés</p>
             </section>
         </section>
-
-        <a href="profil-modification.php">
-            <section class="profil-container-info">
-                <section class="profil-container-image-section" style="background-color: blue;">
-                    <i class="fas fa-user"></i>
+        <section class="profil-parametre">
+            <a href="profil-modification.php">
+                <section class="profil-container-info">
+                    <section class="profil-container-image-section" style="background-color: blue;">
+                        <i class="fas fa-user"></i>
+                    </section>
+                    <p>Informations personnelles</p>
                 </section>
-                <p>Informations personnelles</p>
-            </section>
-        </a>
+            </a>
 
-        <a href="dashboard.php">
-            <section class="profil-container-info">
-                <section class="profil-container-image-section" style="background-color: green;">
-                    <i class="fa-solid fa-shield-halved"></i>
+            <a href="dashboard.php">
+                <section class="profil-container-info">
+                    <section class="profil-container-image-section" style="background-color: green;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </section>
+                    <p>Sécutité et confidentialité</p>
                 </section>
-                <p>Sécutité et confidentialité</p>
-            </section>
-        </a>
+            </a>
 
-        <a href="dashboard.php">
-            <section class="profil-container-info">
-                <section class="profil-container-image-section" style="background-color: purple;">
-                    <i class="fa-solid fa-star"></i>
+            <!--<a href="dashboard.php">
+                <section class="profil-container-info">
+                    <section class="profil-container-image-section" style="background-color: purple;">
+                        <i class="fa-solid fa-star"></i>
+                    </section>
+                    <p>Abonnement Premium</p>
                 </section>
-                <p>Abonnement Premium</p>
-            </section>
-        </a>
+            </a>-->
 
-        <a href="dashboard.php">
-            <section class="profil-container-info">
-                <section class="profil-container-image-section" style="background-color: orange;">
-                    <i class="fa-regular fa-bell"></i>
+            <a href="dashboard.php">
+                <section class="profil-container-info">
+                    <section class="profil-container-image-section" style="background-color: orange;">
+                        <i class="fa-regular fa-bell"></i>
+                    </section>
+                    <p>Notification</p>
                 </section>
-                <p>Notification</p>
-            </section>
-        </a>
+            </a>
 
-        <a href="dashboard.php">
-            <section class="profil-container-info">
-                <section class="profil-container-image-section" style="background-color: gray;">
-                    <i class="fa-solid fa-circle-question"></i>
+            <a href="dashboard.php">
+                <section class="profil-container-info">
+                    <section class="profil-container-image-section" style="background-color: gray;">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </section>
+                    <p>Aide et support</p>
                 </section>
-                <p>Aide et support</p>
-            </section>
-        </a>
-
+            </a>
+        </section>
         <button type="button" class="btn btn-primary" onclick="location.href='../logout.php'">Déconnexion</button>
     </section>
 </section>
