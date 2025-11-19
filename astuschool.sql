@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : lun. 20 oct. 2025 à 11:57
+-- Généré le : lun. 17 nov. 2025 à 15:47
 -- Version du serveur : 10.3.39-MariaDB
 -- Version de PHP : 8.2.28
 
@@ -18,20 +18,8 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `p2401756`
+-- Base de données : `p2410537`
 --
-
--- --------------------------------------------------------
-
---
--- Structure de la table `Article`
---
-
-CREATE TABLE `Article` (
-  `id` int(20) NOT NULL,
-  `titre` varchar(50) NOT NULL,
-  `description` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -42,6 +30,17 @@ CREATE TABLE `Article` (
 CREATE TABLE `as_amitie` (
   `id_user1` int(11) NOT NULL,
   `id_user2` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_appartient_groupe`
+--
+
+CREATE TABLE `as_appartient_groupe` (
+  `id_user` int(11) DEFAULT NULL,
+  `id_group` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
@@ -59,18 +58,6 @@ CREATE TABLE `as_a_consulte` (
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_a_cree`
---
-
-CREATE TABLE `as_a_cree` (
-  `id_doc` int(11) NOT NULL,
-  `id_user` int(11) NOT NULL,
-  `date_creation` date NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
--- --------------------------------------------------------
-
---
 -- Structure de la table `as_a_planifie`
 --
 
@@ -79,6 +66,70 @@ CREATE TABLE `as_a_planifie` (
   `id_user` int(11) NOT NULL,
   `slot_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_bibliotheque`
+--
+
+CREATE TABLE `as_bibliotheque` (
+  `id_biblio` int(11) NOT NULL,
+  `nom` varchar(255) DEFAULT NULL,
+  `adresse` varchar(255) DEFAULT NULL,
+  `latitude` double(10,6) NOT NULL,
+  `longitude` double(10,6) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Déchargement des données de la table `as_bibliotheque`
+--
+
+INSERT INTO `as_bibliotheque` (`id_biblio`, `nom`, `adresse`, `latitude`, `longitude`) VALUES
+(1, 'BU Sciences Doua', '20 avenue Gaston Berger, BP 72215, 69622 Villeurbanne Cedex', 45.781970, 4.870480),
+(3, 'Bibliothèque du Palais', '15 quai Claude Bernard, 69007 Lyon', 45.752220, 4.837400),
+(4, 'Bibliothèque du Palais', '15 quai Claude Bernard, 69007 Lyon', 45.752220, 4.837400),
+(5, 'BU Chevreul', '10 rue Chevreul, 69007 Lyon', 45.749548, 4.836946),
+(6, 'BU Gerland', 'Domaine de Gerland, 50 avenue Tony Garnier, 69007 Lyon', 45.756000, 4.832000),
+(7, 'Sorbonne Library', 'Domaine de Gerland, 50 avenue Tony Garnier, 69007 Lyon', 45.756000, 4.832000),
+(8, 'BULAC', '65, rue des Grands Moulins, 75013 Paris', 48.827080, 2.375640),
+(9, 'BU Chevreul', '10 rue Chevreul, 69007 Lyon', 45.749548, 4.836946),
+(10, 'BU Gerland', 'Domaine de Gerland, 50 avenue Tony Garnier, 69007 Lyon', 45.756000, 4.832000),
+(11, 'Sorbonne Library', 'Domaine de Gerland, 50 avenue Tony Garnier, 69007 Lyon', 45.756000, 4.832000),
+(12, 'BULAC', '65, rue des Grands Moulins, 75013 Paris', 48.827080, 2.375640),
+(13, 'BU Chevreul', '10 rue Chevreul, 69007 Lyon', 45.749548, 4.836946),
+(14, 'BU Gerland', 'Domaine de Gerland, 50 avenue Tony Garnier, 69007 Lyon', 45.756000, 4.832000),
+(15, 'Sorbonne Library', '47, rue des Écoles, 75005 Paris', 48.849000, 2.344000),
+(16, 'BULAC', '65, rue des Grands Moulins, 75013 Paris', 48.827080, 2.375640),
+(17, 'BU Lille 1 – Sciences et Technologies', 'Cité Scientifique, 59655 Villeneuve-d\'Ascq', 50.610900, 3.138000),
+(18, 'BU Lille 3 – Lettres et SHS', 'Domaine universitaire du Pont-de-Bois, Rue du Barreau, 59650 Villeneuve-d\'Ascq', 50.642250, 3.120420),
+(19, 'BU Lille 2 – Droit & Santé', '1 Place Déliot, 59024 Lille', 50.625540, 3.062860),
+(20, 'BU Toulouse Capitole', '2 Rue du Doyen-Gabriel-Marty, 31042 Toulouse', 43.604360, 1.440740),
+(21, 'BU Toulouse Jean-Jaurès', '5 Allée Antonio Machado, 31100 Toulouse', 43.578360, 1.411520),
+(22, 'BU Sciences Po Grenoble', '1030 Avenue Centrale, 38400 Saint-Martin-d\'Hères', 45.193200, 5.770100),
+(23, 'BU Montpellier – Sciences', 'Place Eugène Bataillon, 34090 Montpellier', 43.631710, 3.861070),
+(24, 'BU Nantes – Lettres et Sciences Humaines', 'Chemin de la Censive du Tertre, 44300 Nantes', 47.243320, -1.555820),
+(25, 'BU Strasbourg – Esplanade', '41 Rue René Descartes, 67000 Strasbourg', 48.583970, 7.770230),
+(26, 'BU Rennes 1 – Sciences', 'Campus de Beaulieu, Avenue du Général Leclerc, 35042 Rennes', 48.117300, -1.637700),
+(27, 'BU Rennes 2 – Lettres et SHS', 'Place Recteur-Henri-Le-Moal, 35000 Rennes', 48.123280, -1.703540),
+(28, 'BU Aix-Marseille – Saint-Charles ', '3 Place Victor Hugo, 13003 Marseille', 43.302510, 5.381310),
+(29, 'BU Bordeaux Montaigne', 'Domaine Universitaire, Esplanade des Antilles, 33600 Pessac', 44.806100, -0.606670),
+(30, 'BU Bordeaux Sciences Agro', '1 Cours du Général de Gaulle, 33175 Gradignan', 44.780400, -0.621700),
+(31, 'BU Lille 1 – Sciences et Technologies', 'Cité Scientifique, 59655 Villeneuve-d\'Ascq', 50.610900, 3.138000),
+(32, 'BU Lille 3 – Lettres et SHS', 'Domaine universitaire du Pont-de-Bois, Rue du Barreau, 59650 Villeneuve-d\'Ascq', 50.642250, 3.120420),
+(33, 'BU Lille 2 – Droit & Santé', '1 Place Déliot, 59024 Lille', 50.625540, 3.062860),
+(34, 'BU Toulouse Capitole', '2 Rue du Doyen-Gabriel-Marty, 31042 Toulouse', 43.604360, 1.440740),
+(35, 'BU Toulouse Jean-Jaurès', '5 Allée Antonio Machado, 31100 Toulouse', 43.578360, 1.411520),
+(36, 'BU Sciences Po Grenoble', '1030 Avenue Centrale, 38400 Saint-Martin-d\'Hères', 45.193200, 5.770100),
+(37, 'BU Montpellier – Sciences', 'Place Eugène Bataillon, 34090 Montpellier', 43.631710, 3.861070),
+(38, 'BU Nantes – Lettres et Sciences Humaines', 'Chemin de la Censive du Tertre, 44300 Nantes', 47.243320, -1.555820),
+(39, 'BU Strasbourg – Esplanade', '41 Rue René Descartes, 67000 Strasbourg', 48.583970, 7.770230),
+(40, 'BU Rennes 1 – Sciences', 'Campus de Beaulieu, Avenue du Général Leclerc, 35042 Rennes', 48.117300, -1.637700),
+(41, 'BU Rennes 2 – Lettres et SHS', 'Place Recteur-Henri-Le-Moal, 35000 Rennes', 48.123280, -1.703540),
+(42, 'BU Aix-Marseille – Saint-Charles ', '3 Place Victor Hugo, 13003 Marseille', 43.302510, 5.381310),
+(43, 'BU Bordeaux Montaigne', 'Domaine Universitaire, Esplanade des Antilles, 33600 Pessac', 44.806100, -0.606670),
+(44, 'BU Bordeaux Sciences Agro', '1 Cours du Général de Gaulle, 33175 Gradignan', 44.780400, -0.621700);
+
 
 -- --------------------------------------------------------
 
@@ -104,9 +155,10 @@ CREATE TABLE `as_doc` (
   `id_doc` int(11) NOT NULL,
   `doc_name` varchar(50) NOT NULL,
   `doc_content` varchar(500) NOT NULL,
-  `author` varchar(50) NOT NULL,
+  `author` int(11) NOT NULL,
   `study_lvl` varchar(50) NOT NULL,
-  `subject` varchar(100) NOT NULL
+  `subject` varchar(100) NOT NULL,
+  `date_doc` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
@@ -118,6 +170,20 @@ CREATE TABLE `as_doc` (
 CREATE TABLE `as_edt` (
   `id_sched` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_events_calendrier`
+--
+
+DROP TABLE IF EXISTS `as_events_calendrier`;
+CREATE TABLE IF NOT EXISTS `as_events_calendrier` (
+  `id_event` int NOT NULL AUTO_INCREMENT,
+  `titre` varchar(255) NOT NULL,
+  `date` date NOT NULL,
+  PRIMARY KEY (`id_event`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -138,7 +204,10 @@ CREATE TABLE `as_groupe_revision` (
 
 CREATE TABLE `as_message` (
   `msg_id` int(11) NOT NULL,
-  `msg_content` varchar(200) NOT NULL
+  `msg_content` varchar(200) NOT NULL,
+  `id_author` int(11) DEFAULT NULL,
+  `msg_vu` int(11) NOT NULL,
+  `date_message` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
@@ -162,51 +231,9 @@ CREATE TABLE `as_utilisateur` (
 INSERT INTO `as_utilisateur` (`id_user`, `email`, `username`, `password`, `account_type`) VALUES
 (1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin');
 
--- --------------------------------------------------------
-
---
--- Structure de la table `categorie`
---
-
-CREATE TABLE `categorie` (
-  `id_categorie` int(20) NOT NULL,
-  `nom` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `commentaire`
---
-
-CREATE TABLE `commentaire` (
-  `id_commentaire` int(10) NOT NULL,
-  `description` varchar(150) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
--- --------------------------------------------------------
-
---
--- Structure de la table `user`
---
-
-CREATE TABLE `user` (
-  `id` int(10) NOT NULL,
-  `email` varchar(50) NOT NULL,
-  `pseudo` varchar(50) NOT NULL,
-  `password` varchar(50) NOT NULL,
-  `admin` tinyint(1) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
 --
 -- Index pour les tables déchargées
 --
-
---
--- Index pour la table `Article`
---
-ALTER TABLE `Article`
-  ADD PRIMARY KEY (`id`);
 
 --
 -- Index pour la table `as_amitie`
@@ -223,18 +250,17 @@ ALTER TABLE `as_a_consulte`
   ADD KEY `id_doc` (`id_doc`);
 
 --
--- Index pour la table `as_a_cree`
---
-ALTER TABLE `as_a_cree`
-  ADD PRIMARY KEY (`id_doc`,`id_user`),
-  ADD KEY `id_user` (`id_user`);
-
---
 -- Index pour la table `as_a_planifie`
 --
 ALTER TABLE `as_a_planifie`
   ADD PRIMARY KEY (`id_slot`,`id_user`),
   ADD KEY `id_user` (`id_user`);
+
+--
+-- Index pour la table `as_bibliotheque`
+--
+ALTER TABLE `as_bibliotheque`
+  ADD PRIMARY KEY (`id_biblio`);
 
 --
 -- Index pour la table `as_creneau`
@@ -275,32 +301,14 @@ ALTER TABLE `as_utilisateur`
   ADD UNIQUE KEY `pseudo` (`username`);
 
 --
--- Index pour la table `categorie`
---
-ALTER TABLE `categorie`
-  ADD PRIMARY KEY (`id_categorie`);
-
---
--- Index pour la table `commentaire`
---
-ALTER TABLE `commentaire`
-  ADD PRIMARY KEY (`id_commentaire`);
-
---
--- Index pour la table `user`
---
-ALTER TABLE `user`
-  ADD PRIMARY KEY (`id`);
-
---
 -- AUTO_INCREMENT pour les tables déchargées
 --
 
 --
--- AUTO_INCREMENT pour la table `Article`
+-- AUTO_INCREMENT pour la table `as_bibliotheque`
 --
-ALTER TABLE `Article`
-  MODIFY `id` int(20) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `as_bibliotheque`
+  MODIFY `id_biblio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `as_creneau`
@@ -339,18 +347,6 @@ ALTER TABLE `as_utilisateur`
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT pour la table `categorie`
---
-ALTER TABLE `categorie`
-  MODIFY `id_categorie` int(20) NOT NULL AUTO_INCREMENT;
-
---
--- AUTO_INCREMENT pour la table `user`
---
-ALTER TABLE `user`
-  MODIFY `id` int(10) NOT NULL AUTO_INCREMENT;
-
---
 -- Contraintes pour les tables déchargées
 --
 
@@ -367,13 +363,6 @@ ALTER TABLE `as_amitie`
 ALTER TABLE `as_a_consulte`
   ADD CONSTRAINT `as_a_consulte_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`),
   ADD CONSTRAINT `as_a_consulte_ibfk_3` FOREIGN KEY (`id_doc`) REFERENCES `as_doc` (`id_doc`);
-
---
--- Contraintes pour la table `as_a_cree`
---
-ALTER TABLE `as_a_cree`
-  ADD CONSTRAINT `as_a_cree_ibfk_1` FOREIGN KEY (`id_doc`) REFERENCES `as_doc` (`id_doc`),
-  ADD CONSTRAINT `as_a_cree_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`);
 
 --
 -- Contraintes pour la table `as_a_planifie`

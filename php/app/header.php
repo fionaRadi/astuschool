@@ -12,6 +12,7 @@
         $_SESSION["current_page"] = $_GET["page"];
     }
     require_once "../pdo.php";
+    $db = new Mypdo();
     ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -47,12 +48,19 @@
                 <span>Messages</span>
             </a>
         </nav>
+
         <aside class="header-right">
             <i class="fa-regular fa-bell"></i>
+
+            <a href="../logout.php">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+
             <a href="profil.php?page=dashboard">
-                <img  src="../../image/<?php $db = new Mypdo();
-                    echo $db-> getImageByUserId($_SESSION["user_id"]);?>" alt="Profil" class="profile-pic-header">
+                <img  src="../../image/ProfilImage/<?php echo $db-> getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic-header">
             </a>
         </aside>
+
     </header>
+
     <main>

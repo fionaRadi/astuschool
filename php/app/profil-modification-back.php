@@ -9,6 +9,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
     $newUserName = trim($_POST['username'] ?? '');
 	$newEmail = trim($_POST['email'] ?? '');
     $db = new Mypdo();
+
+
+    $imageName = '';
+    if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
+        $tmpName = $_FILES['image']['tmp_name'];
+        $extension = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+        //verifier si l'extention est bonne
+        if (in_array($extension, $db->getAllowedExtensions())) {
+            $db->deleteImageByUserId($_SESSION["user_id"]);
+            $imageName = $_SESSION["user_id"].".".$extension; 
+            move_uploaded_file($tmpName, '../../image/ProfilImage/'. $imageName);
+        }
+        else {
+            $message = "l'image a pas la bonne extention(";
+            foreach ($db->getAllowedExtensions() as $ext) {
+                $message .= "".$ext." ";
+            }
+            $message .= ")";
+            $_SESSION["error"] = $message;
+        }
+    }
+
+
     if ($newUserName === '') {
 		$_SESSION["error"] = 'Le pseudo ne peut pas être vide';
 	}
@@ -41,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
     }
 
 }
+
 if(isset($_SESSION["error"])){
     header("Location: profil-modification.php");
 }
