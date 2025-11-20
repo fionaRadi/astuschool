@@ -290,7 +290,7 @@ a:has(.profil-container-info){
   }
 }
 
-/*Pages*/
+/*dashboard*/
 
 .panel {
   background: white;
@@ -305,11 +305,74 @@ a:has(.profil-container-info){
 } 
 
 #map {
-  width: 300px;
+  width: 450px;
   height: 300px;
   margin: 0 auto;
   border-radius: 12px;
   border: #000000 solid;
 }
 
+/*Calendrier*/
 
+.calendar {
+    width: 320px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    font-family: "Poppins", sans-serif;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.calendar-header h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 15px;
+    color: #888;
+    font-size: 14px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 10px;
+    gap: 6px;
+}
+
+.calendar-days div {
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.calendar-days div:hover {
+    background: #eee;
+}
+
+.calendar-days .inactive {
+    color: #bbb;
+}
+
+.calendar-days .active {
+    background: #6c63ff;
+    color: #fff;
+}
