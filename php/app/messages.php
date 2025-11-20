@@ -10,7 +10,7 @@ $_SESSION["current_page"] = "messages";?>
     <?php
     $db = new Mypdo();
     $id_user = $db -> getUserByEmail($_SESSION["email"])["id_user"];
-    $req = $db->getBddLink() -> prepare("SELECT * FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
+    $req = $db->getBddLink() -> prepare("SELECT DISTINCT id_author FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
     $req -> bindparam(1, $id_user);
     $req -> execute();
     $res = $req->fetchAll();
@@ -22,7 +22,7 @@ $_SESSION["current_page"] = "messages";?>
         $req -> bindparam(1,$row["id_author"]);
         $req ->execute();
         $pseudo_author = $req -> fetch();
-        echo "<a href='./message_details.php?message=".$row["msg_id"]."'><section class = 'profil-container-info'><h3>".$pseudo_author["username"]."</h3><p>".$row['msg_content']."</p></section></a>";
+        echo "<a href='./message_details.php?destination=".$row["id_author"]."'><section class = 'profil-container-info'><h3>".$pseudo_author["username"]."</h3></section></a>";
     }
     ?>
 </section>
