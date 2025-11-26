@@ -16,6 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: reset-request.php");
         }
         else{
+            $email = $db->getUserByID($userId)['email'];
             $result = $db->resetPassword($email, $_POST["password"]);
             if ($result->rowCount() > 0) {
                 $_SESSION["succes"] = "Mot de passe réinitialisé avec succès !";

@@ -23,7 +23,7 @@ use PHPMailer\PHPMailer\Exception;
 
 class Mail {
     private $mail;
-    private $link = 'http://localhost/'; 
+    private $link = 'http://localhost/projetAstuscool/'; 
     public function __construct(){
         $this->mail = new PHPMailer(true);  // Création d'une nouvelle instance. 'true' active les exceptions (erreurs détaillées)
         try {
@@ -48,8 +48,8 @@ class Mail {
             $this->mail->Subject = 'Réinitialisation de votre mot de passe';
             $db = new Mypdo();
             $token = $db->createToken($db->getUserByEmail($email)['id_user']);
-            $this->mail->Body    = 'Bonjour, <br> Voici votre lien pour changer de mot de passe : <a href="'.$this->link.'reset.php?token='.$token.'">Cliquez ici</a>';
-            $this->mail->AltBody = 'Bonjour, voici votre lien : '.$this->link.'reset.php?token='.$token; // Version texte brut pour les vieux clients mail
+            $this->mail->Body    = 'Bonjour, <br> Voici votre lien pour changer de mot de passe : <a href="'.$this->link.'php/authentication/reset.php?token='.$token.'">Cliquez ici</a>';
+            $this->mail->AltBody = 'Bonjour, voici votre lien : '.$this->link.'php/authentication/reset.php?token='.$token; // Version texte brut pour les vieux clients mail
 
             $this->mail->send();
             echo 'Le message a bien été envoyé !';

@@ -6,8 +6,8 @@ class Mypdo
     public function __construct()
     {
         try {
-            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");            
-            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");            
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -22,6 +22,14 @@ class Mypdo
         $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$email]);
+        $user = $stmt->fetch();
+        return $user;
+    }
+
+    function getUserByID($id){
+        $sql = "SELECT * FROM as_utilisateur WHERE id_user = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$id]);
         $user = $stmt->fetch();
         return $user;
     }
@@ -105,12 +113,61 @@ class Mypdo
         return $this->bddLink;
     }
 
+    /**
+     * Génère un token aléatoire, l'enregistre en base et le retourne.
+     * Si l'utilisateur a déjà un token, il est écrasé par le nouveau.
+     */
+    function createToken($userId) {
+        try {
+            // 1. Générer un token aléatoire sécurisé (32 caractères hexadécimaux)
+            $token = bin2hex(random_bytes(16)); 
 
-    function createToken($userId){
-        return 123; //insere dans la bdd un token aleatoire et met l'user id avec 
+            // 2. Préparer la requête SQL
+            // ON DUPLICATE KEY UPDATE permet de mettre à jour le token si l'id_user existe déjà
+            $sql = "INSERT INTO as_token (id_user, token_value, date_created) 
+                    VALUES (?, ?, NOW()) 
+                    ON DUPLICATE KEY UPDATE token_value = ?, date_created = NOW()";
+            
+            $stmt = $this->bddLink->prepare($sql);
+            
+            // 3. Exécuter la requête
+            $stmt->execute([$userId, $token, $token]);
+            // 4. Retourner le token généré (la chaîne de caractères, pas l'ID entier)
+            return $token;
+
+        } catch (PDOException $e) {
+            // En cas d'erreur, on peut loguer l'erreur ou retourner false
+            // error_log($e->getMessage());
+            return false;
+        }
     }
-    function getUserIdByToken($token){
-        return 1; //renvoi l'ID de user qui a fait le token -1 si pas enregistre
+
+    /**
+     * Récupère l'ID utilisateur associé à un token.
+     * Retourne -1 si le token n'existe pas ou est invalide.
+     */
+    function getUserIdByToken($token) {
+        try {
+            // 1. Préparer la requête pour chercher l'user ID
+            $sql = "SELECT id_user FROM as_token WHERE token_value = ? LIMIT 1";
+            $stmt = $this->bddLink->prepare($sql);
+            
+            // 2. Exécuter avec le token reçu
+            $stmt->execute([$token]);
+            
+            // 3. Récupérer le résultat
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            if ($result) {
+                return (int) $result['id_user']; // On cast en entier pour être sûr
+            } else {
+                return -1; // Pas trouvé
+            }
+
+        } catch (PDOException $e) {
+            return -1; // Erreur SQL
+        }
     }
+
 }
 ?>
