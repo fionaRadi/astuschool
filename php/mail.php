@@ -9,7 +9,6 @@ use PHPMailer\PHPMailer\Exception;
 // ---------------------------------------------------------
 
 // CAS 1 : Si tu as utilisé Composer
-require '../phpmailer/vendor/autoload.php';
 
 // CAS 2 : Si tu as téléchargé les fichiers manuellement (décommente ces lignes)
 // require 'PHPMailer/src/Exception.php';
@@ -50,7 +49,7 @@ class Mail {
             $db = new Mypdo();
             $token = $db->createToken($db->getUserByEmail($email)['id_user']);
             $this->mail->Body    = 'Bonjour, <br> Voici votre lien pour changer de mot de passe : <a href="'.$this->link.'reset.php?token='.$token.'">Cliquez ici</a>';
-            $this->mail->AltBody = 'Bonjour, voici votre lien : '.$this->link.'reset.php?token=123'; // Version texte brut pour les vieux clients mail
+            $this->mail->AltBody = 'Bonjour, voici votre lien : '.$this->link.'reset.php?token='.$token; // Version texte brut pour les vieux clients mail
 
             $this->mail->send();
             echo 'Le message a bien été envoyé !';

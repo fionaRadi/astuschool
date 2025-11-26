@@ -110,7 +110,7 @@ class Mypdo
         return 123; //insere dans la bdd un token aleatoire et met l'user id avec 
     }
     function getUserIdByToken($token){
-        return 1; //renvoi l'ID de user qui a fait le token
+        return 1; //renvoi l'ID de user qui a fait le token -1 si pas enregistre
     }
 }
 ?>

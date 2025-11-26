@@ -33,7 +33,7 @@ session_start();
                 <input type="email" name="email" placeholder="Email *" required>
                 <input type="password" name="password" placeholder="Mot de passe *" required>
                 <section style="text-align: left; font-size: 13px; margin: 8px 0;">
-                    <a href="reset.php">Mot de passe oublié</a>
+                    <a href="reset-request.php">Mot de passe oublié</a>
                 </section>
                 <button class="btn btn-primary" type="submit">Se connecter</button>
                 <p>OU</p>
