@@ -20,9 +20,13 @@ session_start();
                     <?php
                     unset($_SESSION["error"]);
                 }
+                if (isset($_GET["token"])){
+                    $token = $_GET["token"];
+                }
+                else
             ?>
             <form id="resetForm" action="reset-back.php" method="POST">
-                <input type="email" name="email" placeholder="Email *" <?php if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?>  required>
+            <!--<input type="email" name="email" placeholder="Email *" <?php //if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?>  required>-->
                 <input type="password" name="password" placeholder="Mot de passe *" required>
                 <input type="password" name="confirm_password" placeholder="Confirmer le mot de passe *" required>
                 <button class="btn btn-primary" type="submit">Reinitialiser mot de passe</button>
