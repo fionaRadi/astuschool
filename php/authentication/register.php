@@ -20,9 +20,6 @@ session_start();
                     <?php
                     unset($_SESSION["error"]);
                 }
-                if(isset($_SESSION["account_type"])){
-                    var_dump($_SESSION["account_type"]);
-                }
             ?>
             <form id="registerForm" action="register-back.php" method="POST">
                 <input type="email" name="email" placeholder="Email *" <?php if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?> required>

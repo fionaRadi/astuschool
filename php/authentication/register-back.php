@@ -1,6 +1,9 @@
 <?php
 session_start();
 require_once '../pdo.php';
+require_once '../mail.php';
+require_once '../../phpmailer/vendor/autoload.php';
+
 
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
@@ -21,15 +24,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["account_type"]= $account_type;
         header("Location: register.php");
     }
+    elseif ($db->checkPseudoExists($username)) {
+        $_SESSION["error"] = "Le pseudo est deja utiliser";
+        $_SESSION["email"] = $email;
+        $_SESSION["username"]= $username;
+        $_SESSION["account_type"]= $account_type;
+        header("Location: register.php");
+    }
     else{
-        if($db->addUser($username, $email, $_POST["password"], $account_type)){
-            $_SESSION["succes"] = "Compte créé avec succès !";
-            header("Location: login.php");
-        }
-        else{
-            $_SESSION["error"] = "Probleme lors de l'insertion de l'utilisateur";
-            header("Location: register.php");
-        }
+        $_SESSION["succes"] = "Mail de verification envoye ! Veuillez verifier votre boite mail.";
+        $_SESSION["tmp_email"] = $email;
+        $_SESSION["tmp_username"]= $username;
+        $_SESSION["tmp_account_type"]= $account_type;
+        $_SESSION["tmp_password"]= $_POST["password"];
+        $code = $db->addConfirationCode($email);
+        $mail = new Mail();
+        $mail->MailVerificationCode($email, $code);
+        header("Location: verification.php");
     }
 }
 ?>

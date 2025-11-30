@@ -41,6 +41,53 @@ class Mypdo
         return $stmt->execute([$username, $email, $password, $account_type]);
     }
 
+    function addConfirationCode($email){
+        $code = rand(100000, 999999);
+        var_dump($code);
+        try {
+            $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
+                    VALUES (?, ?, NOW()) 
+                    ON DUPLICATE KEY UPDATE code = ?, date_created = NOW()";
+
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$email, $code, $code]);
+            return $code;
+        }
+        catch (PDOException $e) {
+            var_dump($e->getMessage());
+            return false;
+        }
+    }
+    public function checkConfirmationCode($email, $code) {
+        try {
+            $sql = "SELECT * FROM as_user_confirmation_code WHERE email = ?";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$email]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$result) {
+                return false;
+            }
+            if ((string)$result['code'] === (string)$code) {
+                $dateCreation = new DateTime($result['date_created']);
+                $now = new DateTime();
+                $interval = $now->diff($dateCreation);
+                if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
+                    return false; 
+                }
+                $delSql = "DELETE FROM as_user_confirmation_code WHERE email = ?";
+                $delStmt = $this->bddLink->prepare($delSql);
+                $delStmt->execute([$email]);
+
+                return true;
+            }
+            return false;
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    
+
     function resetPassword($email, $password){
         $newPassword = password_hash($password, PASSWORD_DEFAULT);
         $sql = "UPDATE as_utilisateur SET password = ? WHERE email = ?";
@@ -91,14 +138,14 @@ class Mypdo
         $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId, $userId]);
-        return $stmt->fetchColumn();//renvoi le nombre de connexions
+        return $stmt->fetchColumn();
     }
 
     function getNbSharedDocumentsByUserId($userId){
         $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId]);
-        return $stmt->fetchColumn(); //renvoi le nombre de doc partager
+        return $stmt->fetchColumn();
     }
 
 
@@ -113,60 +160,49 @@ class Mypdo
         return $this->bddLink;
     }
 
-    /**
-     * Génère un token aléatoire, l'enregistre en base et le retourne.
-     * Si l'utilisateur a déjà un token, il est écrasé par le nouveau.
-     */
     function createToken($userId) {
         try {
-            // 1. Générer un token aléatoire sécurisé (32 caractères hexadécimaux)
             $token = bin2hex(random_bytes(16)); 
-
-            // 2. Préparer la requête SQL
-            // ON DUPLICATE KEY UPDATE permet de mettre à jour le token si l'id_user existe déjà
             $sql = "INSERT INTO as_token (id_user, token_value, date_created) 
                     VALUES (?, ?, NOW()) 
                     ON DUPLICATE KEY UPDATE token_value = ?, date_created = NOW()";
             
             $stmt = $this->bddLink->prepare($sql);
-            
-            // 3. Exécuter la requête
             $stmt->execute([$userId, $token, $token]);
-            // 4. Retourner le token généré (la chaîne de caractères, pas l'ID entier)
             return $token;
-
         } catch (PDOException $e) {
-            // En cas d'erreur, on peut loguer l'erreur ou retourner false
-            // error_log($e->getMessage());
             return false;
         }
     }
 
-    /**
-     * Récupère l'ID utilisateur associé à un token.
-     * Retourne -1 si le token n'existe pas ou est invalide.
-     */
     function getUserIdByToken($token) {
         try {
-            // 1. Préparer la requête pour chercher l'user ID
             $sql = "SELECT id_user FROM as_token WHERE token_value = ? LIMIT 1";
             $stmt = $this->bddLink->prepare($sql);
-            
-            // 2. Exécuter avec le token reçu
             $stmt->execute([$token]);
-            
-            // 3. Récupérer le résultat
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            
             if ($result) {
-                return (int) $result['id_user']; // On cast en entier pour être sûr
-            } else {
-                return -1; // Pas trouvé
-            }
 
+                $dateCreation = new DateTime($result['date_created']);
+                $now = new DateTime();
+                $interval = $now->diff($dateCreation);
+                if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
+                    return false; 
+                }
+                return (int) $result['id_user'];
+            } else {
+                return -1;
+            }
         } catch (PDOException $e) {
-            return -1; // Erreur SQL
+            return -1;
         }
+    }
+    function checkPseudoExists($username){
+        $sql = "SELECT COUNT(*) FROM as_utilisateur WHERE username = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$username]);
+        $count = $stmt->fetchColumn();
+        return $count > 0;
     }
 
 }
