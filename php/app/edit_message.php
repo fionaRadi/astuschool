@@ -31,4 +31,4 @@ if(!empty($_POST["destinataire"]) && !empty($_POST["content"])){
         $req2 -> execute();
 }
 ?>
-<?php include 'footer.php'; ?>
+<?php include 'footer.php';

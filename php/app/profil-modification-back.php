@@ -71,4 +71,3 @@ if(isset($_SESSION["error"])){
 else{  
     header("Location: profil.php");
 }
-?>

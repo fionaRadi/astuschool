@@ -81,4 +81,4 @@ $db = new Mypdo();
     </section>
 </section>
 
-<?php include 'footer.php'; ?>
+<?php include 'footer.php';
