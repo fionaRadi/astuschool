@@ -183,7 +183,7 @@ CREATE TABLE IF NOT EXISTS `as_events_calendrier` (
   `titre` varchar(255) NOT NULL,
   `date` date NOT NULL,
   PRIMARY KEY (`id_event`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 

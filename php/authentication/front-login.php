@@ -1,5 +1,5 @@
 <?php
-session_start();
+include_once 'header.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -13,31 +13,18 @@ session_start();
     <main>
         <section class="autentication-container">
             <h1>Connexion</h1>
-            <form id="loginForm" action="login-back.php" method="POST">
+            <form id="loginForm" action="back-login.php" method="POST">
                 <?php
-                if(isset($_SESSION["error"])){
-                    ?>
-                    <p class="error-message" ><?php echo $_SESSION["error"]; ?></p>
-                    <?php
-                    unset($_SESSION["error"]);
-                }
-                ?>
-                <?php
-                if(isset($_SESSION["succes"])){
-                    ?>
-                    <p class="succes-message" ><?php echo $_SESSION["succes"]; ?></p>
-                    <?php
-                    unset($_SESSION["succes"]);
-                }
+                    include_once './succes-error-message.php';
                 ?>
                 <input type="email" name="email" placeholder="Email *" required>
                 <input type="password" name="password" placeholder="Mot de passe *" required>
                 <section style="text-align: left; font-size: 13px; margin: 8px 0;">
-                    <a href="reset-request.php">Mot de passe oublié</a>
+                    <a href="front-reset-request.php">Mot de passe oublié</a>
                 </section>
                 <button class="btn btn-primary" type="submit">Se connecter</button>
                 <p>OU</p>
-                <button type="button" class="btn btn-secondary" onclick="location.href='register.php'">Créer un compte</button>
+                <button type="button" class="btn btn-secondary" onclick="location.href='front-register.php'">Créer un compte</button>
             </form>
         </section>
     </main>

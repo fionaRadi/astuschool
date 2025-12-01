@@ -1,5 +1,5 @@
 <?php
-session_start();
+include_once 'header.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,17 +14,12 @@ session_start();
         <section class="autentication-container">
             <h1>Demande de réinitialisation du mot de passe</h1>
             <?php
-                if(isset($_SESSION["error"])){
-                    ?>
-                    <p class="error-message" ><?php echo $_SESSION["error"]; ?></p>
-                    <?php
-                    unset($_SESSION["error"]);
-                }
+                include_once './succes-error-message.php';
             ?>
-            <form id="resetForm" action="reset-request-back.php" method="POST">
+            <form id="resetForm" action="back-reset-request.php" method="POST">
                 <input type="email" name="email" placeholder="Email *" required>
                 <button class="btn btn-primary" type="submit">recevoir le mail</button>
-                <button class="btn btn-secondary" onclick="location.href='login.php'">Se connecter</button>
+                <button class="btn btn-secondary" onclick="location.href='front-login.php'">Se connecter</button>
             </form>
         </section>
     </main>

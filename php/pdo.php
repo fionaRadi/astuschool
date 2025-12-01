@@ -6,8 +6,11 @@ class Mypdo
     public function __construct()
     {
         try {
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
+
+            //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
+
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -68,12 +71,14 @@ class Mypdo
                 return false;
             }
             if ((string)$result['code'] === (string)$code) {
-                $dateCreation = new DateTime($result['date_created']);
+
+                //temporaire mais fait faire en sorte qu'au bout de 15 min y ce suppr dans la base
+                /*$dateCreation = new DateTime($result['date_created']);
                 $now = new DateTime();
                 $interval = $now->diff($dateCreation);
                 if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
                     return false; 
-                }
+                }*/
                 $delSql = "DELETE FROM as_user_confirmation_code WHERE email = ?";
                 $delStmt = $this->bddLink->prepare($delSql);
                 $delStmt->execute([$email]);

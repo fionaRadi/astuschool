@@ -1,11 +1,6 @@
 <?php
-require_once '../pdo.php';
-require_once '../mail.php';
-require_once '../../phpmailer/vendor/autoload.php';
-session_start();
+include_once 'header.php';
 
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
@@ -29,6 +24,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     } else {
         $_SESSION["error"] = "Email ou mot de passe incorrect.";
-        header("Location: login.php");
+        header("Location: front-login.php");
     }
 }

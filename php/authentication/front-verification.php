@@ -1,5 +1,5 @@
 <?php
-session_start();
+include_once 'header.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -17,14 +17,9 @@ session_start();
         <section class="autentication-container">
             <h1>validation</h1>
             <?php
-            if (isset($_SESSION["succes"])) {
-                ?>
-                <p class="succes-message"><?php echo $_SESSION["succes"]; ?></p>
-                <?php
-                unset($_SESSION["succes"]);
-            }
+                include_once './succes-error-message.php';
             ?>
-            <form action="verification-back.php" method="POST">
+            <form action="back-verification.php" method="POST">
                 <input type="text" name="code" placeholder="Code de verification *" required>
                 <button class="btn btn-primary" type="submit">Valider</button>
             </form>
