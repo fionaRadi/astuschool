@@ -14,7 +14,7 @@ include_once 'header.php';
         <section class="autentication-container">
             <h1>Créer un compte</h1>
             <?php
-                include_once './succes-error-message.php';
+                include_once '../succes-error-message.php';
             ?>
             <form id="registerForm" action="back-register.php" method="POST">
                 <input type="email" name="email" placeholder="Email *" <?php if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?> required>

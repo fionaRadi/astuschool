@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: ../app/dashboard.php");
         }
     } else {
-        $_SESSION["error"] = "Email ou mot de passe incorrect.";
+        $_SESSION["errors"][] = "Email ou mot de passe incorrect.";
         header("Location: front-login.php");
     }
 }

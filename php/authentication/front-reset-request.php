@@ -14,7 +14,7 @@ include_once 'header.php';
         <section class="autentication-container">
             <h1>Demande de réinitialisation du mot de passe</h1>
             <?php
-                include_once './succes-error-message.php';
+                include_once '../succes-error-message.php';
             ?>
             <form id="resetForm" action="back-reset-request.php" method="POST">
                 <input type="email" name="email" placeholder="Email *" required>

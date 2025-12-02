@@ -15,7 +15,7 @@ include_once 'header.php';
             <h1>Connexion</h1>
             <form id="loginForm" action="back-login.php" method="POST">
                 <?php
-                    include_once './succes-error-message.php';
+                    include_once '../succes-error-message.php';
                 ?>
                 <input type="email" name="email" placeholder="Email *" required>
                 <input type="password" name="password" placeholder="Mot de passe *" required>

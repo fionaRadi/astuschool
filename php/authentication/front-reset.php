@@ -14,7 +14,7 @@ include_once 'header.php';
         <section class="autentication-container">
             <h1>Réinitialisation du mot de passe</h1>
             <?php
-                include_once './succes-error-message.php';
+                include_once '../succes-error-message.php';
                 if (isset($_GET["token"])){
                     $_SESSION["token"] = $_GET["token"];
                 }

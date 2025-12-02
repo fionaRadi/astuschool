@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $db = new Mypdo();
     $user = $db->getUserByEmail($email);
     if(empty($user)){
-        $_SESSION["error"][] = "Adresse email introuvable.";
+        $_SESSION["errors"][] = "Adresse email introuvable.";
         header("Location: front-reset-request.php");
     }
     else{

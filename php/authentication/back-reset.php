@@ -3,14 +3,14 @@ include_once 'header.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if ($_POST["password"]!=$_POST["confirm_password"]) {
-        $_SESSION["error"][] = "Les deux mot de passe sont different *";
+        $_SESSION["errors"][] = "Les deux mot de passe sont different *";
     }
     else{
         $db = new Mypdo();
 
         $userId = $db->getUserIdByToken($_SESSION["token"]);
         if($userId == -1){
-            $_SESSION["error"][] = "le token n'existe pas";
+            $_SESSION["errors"][] = "le token n'existe pas";
         }
         else{
             $email = $db->getUserByID($userId)['email'];
@@ -19,9 +19,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $_SESSION["succes"][] = "Mot de passe réinitialisé avec succès !";
                 header("Location: front-login.php");
             } else{
-                $_SESSION["error"][] = "Adresse email introuvable.";
+                $_SESSION["errors"][] = "Adresse email introuvable.";
             }
         }
     }
-    header("Location: reset-request.php");
+    header("Location: front-reset-request.php");
 }

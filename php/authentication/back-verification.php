@@ -13,12 +13,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: front-login.php");
         }
         else{
-            $_SESSION["error"][] = "Probleme lors de l'insertion de l'utilisateur";
+            $_SESSION["errors"][] = "Probleme lors de l'insertion de l'utilisateur";
             header("Location: front-register.php");
         }
     }
     else{
-        $_SESSION["error"][] = "Code de verification incorrect";
+        $_SESSION["errors"][] = "Code de verification incorrect";
         header("Location: front-verification.php");
     }
 }

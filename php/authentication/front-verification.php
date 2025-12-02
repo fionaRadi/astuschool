@@ -17,7 +17,7 @@ include_once 'header.php';
         <section class="autentication-container">
             <h1>validation</h1>
             <?php
-                include_once './succes-error-message.php';
+                include_once '../succes-error-message.php';
             ?>
             <form action="back-verification.php" method="POST">
                 <input type="text" name="code" placeholder="Code de verification *" required>
