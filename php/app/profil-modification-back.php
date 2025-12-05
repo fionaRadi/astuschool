@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
         $tmpName = $_FILES['image']['tmp_name'];
         $extension = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
         //verifier si l'extention est bonne
-        if (in_array($extension, $db->getAllowedExtensions())) {
+        if (in_array(strtolower($extension), $db->getAllowedExtensions())) {
             $db->deleteImageByUserId($_SESSION["user_id"]);
             $imageName = $_SESSION["user_id"].".".$extension; 
             move_uploaded_file($tmpName, '../../image/ProfilImage/'. $imageName);
