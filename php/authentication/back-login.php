@@ -1,9 +1,6 @@
 <?php
-require_once '../pdo.php';
-session_start();
+include_once 'header.php';
 
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST["email"];
@@ -21,11 +18,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: ../app/dashboard_admin.php");
         }
         else{
+            $mail = new Mail();
+            $mail->newConnection($_SESSION["email"]);
             header("Location: ../app/dashboard.php");
         }
     } else {
-        $_SESSION["error"] = "Email ou mot de passe incorrect.";
-        header("Location: login.php");
+        $_SESSION["errors"][] = "Email ou mot de passe incorrect.";
+        header("Location: front-login.php");
     }
 }
-?>

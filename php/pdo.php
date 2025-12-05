@@ -6,8 +6,11 @@ class Mypdo
     public function __construct()
     {
         try {
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+
+            //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
+
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -26,12 +29,69 @@ class Mypdo
         return $user;
     }
 
+    function getUserByID($id){
+        $sql = "SELECT * FROM as_utilisateur WHERE id_user = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$id]);
+        $user = $stmt->fetch();
+        return $user;
+    }
+
     function addUser($username, $email, $password, $account_type){
         $password = password_hash($password, PASSWORD_DEFAULT);
         $sql = "INSERT INTO as_utilisateur (username, email, password, account_type) VALUES (?, ?, ?, ?)";
         $stmt = $this->bddLink->prepare($sql);
         return $stmt->execute([$username, $email, $password, $account_type]);
     }
+
+    function addConfirationCode($email){
+        $code = rand(100000, 999999);
+        var_dump($code);
+        try {
+            $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
+                    VALUES (?, ?, NOW()) 
+                    ON DUPLICATE KEY UPDATE code = ?, date_created = NOW()";
+
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$email, $code, $code]);
+            return $code;
+        }
+        catch (PDOException $e) {
+            var_dump($e->getMessage());
+            return false;
+        }
+    }
+    public function checkConfirmationCode($email, $code) {
+        try {
+            $sql = "SELECT * FROM as_user_confirmation_code WHERE email = ?";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$email]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$result) {
+                return false;
+            }
+            if ((string)$result['code'] === (string)$code) {
+
+                //temporaire mais fait faire en sorte qu'au bout de 15 min y ce suppr dans la base
+                /*$dateCreation = new DateTime($result['date_created']);
+                $now = new DateTime();
+                $interval = $now->diff($dateCreation);
+                if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
+                    return false; 
+                }*/
+                $delSql = "DELETE FROM as_user_confirmation_code WHERE email = ?";
+                $delStmt = $this->bddLink->prepare($delSql);
+                $delStmt->execute([$email]);
+
+                return true;
+            }
+            return false;
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    
 
     function resetPassword($email, $password){
         $newPassword = password_hash($password, PASSWORD_DEFAULT);
@@ -62,8 +122,7 @@ class Mypdo
             }
         }
     }
-
-
+    
     function getImageByUserId($userId){
         $hasImage = false;
 
@@ -84,14 +143,14 @@ class Mypdo
         $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId, $userId]);
-        return $stmt->fetchColumn();//renvoi le nombre de connexions
+        return $stmt->fetchColumn();
     }
 
     function getNbSharedDocumentsByUserId($userId){
         $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId]);
-        return $stmt->fetchColumn(); //renvoi le nombre de doc partager
+        return $stmt->fetchColumn();
     }
 
 
@@ -105,6 +164,7 @@ class Mypdo
     function getBddLink(){
         return $this->bddLink;
     }
+
 
     function getMessages(){
         $id_author = $_GET["destination"];
@@ -125,5 +185,49 @@ class Mypdo
             }
         }
     }
+
+    function createToken($userId) {
+        try {
+            $token = bin2hex(random_bytes(16)); 
+            $sql = "INSERT INTO as_token (id_user, token_value, date_created) 
+                    VALUES (?, ?, NOW()) 
+                    ON DUPLICATE KEY UPDATE token_value = ?, date_created = NOW()";
+            
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$userId, $token, $token]);
+            return $token;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function getUserIdByToken($token) {
+        try {
+            $sql = "SELECT id_user FROM as_token WHERE token_value = ? LIMIT 1";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$token]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($result) {
+
+                $dateCreation = new DateTime($result['date_created']);
+                $now = new DateTime();
+                $interval = $now->diff($dateCreation);
+                if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
+                    return false; 
+                }
+                return (int) $result['id_user'];
+            } else {
+                return -1;
+            }
+        } catch (PDOException $e) {
+            return -1;
+        }
+    }
+    function checkPseudoExists($username){
+        $sql = "SELECT COUNT(*) FROM as_utilisateur WHERE username = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$username]);
+        $count = $stmt->fetchColumn();
+        return $count > 0;
+    }
 }
-?>

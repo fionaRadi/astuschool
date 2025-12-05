@@ -1,5 +1,5 @@
-<?php include 'header.php';?>
-<?php
+<?php include 'header.php';
+require_once '../pdo.php';
 $month = date('m');
 $year = date('Y');
 
@@ -7,7 +7,7 @@ $firstDay = strtotime("$year-$month-01");
 $daysInMonth = date('t', $firstDay);
 $startWeek = date('N', $firstDay);
 
-$db = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+$db = new Mypdo();
 
 
 // Récupération des événements

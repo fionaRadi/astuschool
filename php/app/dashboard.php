@@ -58,4 +58,3 @@ foreach($bibliotheques as $bibli){
 </body>
 </html>
 <?php include 'footer.php'; 
- ?>

@@ -91,14 +91,25 @@ h2 {
   grid-template-columns: 1fr 1fr
 }
 
+ul {
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
 .error-message {
-  display: inline;
-  color: red;
+  display: list-item;
+  color: #dc3545;
+  font-weight: 500;
+  padding: 2px 0;
+  list-style-position: inside; 
 }
 
 .succes-message {
-  display: inline;
-  color: green;
+  display: list-item;
+  color: #28a745;
+  font-weight: 500;
+  padding: 2px 0;
+  list-style-position: inside; 
 }
 
 footer {
