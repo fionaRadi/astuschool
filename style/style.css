@@ -384,10 +384,22 @@ a:has(.profil-container-info){
   overflow-y: scroll;
   height: 60%;
 } 
-.panel .msg_saisie{
-  width:100%;
+.saisie{
+  display : grid;
+  grid-template-columns: 90% 10%;
+}
+.saisie input{
+  grid-column: 1/3;
+  width:90%;
   height:20%;
   border-color: #333;
+  padding-right : 10% ;
+}
+.saisie .fa-paper-plane{
+  color: #5a5af5;
+  grid-column: 2/3;
+  position : absolute;
+  justify-self: right;
 }
 .msg .msg_1{
   align-self: flex-start;

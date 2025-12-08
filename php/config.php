@@ -1,6 +1,6 @@
 <?php
 try {
-    $pdo = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2401756", "p2401756","757328");
+    $pdo = new PDO("mysql:host=localhost;dbname=astuschool", "root","");
 } catch (PDOException $e) {
     die("Erreur de connexion : " . $e->getMessage());
 }

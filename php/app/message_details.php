@@ -15,8 +15,9 @@ $id_friend = $_GET["destination"];
         $db->getMessages();
         echo "</section>";
         ?>
-        <form method="POST">
-        <input type="text" name="content" class = "msg_saisie" required></input>
+        <form class="saisie" method="POST">
+        <input type="text" name="content" required></input>
+        <i class="fa-solid fa-paper-plane"></i>
         <button type="submit">Envoyer le message</button>
         </form>
         <?php
