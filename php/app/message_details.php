@@ -17,8 +17,7 @@ $id_friend = $_GET["destination"];
         ?>
         <form class="saisie" method="POST">
         <input type="text" name="content" required></input>
-        <i class="fa-solid fa-paper-plane"></i>
-        <button type="submit">Envoyer le message</button>
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
         </form>
         <?php
             if(!empty($_POST["content"])){
