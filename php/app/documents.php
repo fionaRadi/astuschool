@@ -1,3 +1,3 @@
 <?php include 'header.php'; ?>
 <h1>documents</h1>
-<?php include 'footer.php'; ?>
+<?php include 'footer.php';

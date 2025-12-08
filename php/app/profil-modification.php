@@ -28,4 +28,4 @@ $db = new Mypdo();
         <input id="email" name="email" type="email" value="<?php echo $_SESSION["email"]; ?>" required>
         <button type="submit" name="update_profile" class="btn-primary">Enregistrer les modifications</button>
     </form>
-<?php include 'footer.php'; ?>
+<?php include 'footer.php';

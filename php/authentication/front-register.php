@@ -1,5 +1,5 @@
 <?php
-session_start();
+include_once 'header.php';
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -14,17 +14,9 @@ session_start();
         <section class="autentication-container">
             <h1>Créer un compte</h1>
             <?php
-                if(isset($_SESSION["error"])){
-                    ?>
-                    <p class="error-message" ><?php echo $_SESSION["error"]; ?></p>
-                    <?php
-                    unset($_SESSION["error"]);
-                }
-                if(isset($_SESSION["account_type"])){
-                    var_dump($_SESSION["account_type"]);
-                }
+                include_once '../succes-error-message.php';
             ?>
-            <form id="registerForm" action="register-back.php" method="POST">
+            <form id="registerForm" action="back-register.php" method="POST">
                 <input type="email" name="email" placeholder="Email *" <?php if(!empty($_SESSION["email"])){echo "value=".$_SESSION["email"];}?> required>
                 <input type="text" name="username" placeholder="Identifiant *" <?php if(!empty($_SESSION["username"])){echo "value=".$_SESSION["username"];} ?> required>
                 <input type="password" name="password" placeholder="Mot de passe *" required>
@@ -35,7 +27,7 @@ session_start();
                     <label><input type="radio" name="account_type" value="professeur" <?php if(isset($_SESSION["account_type"]) && ($_SESSION["account_type"]=="professeur")){echo "checked";}?> required> Professeur</label>
                 </section>
                 <button class="btn btn-primary" type="submit">Créer un compte</button>
-                <button class="btn btn-secondary" onclick="location.href='login.php'">Se connecter</button>
+                <button class="btn btn-secondary" onclick="location.href='front-login.php'">Se connecter</button>
             </form>
             </section>
     </main>
@@ -45,4 +37,3 @@ session_start();
 unset($_SESSION["email"]);
 unset($_SESSION["username"]);
 unset($_SESSION["account_type"]);
-?>
