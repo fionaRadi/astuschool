@@ -162,7 +162,7 @@ CREATE TABLE `as_doc` (
 
 -- --------------------------------------------------------
 INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`) VALUES
-(1, 'Introduction à l\'Algèbre', 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00'),
+(1, "Introduction à l\'Algèbre", 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00'),
 (2, 'Le Modèle OSI', 1, 'Master', 'Informatique', '2023-10-02 07:15:00'),
 (3, 'La Révolution Française', 2, 'Master', 'Histoire', '2023-10-05 12:00:00'),
 (4, 'Programmation Orientée Objet', 1, 'Master', 'Informatique', '2023-10-10 08:45:00'),
@@ -433,3 +433,96 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+SET NAMES utf8mb4;
+
+-- 1. AJOUT D'UTILISATEURS (Nécessaire pour les relations)
+-- On ajoute Alice (id 2) et Bob (id 3) pour peupler les autres tables
+INSERT IGNORE INTO `as_utilisateur` (`id_user`, `email`, `username`, `password`, `account_type`) VALUES
+(2, 'alice@etudiant.fr', 'Alice_Student', '$2y$10$dummyHashAlice', 'user'),
+(3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user');
+
+-- --------------------------------------------------------
+
+-- 2. TABLE : as_amitie (Alice est amie avec l'Admin et Bob)
+INSERT IGNORE INTO `as_amitie` (`id_user1`, `id_user2`) VALUES
+(1, 2), -- Admin <-> Alice
+(2, 3); -- Alice <-> Bob
+
+-- --------------------------------------------------------
+
+-- 3. TABLE : as_groupe_revision
+INSERT IGNORE INTO `as_groupe_revision` (`id_group`, `group_name`) VALUES
+(1, 'Groupe Maths L1'),
+(2, 'Projet Informatique'),
+(3, 'Anglais Avancé');
+
+-- --------------------------------------------------------
+
+-- 4. TABLE : as_appartient_groupe (Lier utilisateurs aux groupes)
+INSERT IGNORE INTO `as_appartient_groupe` (`id_user`, `id_group`) VALUES
+(2, 1), -- Alice dans Maths
+(2, 2), -- Alice dans Info
+(3, 2); -- Bob dans Info
+
+-- --------------------------------------------------------
+
+-- 5. TABLE : as_creneau (Création de créneaux horaires)
+INSERT IGNORE INTO `as_creneau` (`id_slot`, `place`, `day`, `hour`, `type`) VALUES
+(1, 'Salle 204', '2023-12-01', '08:00', 'Cours'),
+(2, 'Bibliothèque Doua', '2023-12-01', '14:00', 'Revision'),
+(3, 'Salle TP Info', '2023-12-02', '10:00', 'TP');
+
+-- --------------------------------------------------------
+
+-- 6. TABLE : as_a_planifie (Lier utilisateurs aux créneaux)
+INSERT IGNORE INTO `as_a_planifie` (`id_slot`, `id_user`, `slot_name`) VALUES
+(1, 2, 'Cours de Maths'),
+(2, 2, 'Révisions Partiel'),
+(3, 3, 'TP Java');
+
+-- --------------------------------------------------------
+
+-- 7. TABLE : as_a_consulte (Historique de lecture)
+-- Note : Les ID_DOC 1, 5, 10 doivent exister dans as_doc
+INSERT IGNORE INTO `as_a_consulte` (`id_user`, `id_doc`, `date_consult`) VALUES
+(2, 1, '2023-11-15 10:30:00'), -- Alice a lu Intro Algèbre
+(2, 5, '2023-11-16 14:00:00'), -- Alice a lu Droit Const.
+(3, 10, '2023-11-17 09:15:00'); -- Bob a lu Bases SQL
+
+-- --------------------------------------------------------
+
+-- 8. TABLE : as_edt (Emploi du temps - structure simple)
+INSERT IGNORE INTO `as_edt` (`id_sched`) VALUES
+(1),
+(2),
+(3);
+
+-- --------------------------------------------------------
+
+-- 9. TABLE : as_events_calendrier
+INSERT IGNORE INTO `as_events_calendrier` (`id_event`, `titre`, `date`) VALUES
+(1, 'Rentrée Universitaire', '2023-09-04'),
+(2, 'Partiels Semestre 1', '2023-12-18'),
+(3, 'Vacances de Noël', '2023-12-23');
+
+-- --------------------------------------------------------
+
+-- 10. TABLE : as_message (Discussion)
+INSERT IGNORE INTO `as_message` (`msg_id`, `msg_content`, `id_author`, `msg_vu`, `date_message`) VALUES
+(1, 'Salut, tu as avancé sur le projet ?', 2, 1, '2023-11-10 09:00:00'),
+(2, 'Oui, j ai fini la partie BDD.', 3, 0, '2023-11-10 09:05:00'),
+(3, 'Super, on se voit demain à la BU ?', 2, 0, '2023-11-10 09:10:00');
+
+-- --------------------------------------------------------
+
+-- 11. TABLE : as_token (Tokens de sécurité/connexion)
+INSERT IGNORE INTO `as_token` (`id_token`, `id_user`, `token_value`, `date_created`) VALUES
+(1, 2, 'a1b2c3d4e5_token_alice', NOW()),
+(2, 3, 'f6g7h8i9j0_token_bob', NOW());
+
+-- --------------------------------------------------------
+
+-- 12. TABLE : as_user_confirmation_code (Codes de validation email)
+INSERT IGNORE INTO `as_user_confirmation_code` (`id_code`, `email`, `code`, `date_created`) VALUES
+(1, 'alice@etudiant.fr', '123456', NOW()),
+(2, 'bob@etudiant.fr', '654321', NOW());
