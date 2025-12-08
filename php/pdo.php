@@ -10,7 +10,7 @@ class Mypdo
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
             //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -230,4 +230,140 @@ class Mypdo
         $count = $stmt->fetchColumn();
         return $count > 0;
     }
+
+    function filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate){
+        // Préparation de la requête documents
+        $query = "
+            SELECT *
+            FROM as_doc d 
+            join as_utilisateur as u on d.author = u.id_user
+            WHERE 1=1
+        ";
+
+        $params = [];
+
+        if ($filtreAuthor) {
+            $query .= " AND d.author LIKE :author";
+            $params['author'] = "%" . $filtreAuthor . "%";
+        }
+
+        if ($filtreTitre) {
+            $query .= " AND d.doc_name LIKE :doc_name";
+            $params['doc_name'] = "%" . $filtreTitre . "%";
+        }
+
+        if ($filtreContenu) {
+            $query .= " AND d.doc_content LIKE :doc_content";
+            $params['doc_content'] = "%" . $filtreContenu . "%";
+        }
+
+        if ($filtreSujet) {
+            $query .= " AND d.subject LIKE :subject";
+            $params['subject'] = "%" . $filtreSujet . "%";
+        }
+
+        if ($filtreEtudes) {
+            $query .= " AND d.study_lvl LIKE :study_lvl";
+            $params['study_lvl'] = "%" . $filtreEtudes . "%";
+        }
+        try {
+            var_dump($query);
+            $stmt = $this->bddLink->prepare($query);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            error_log('DB error in filterDocument: ' . $e->getMessage());
+            return [];
+        }
+    }
+
+    function recentDocument($userId) {
+        try {
+            $sql = "select * from as_a_consulte 
+            join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
+            join as_utilisateur on as_doc.author = as_utilisateur.id_user
+            where as_a_consulte.id_user = ? 
+            order by date_consult desc";
+
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$userId]);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    public function addDocument($name, $authorId, $studyLvl, $subject) {
+        try {
+            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject, date_doc) 
+                    VALUES (?, ?, ?, ?, ?, NOW())";
+            
+            $stmt = $this->bddLink->prepare($sql);
+            
+            $success = $stmt->execute([
+                $name, 
+                $authorId, 
+                $studyLvl, 
+                $subject
+            ]);
+
+            if ($success) {
+                $idDoc = $this->bddLink->lastInsertId();
+                return $idDoc;
+            } else {
+                return false;
+            }
+
+        } catch (PDOException $e) {
+            echo "Erreur : " . $e->getMessage(); 
+            return false;
+        }
+    }
+
+    function getDocumentById($idDoc) {
+        try {
+            $sql = "SELECT as_doc.*, as_utilisateur.username 
+                    FROM as_doc 
+                    LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
+                    WHERE id_doc = ?";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$idDoc]);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function recordConsultation($idUser, $idDoc) {
+        try {
+            $sqlDelete = "DELETE FROM as_a_consulte WHERE id_user = ? AND id_doc = ?";
+            $stmtDelete = $this->bddLink->prepare($sqlDelete);
+            $stmtDelete->execute([$idUser, $idDoc]);
+
+            $sqlInsert = "INSERT INTO as_a_consulte (id_user, id_doc, date_consult) VALUES (?, ?, NOW())";
+            $stmtInsert = $this->bddLink->prepare($sqlInsert);
+            $stmtInsert->execute([$idUser, $idDoc]);
+
+            $sqlCount = "SELECT COUNT(*) FROM as_a_consulte WHERE id_user = ?";
+            $stmtCount = $this->bddLink->prepare($sqlCount);
+            $stmtCount->execute([$idUser]);
+            $nbConsultations = $stmtCount->fetchColumn();
+
+            if ($nbConsultations > 10) {
+                $sqlClean = "DELETE FROM as_a_consulte 
+                            WHERE id_user = ? 
+                            ORDER BY date_consult ASC 
+                            LIMIT 1";
+                $stmtClean = $this->bddLink->prepare($sqlClean);
+                $stmtClean->execute([$idUser]);
+            }
+
+            return true;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 }
+

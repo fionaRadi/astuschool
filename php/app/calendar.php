@@ -11,7 +11,7 @@ $db = new Mypdo();
 
 
 // Récupération des événements
-$req = $db->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
+//$req = $db->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
 $events = $req->fetchAll(PDO::FETCH_ASSOC);
 ?>
 

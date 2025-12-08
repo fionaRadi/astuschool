@@ -1,0 +1,56 @@
+<?php 
+include 'header.php'; 
+require_once '../pdo.php';
+?>
+
+<section class="document-view-container">
+
+    <?php
+    if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+        $idDoc = $_GET['id'];
+        $db = new Mypdo();
+
+        $doc = $db->getDocumentById($idDoc);
+
+        if ($doc) {
+            if (isset($_SESSION['user_id'])) {
+                $db->recordConsultation($_SESSION['user_id'], $idDoc);
+            }
+            ?>
+            
+            <article class="document-full">
+                <section class="doc-header">
+                    <h1><?php echo htmlspecialchars($doc['doc_name']); ?></h1>
+                    
+                    <section class="doc-meta">
+                        <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
+                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                    </section>
+                    
+                    <p class="author">
+                        Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
+                    </p>
+                </section>
+                
+                <hr>
+
+                <section class="doc-actions">
+                    <button onclick="history.back()">← Retour</button>
+                </section>
+            </article>
+
+            <?php
+        } else {
+            // Si l'ID ne correspond à aucun document
+            echo "<p class='error'>Ce document n'existe pas ou a été supprimé.</p>";
+        }
+
+    } else {
+        // Si aucun ID n'est fourni dans l'URL
+        echo "<p class='error'>Aucun document sélectionné.</p>";
+    }
+    ?>
+
+</section>
+<?php include 'footer.php'; ?>
