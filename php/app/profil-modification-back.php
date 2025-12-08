@@ -15,6 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
     if (isset($_FILES['image']) && $_FILES['image']['error'] === 0) {
         $tmpName = $_FILES['image']['tmp_name'];
         $extension = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+<<<<<<< HEAD
+=======
+        //verifier si l'extention est bonne
+>>>>>>> 7cf64a1a2bff3afba9cf85760387f82e875d62ac
         if (in_array(strtolower($extension), $db->getAllowedExtensions())) {
             $db->deleteImageByUserId($_SESSION["user_id"]);
             $imageName = $_SESSION["user_id"].".".$extension; 

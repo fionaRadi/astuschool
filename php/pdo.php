@@ -165,6 +165,27 @@ class Mypdo
         return $this->bddLink;
     }
 
+
+    function getMessages(){
+        $id_author = $_GET["destination"];
+        $id_user = $this -> getUserByEmail($_SESSION["email"])["id_user"];
+        $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE (id_dest=? AND id_author = ?) OR (id_dest=? AND id_author = ?) ORDER BY date_message ASC");
+        $req -> bindparam(1, $id_user);
+        $req -> bindparam(2, $id_author);
+        $req -> bindparam(4, $id_user);
+        $req -> bindparam(3, $id_author);
+        $req -> execute();
+        $messages = $req->fetchAll();
+        foreach($messages as $row){
+            if($row["id_author"]==$id_author){
+                echo "<p class = msg_1 >".$row["msg_content"]."</p></br>";
+            }
+            else{
+                echo "<p class = msg_2 >".$row["msg_content"]."</p></br>";
+            }
+        }
+    }
+
     function createToken($userId) {
         try {
             $token = bin2hex(random_bytes(16)); 
@@ -209,6 +230,7 @@ class Mypdo
         $count = $stmt->fetchColumn();
         return $count > 0;
     }
+<<<<<<< HEAD
 
     function filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate){
         // Préparation de la requête documents
@@ -255,4 +277,6 @@ class Mypdo
         }
     }
     
+=======
+>>>>>>> 7cf64a1a2bff3afba9cf85760387f82e875d62ac
 }
