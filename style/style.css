@@ -101,7 +101,7 @@ ul {
   color: #dc3545;
   font-weight: 500;
   padding: 2px 0;
-  list-style-position: inside; 
+  list-style-position: inside;
 }
 
 .succes-message {
@@ -109,7 +109,7 @@ ul {
   color: #28a745;
   font-weight: 500;
   padding: 2px 0;
-  list-style-position: inside; 
+  list-style-position: inside;
 }
 
 footer {
@@ -266,7 +266,7 @@ header {
   gap: 10px;
 }
 
-a:has(.profil-container-info){
+a:has(.profil-container-info) {
   text-decoration: none;
   color: inherit;
 }
@@ -313,7 +313,7 @@ a:has(.profil-container-info){
   height: 60vw;
   max-width: none;
   text-align: left;
-} 
+}
 
 #map {
   width: 450px;
@@ -326,64 +326,182 @@ a:has(.profil-container-info){
 /*Calendrier*/
 
 .calendar {
-    width: 320px;
-    padding: 20px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
-    font-family: "Poppins", sans-serif;
+  width: 320px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  font-family: "Poppins", sans-serif;
 }
 
 .calendar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .calendar-header button {
-    background: none;
-    border: none;
-    font-size: 24px;
-    cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
 }
 
 .calendar-header h2 {
-    font-size: 20px;
-    margin: 0;
+  font-size: 20px;
+  margin: 0;
 }
 
 .calendar-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    margin-top: 15px;
-    color: #888;
-    font-size: 14px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 15px;
+  color: #888;
+  font-size: 14px;
 }
 
 .calendar-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    margin-top: 10px;
-    gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 10px;
+  gap: 6px;
 }
 
 .calendar-days div {
-    text-align: center;
-    padding: 10px 0;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 15px;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
 }
 
 .calendar-days div:hover {
-    background: #eee;
+  background: #eee;
 }
 
 .calendar-days .inactive {
-    color: #bbb;
+  color: #bbb;
 }
 
 .calendar-days .active {
-    background: #6c63ff;
-    color: #fff;
+  background: #6c63ff;
+  color: #fff;
+}
+
+/* Recherche documents */
+
+
+
+#topDocs h1 {
+  display: flex;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+
+
+#corpsDocs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #f4f4f4;
+  position: relative;
+}
+
+
+
+.groupe-gauche,
+.groupe-droite {
+  flex: 1;
+  display: flex;
+  #boutonMesDocs:hover {
+    background-color: #5a5af5;
+    h2 {
+      color: white;
+    }
+  }
+
+  button:hover {
+    background-color: grey;
+    h2 {
+      color: white;
+    }
+  }
+}
+
+
+
+.groupe-droite {
+  justify-content: flex-end;
+}
+
+
+
+.groupe-centre {
+  flex: 3;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  button:hover {
+    background-color: grey;
+    color: white;
+  }
+}
+
+
+
+#groupe-centre input {
+  flex: 2.5;
+}
+
+
+
+#groupe-centre button {
+  flex: 0.5;
+}
+
+
+
+#form_docs {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  z-index: 100;
+  width: 150px;
+}
+
+#form_docs input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+#form_docs button {
+  width: 100%;
+  padding: 10px;
+  background-color: #5a5af5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#form_docs button:hover {
+  background-color: #6a11cb;
+}
+
+#documents_list {
+  margin-top: 20px;
 }
