@@ -52,7 +52,7 @@ CREATE TABLE `as_appartient_groupe` (
 CREATE TABLE `as_a_consulte` (
   `id_user` int(11) NOT NULL,
   `id_doc` int(11) NOT NULL,
-  `date_consult` date NOT NULL
+  `date_consult` DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
@@ -154,7 +154,6 @@ CREATE TABLE `as_creneau` (
 CREATE TABLE `as_doc` (
   `id_doc` int(11) NOT NULL,
   `doc_name` varchar(50) NOT NULL,
-  `doc_content` varchar(500) NOT NULL,
   `author` int(11) NOT NULL,
   `study_lvl` varchar(50) NOT NULL,
   `subject` varchar(100) NOT NULL,
@@ -162,6 +161,27 @@ CREATE TABLE `as_doc` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
+INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`) VALUES
+(1, 'Introduction à l\'Algèbre', 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00'),
+(2, 'Le Modèle OSI', 1, 'Master', 'Informatique', '2023-10-02 07:15:00'),
+(3, 'La Révolution Française', 2, 'Master', 'Histoire', '2023-10-05 12:00:00'),
+(4, 'Programmation Orientée Objet', 1, 'Master', 'Informatique', '2023-10-10 08:45:00'),
+(5, 'Droit Constitutionnel', 3, 'Master', 'Droit', '2023-10-12 09:00:00'),
+(6, 'Chimie Organique', 2, 'Master', 'Chimie', '2023-10-15 14:20:00'),
+(7, 'Marketing Digital', 1, 'Master', 'Marketing', '2023-10-18 07:00:00'),
+(8, 'Philosophie de Kant', 3, 'Terminale', 'Philosophie', '2023-10-20 11:30:00'),
+(9, 'Macroéconomie', 2, 'Master', 'Économie', '2023-10-22 06:00:00'),
+(10, 'Bases de données SQL', 1, 'BTS SIO', 'Informatique', '2023-10-25 13:10:00'),
+(11, 'Physique Quantique', 2, 'Master 1', 'Physique', '2023-10-28 08:00:00'),
+(12, 'Littérature Anglaise', 3, 'Licence 3', 'Anglais', '2023-11-01 10:45:00'),
+(13, 'Gestion de Projet Agile', 1, 'Master 2', 'Gestion', '2023-11-03 13:20:00'),
+(14, 'Anatomie Humaine', 2, 'Médecine 1', 'Biologie', '2023-11-05 07:15:00'),
+(15, 'Géopolitique Mondiale', 3, 'Terminale', 'Géographie', '2023-11-08 16:00:00'),
+(16, 'Javascript Moderne', 1, 'BTS SIO', 'Informatique', '2023-11-10 08:30:00'),
+(17, 'Comptabilité Générale', 2, 'BTS CG', 'Gestion', '2023-11-12 09:00:00'),
+(18, 'Psychologie Cognitive', 3, 'Licence 2', 'Psychologie', '2023-11-15 12:00:00'),
+(19, 'Algorithmique Avancée', 1, 'Master 1', 'Informatique', '2023-11-18 10:15:00'),
+(20, 'Droit des Affaires', 3, 'Master 1', 'Droit', '2023-11-20 15:45:00');
 
 --
 -- Structure de la table `as_edt`

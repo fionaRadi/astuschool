@@ -13,7 +13,7 @@
                 <i class="fa-solid fa-calendar"></i>
                 <span>Planning</span>
             </a>
-            <a href="documents.php?page=documents" class="<?php 
+            <a href="document/documents.php?page=documents" class="<?php 
                     if($_SESSION["current_page"] === 'documents'){echo 'active';}
                     else{echo'';} ?>">
                 <i class="fa-solid fa-book"></i>

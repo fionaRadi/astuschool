@@ -85,10 +85,6 @@ $filtreTitre   = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
 $filtreContenu = isset($_GET['content'])  ? trim($_GET['content'])  : null;
 $filtreDate    = isset($_GET['date'])     ? trim($_GET['date'])     : null;
 
-$articles = $db->filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate);
-$pseudos = $pdo->query("
-    SELECT DISTINCT author 
-    FROM as_doc 
-    WHERE author IS NOT NULL
-")->fetchAll(PDO::FETCH_COLUMN);
+$_SESSION['documentFilter'] = $db->filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate);
+header("Location: documents.php");
 ?>

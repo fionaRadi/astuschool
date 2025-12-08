@@ -11,13 +11,13 @@
 <section id="corpsDocs">
 
     <!-- Groupe gauche : filtres -->
-    <div class="groupe-gauche">
+    <section class="groupe-gauche">
 
         <button id="activeFiltre">
             <h2>Filtre</h2>
         </button>
 
-        <form method="GET" action="document-back.php" id="form_docs">
+        <form method="GET" action="documents-back.php" id="form_docs">
 
             <label>Niveau d'études</label>
             <select name="etudes">
@@ -56,34 +56,51 @@
 
         </form>
 
-    </div>
+    </section>
 
     <!-- Groupe centre : recherche -->
-    <div class="groupe-centre">
+    <section class="groupe-centre">
 
-        <form method="GET" action="document-back.php" id="recherche">
+        <form method="GET" action="documents-back.php" id="recherche">
             <input 
                 type="search" 
                 id="doc-search" 
                 name="docsearch" 
                 placeholder="Rechercher des ressources..." 
             />
-            <button id="rechercherDocs">🔎</button>
+            <button id="rechercherDocs">recherche</button>
         </form>
 
-    </div>
+    </section>
 
     <!-- Groupe droite -->
-    <div class="groupe-droite">
-        <a href="./mesdocs.php">
+    <section class="groupe-droite">
+        <a href="./mydocs.php">
             <button id="boutonMesDocs">
                 <h2>Gérer mes documents</h2>
             </button>
         </a>
-    </div>
+    </section>
 
-</section>
-
+    </section>
+        <?php
+            if (isset($_SESSION['documentFilter']) && !empty($_SESSION['documentFilter'])) {
+                $db = new Mypdo();
+                $Documents = $_SESSION['documentFilter'];
+                foreach ($Documents as $doc) {
+                    echo '<a href="document-view.php?id=' . $doc['id_doc'] . '" style="text-decoration:none; color:inherit;">';
+                    echo '<section class="document-item">';
+                    echo '<h4>' . htmlspecialchars($doc['doc_name']) . '</h4>';
+                    echo '<p>Auteur : ' . htmlspecialchars($doc['username']) . '</p>';
+                    echo '</section>';
+                    echo '</a>';
+                }
+                unset($_SESSION['documentFilter']);
+            } else {
+                include 'recentDocument.php';
+            }
+        ?>
+    </section>
 </body>
 
 <?php include 'footer.php'; ?>
