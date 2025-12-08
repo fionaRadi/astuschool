@@ -87,6 +87,7 @@
             if (isset($_SESSION['documentFilter']) && !empty($_SESSION['documentFilter'])) {
                 $db = new Mypdo();
                 $Documents = $_SESSION['documentFilter'];
+                echo '<h3>Recherche de Documents</h3>';
                 foreach ($Documents as $doc) {
                     echo '<a href="document-view.php?id=' . $doc['id_doc'] . '" style="text-decoration:none; color:inherit;">';
                     echo '<section class="document-item">';

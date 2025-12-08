@@ -12,27 +12,26 @@ foreach($bibliotheques as $bibli){
 ?>
 
 
-<div class="panel">
-        <div class="EDT-Accueil">
+<section class="panel">
+        <section class="EDT-Accueil">
             <h2>Emploi du temps</h2>
-            <div class="lienEDT">
+            <section class="lienEDT">
                 <p> a intégré </p>
-            </div>
-        </div>
+            </section>
+        </section>
         
 
-        <div class="Docs-Accueil">
-            <h2>Documents recemment consultés</h2>
-            <div class="lienDocs">
-                <p> a intégré </p>
-            </div>
-        </div>
+        <section class="Docs-Accueil">
+            <section class="lienDocs">
+                <?php include 'recentDocument.php';?>
+            </section>
+        </section>
 
-        <div class="Carte-Accueil">
+        <section class="Carte-Accueil">
             <h2>Cartes</h2>
 
             <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-            <div id="map"></div>
+            <section id="map"></section>
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
             <script>
@@ -52,8 +51,8 @@ foreach($bibliotheques as $bibli){
                 
 
             </script>
-        </div>
-</div>
+        </section>
+</section>
 </main>
 </body>
 </html>
