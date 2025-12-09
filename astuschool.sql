@@ -226,6 +226,7 @@ CREATE TABLE `as_message` (
   `msg_id` int(11) NOT NULL,
   `msg_content` varchar(200) NOT NULL,
   `id_author` int(11) DEFAULT NULL,
+  `id_dest` int(11) DEFAULT NULL,
   `msg_vu` int(11) NOT NULL,
   `date_message` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -510,8 +511,8 @@ INSERT IGNORE INTO `as_events_calendrier` (`id_event`, `titre`, `date`) VALUES
 -- 10. TABLE : as_message (Discussion)
 INSERT IGNORE INTO `as_message` (`msg_id`, `msg_content`, `id_author`, `msg_vu`, `date_message`) VALUES
 (1, 'Salut, tu as avancé sur le projet ?', 2, 1, '2023-11-10 09:00:00'),
-(2, 'Oui, j ai fini la partie BDD.', 3, 0, '2023-11-10 09:05:00'),
-(3, 'Super, on se voit demain à la BU ?', 2, 0, '2023-11-10 09:10:00');
+(2, 'Oui, j ai fini la partie BDD.', 1, 2, '2023-11-10 09:05:00'),
+(3, 'Super, on se voit demain à la BU ?', 2, 1, '2023-11-10 09:10:00');
 
 -- --------------------------------------------------------
 
