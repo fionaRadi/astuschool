@@ -88,17 +88,14 @@
                 $db = new Mypdo();
                 $Documents = $_SESSION['documentFilter'];
                 echo '<h3>Recherche de Documents</h3>';
-                foreach ($Documents as $doc) {
-                    echo '<a href="document-view.php?id=' . $doc['id_doc'] . '" style="text-decoration:none; color:inherit;">';
-                    echo '<section class="document-item">';
-                    echo '<h4>' . htmlspecialchars($doc['doc_name']) . '</h4>';
-                    echo '<p>Auteur : ' . htmlspecialchars($doc['username']) . '</p>';
-                    echo '</section>';
-                    echo '</a>';
-                }
+                include 'presentationDocuments.php';
                 unset($_SESSION['documentFilter']);
+
             } else {
-                include 'recentDocument.php';
+                $db = new Mypdo();
+                $Documents = $db->recentDocument($_SESSION['user_id']);
+                echo '<h3>Recherche de Documents</h3>';
+                include 'presentationDocuments.php';
             }
         ?>
     </section>

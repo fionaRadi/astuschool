@@ -32,9 +32,15 @@ require_once '../pdo.php';
                         Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
                     </p>
                 </section>
-                
+                <section>
+                    <iframe src="../../fichier/<?php echo $idDoc?>.pdf" width="600px" height="800px"></iframe>
+                </section>
                 <hr>
-
+                <?php 
+                    if($_SESSION['user_id'] == $doc['author']){
+                        echo '<button>supprimer document</button>';
+                    }
+                ?>
                 <section class="doc-actions">
                     <button onclick="history.back()">← Retour</button>
                 </section>

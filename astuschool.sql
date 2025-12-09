@@ -283,6 +283,7 @@ CREATE TABLE `as_user_confirmation_code` (
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+
 --
 -- Index pour les tables déchargées
 --

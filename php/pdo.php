@@ -9,8 +9,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -277,23 +277,6 @@ class Mypdo
         }
     }
 
-    function recentDocument($userId) {
-        try {
-            $sql = "select * from as_a_consulte 
-            join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
-            join as_utilisateur on as_doc.author = as_utilisateur.id_user
-            where as_a_consulte.id_user = ? 
-            order by date_consult desc";
-
-            $stmt = $this->bddLink->prepare($sql);
-            $stmt->execute([$userId]);
-
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        } catch (PDOException $e) {
-            return false;
-        }
-    }
 
     public function addDocument($name, $authorId, $studyLvl, $subject) {
         try {
@@ -331,6 +314,39 @@ class Mypdo
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$idDoc]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function getDocumentsByUserId($user_id) {
+        try {
+            $sql = "SELECT as_doc.*, as_utilisateur.username 
+                    FROM as_doc 
+                    LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
+                    WHERE as_doc.author = ?";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$user_id]);
+            return $stmt->fetchALL(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function recentDocument($userId) {
+        try {
+            $sql = "select * from as_a_consulte 
+            join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
+            join as_utilisateur on as_doc.author = as_utilisateur.id_user
+            where as_a_consulte.id_user = ? 
+            order by date_consult desc";
+
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$userId]);
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
         } catch (PDOException $e) {
             return false;
         }

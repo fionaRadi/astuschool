@@ -23,7 +23,11 @@ foreach($bibliotheques as $bibli){
 
         <section class="Docs-Accueil">
             <section class="lienDocs">
-                <?php include 'recentDocument.php';?>
+                <?php 
+                $db = new Mypdo();
+                $Documents = $db->recentDocument($_SESSION['user_id']);
+                echo '<h3>Recherche de Documents</h3>';
+                include 'presentationDocuments.php';?>
             </section>
         </section>
 
