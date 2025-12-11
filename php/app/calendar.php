@@ -23,7 +23,7 @@ Organisez vos cours et groupes de révision
 <div class="panel">
     <div class="calendar-gestion">
         <div class="add-panel" ><h3>Ajouter Cours</h3></div>
-        <div class="group-button">Creer Groupe</div>
+        <div class="group-button"><h3>Creer Groupe</h3></div>
     </div>
 
     <div class="calendar-header">

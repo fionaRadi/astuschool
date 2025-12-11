@@ -399,13 +399,13 @@ a:has(.profil-container-info) {
 }
 
 .add-panel {
-  background-color: #6a11cb !important; /* violet */
+  background-color: #6a11cb !important; 
   color: red !important;               
-  padding: 20px;          /* augmenter pour être visible */
+  padding: 20px;        
   border-radius: 10px;
-  width: 200px;           /* fixe pour tester */
+  width: 200px;        
   text-align: center;
-  display: inline-block;  /* s’assurer qu’il prend bien sa taille */
+  display: inline-block; 
 }
 
 

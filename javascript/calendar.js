@@ -58,3 +58,16 @@ nextBtn.addEventListener("click", (ev) => {
 renderCalendar();
 
 
+
+function ajouterCours() {
+    
+}
+
+
+const ajoutBtn = document.getElementById("next-month");
+
+ajoutBtn.addEventListener("click", ajouterCours);
+
+
+
+
