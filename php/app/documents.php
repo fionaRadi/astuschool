@@ -7,7 +7,7 @@
 <section id="topDocs">
     <h1>Documents en ligne</h1>
 </section>
-
+<section class = "panel">
 <section id="corpsDocs">
 
     <!-- Groupe gauche : filtres -->
@@ -93,11 +93,12 @@
 
             } else {
                 $db = new Mypdo();
-                $Documents = $db->recentDocument($_SESSION['user_id']);
+                $Documents = $db->filterDocument(null,null,null,null,null,null);
                 echo '<h3>Recherche de Documents</h3>';
                 include 'presentationDocuments.php';
             }
         ?>
+    </section>
     </section>
 </body>
 

@@ -33,7 +33,11 @@ require_once '../pdo.php';
                     </p>
                 </section>
                 <section>
-                    <iframe src="../../fichier/<?php echo $idDoc?>.pdf" width="600px" height="800px"></iframe>
+                    <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
+                    <?php if($doc["doc_file"]){
+                        echo "<iframe src='../../file/".$idDoc.".pdf' width='600px' height='800px'></iframe>";
+                    }?>
+                    
                 </section>
                 <hr>
                 <?php 

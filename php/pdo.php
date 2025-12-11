@@ -9,8 +9,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            //$this->bddLink = new PDO("mysql:host=localhost;dbname=databaseastuscool;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -267,7 +267,6 @@ class Mypdo
             $params['study_lvl'] = "%" . $filtreEtudes . "%";
         }
         try {
-            var_dump($query);
             $stmt = $this->bddLink->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -278,10 +277,10 @@ class Mypdo
     }
 
 
-    public function addDocument($name, $authorId, $studyLvl, $subject) {
+    public function addDocument($name, $authorId, $studyLvl, $subject, $content) {
         try {
-            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject, date_doc) 
-                    VALUES (?, ?, ?, ?, ?, NOW())";
+            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject,doc_content) 
+                    VALUES (?, ?, ?, ?, ?)";
             
             $stmt = $this->bddLink->prepare($sql);
             
@@ -289,7 +288,8 @@ class Mypdo
                 $name, 
                 $authorId, 
                 $studyLvl, 
-                $subject
+                $subject,
+                $content
             ]);
 
             if ($success) {
