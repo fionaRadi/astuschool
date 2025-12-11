@@ -4,11 +4,14 @@
     
     //$Documents = $db->recentDocument($_SESSION['user_id']);
     $Documents = $db->getDocumentsByUserId($_SESSION['user_id']);
-    echo '<h3>mes document</h3>';
+    echo '<section class="panel"><h2>Mes documents</h2>
+    <a href = "newDocument.php">
+        <button> Créer un nouveau document</button>
+    <a>';
     include 'presentationDocuments.php';
     ?>
-    <a href = "newDocument.php">
-        <button> cree un nouveau document</button>
-    <a>
+    </section>
+    
 <?php
 include 'footer.php'; 
+?>

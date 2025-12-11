@@ -267,7 +267,6 @@ class Mypdo
             $params['study_lvl'] = "%" . $filtreEtudes . "%";
         }
         try {
-            var_dump($query);
             $stmt = $this->bddLink->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -278,10 +277,10 @@ class Mypdo
     }
 
 
-    public function addDocument($name, $authorId, $studyLvl, $subject) {
+    public function addDocument($name, $authorId, $studyLvl, $subject, $content) {
         try {
-            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject, date_doc) 
-                    VALUES (?, ?, ?, ?, ?, NOW())";
+            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject,doc_content) 
+                    VALUES (?, ?, ?, ?, ?)";
             
             $stmt = $this->bddLink->prepare($sql);
             
@@ -289,7 +288,8 @@ class Mypdo
                 $name, 
                 $authorId, 
                 $studyLvl, 
-                $subject
+                $subject,
+                $content
             ]);
 
             if ($success) {
