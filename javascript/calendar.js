@@ -25,10 +25,15 @@ function renderCalendar() {
     }
 
     for (let i = 1; i <= lastDate; i++) {
-        calendarDays.innerHTML += `<div class="day">${i}</div>`;
+        let isToday = (i === new Date().getDate() &&month === new Date().getMonth() && year === new Date().getFullYear());
+        calendarDays.innerHTML += `<div class="day ${isToday ? "active" : ""}">${i}</div>`;
     }
 
+
+    
+
     const days = document.querySelectorAll(".day");
+    
     days.forEach(d => {
         d.addEventListener("click", () => {
             document.querySelectorAll(".active").forEach(a => a.classList.remove("active"));
@@ -37,13 +42,19 @@ function renderCalendar() {
     });
 }
 
-document.getElementById("prev-month").onclick = () => {
+const prevBtn = document.getElementById("prev-month");
+const nextBtn = document.getElementById("next-month");
+
+prevBtn.addEventListener("click", (ev) => {
     date.setMonth(date.getMonth() - 1);
     renderCalendar();
-};
-document.getElementById("next-month").onclick = () => {
+});
+
+nextBtn.addEventListener("click", (ev) => {
     date.setMonth(date.getMonth() + 1);
     renderCalendar();
-};
+});
 
 renderCalendar();
+
+

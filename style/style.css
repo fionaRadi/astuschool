@@ -388,8 +388,18 @@ a:has(.profil-container-info) {
   color: #fff;
 }
 
-/* Recherche documents */
+.add-panel {
+  background-color: #6a11cb !important; /* violet */
+  color: red !important;               
+  padding: 20px;          /* augmenter pour être visible */
+  border-radius: 10px;
+  width: 200px;           /* fixe pour tester */
+  text-align: center;
+  display: inline-block;  /* s’assurer qu’il prend bien sa taille */
+}
 
+
+/* Recherche documents */
 
 
 #topDocs h1 {

@@ -1,4 +1,4 @@
-<?php include 'header.php';
+<?php require_once 'header.php';
 require_once '../pdo.php';
 $month = date('m');
 $year = date('Y');
@@ -8,13 +8,12 @@ $daysInMonth = date('t', $firstDay);
 $startWeek = date('N', $firstDay);
 
 $db = new Mypdo();
+$pdo = $db->getBddLink();
 
-
-// Récupération des événements
-//$req = $db->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
+$req = $pdo->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
 $events = $req->fetchAll(PDO::FETCH_ASSOC);
-?>
-
+    
+    ?>
 
 Emploi du temps
 Organisez vos cours et groupes de révision
@@ -22,6 +21,10 @@ Organisez vos cours et groupes de révision
 
 
 <div class="panel">
+    <div class="calendar-gestion">
+        <div class="add-panel" ><h3>Ajouter Cours</h3></div>
+        <div class="group-button">Creer Groupe</div>
+    </div>
 
     <div class="calendar-header">
         <button id="prev-month">←</button>
