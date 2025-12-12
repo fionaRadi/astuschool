@@ -9,7 +9,8 @@ $_SESSION["current_page"] = "messages";?>
     <h2>Messages reçus</h2>
     <?php
     $db = new Mypdo();
-    $id_user = $db -> getUserByEmail($_SESSION["email"])["id_user"];
+    //$id_user = $db -> getUserByEmail($_SESSION["email"])["id_user"];
+    $id_user = $_SESSION['user_id'];
     $req = $db->getBddLink() -> prepare("SELECT DISTINCT id_author FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
     $req -> bindparam(1, $id_user);
     $req -> execute();

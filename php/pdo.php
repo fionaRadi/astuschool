@@ -9,8 +9,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -127,8 +127,8 @@ class Mypdo
         $hasImage = false;
 
         foreach ($this->extensions as $ext) {
-            if (file_exists("../../image/ProfilImage/".$_SESSION["user_id"].".".$ext)) {
-                $imagePath = "../../image/ProfilImage/".$_SESSION["user_id"].".".$ext;
+            if (file_exists("../../image/ProfilImage/".$userId.".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$userId.".".$ext;
                 $hasImage = true;
                 break;
             }
@@ -307,7 +307,7 @@ class Mypdo
 
     function getDocumentById($idDoc) {
         try {
-            $sql = "SELECT as_doc.*, as_utilisateur.username 
+            $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     WHERE id_doc = ?";
@@ -321,7 +321,7 @@ class Mypdo
 
     function getDocumentsByUserId($user_id) {
         try {
-            $sql = "SELECT as_doc.*, as_utilisateur.username 
+            $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     WHERE as_doc.author = ?";

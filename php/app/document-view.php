@@ -11,7 +11,6 @@ require_once '../pdo.php';
         $db = new Mypdo();
 
         $doc = $db->getDocumentById($idDoc);
-
         if ($doc) {
             if (isset($_SESSION['user_id'])) {
                 $db->recordConsultation($_SESSION['user_id'], $idDoc);
@@ -29,12 +28,13 @@ require_once '../pdo.php';
                     </section>
                     
                     <p class="author">
+                        <img src="<?php echo $db->getImageByUserId($doc['id_user']) ?>" alt="Profil" class="profile-pic-header">
                         Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
                     </p>
                 </section>
                 <section>
                     <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
-                    <?php if($doc["doc_file"]){
+                    <?php if(file_exists("../../file/ProfilImage/".$idDoc.".pdf")){
                         echo "<iframe src='../../file/".$idDoc.".pdf' width='600px' height='800px'></iframe>";
                     }?>
                     

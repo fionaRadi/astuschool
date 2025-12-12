@@ -232,7 +232,6 @@ CREATE TABLE IF NOT EXISTS `as_doc` (
   `subject` varchar(100) NOT NULL,
   `date_doc` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `doc_content` text,
-  `doc_file` int DEFAULT NULL,
   PRIMARY KEY (`id_doc`)
 ) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=latin1;
 
