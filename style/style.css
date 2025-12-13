@@ -439,7 +439,9 @@ a:has(.profil-container-info) {
   padding: 20px;
 }
 
-
+.invisible{
+  display : none;
+}
 
 
 #corpsDocs {

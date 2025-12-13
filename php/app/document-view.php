@@ -34,17 +34,21 @@ require_once '../pdo.php';
                 </section>
                 <section>
                     <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
-                    <?php if(file_exists("../../file/ProfilImage/".$idDoc.".pdf")){
+                    <?php if(file_exists("../../file/".$idDoc.".pdf")){
                         echo "<iframe src='../../file/".$idDoc.".pdf' width='600px' height='800px'></iframe>";
                     }?>
                     
                 </section>
                 <hr>
                 <?php 
-                    if($_SESSION['user_id'] == $doc['author']){
-                        echo '<button>supprimer document</button>';
-                    }
-                ?>
+                    if($_SESSION['user_id'] == $doc['author'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
+                        ?><form method="POST"><input type="text" class="invisible" name = "suppr" value="suppr"></input><button type=submit>Supprimer le document</button></form>
+                    <?php    
+                        if(!empty($_POST)){
+                        $db -> deleteDocument($idDoc);
+                        header("Location:./documents.php");
+                        }
+                    }?>
                 <section class="doc-actions">
                     <button onclick="history.back()">← Retour</button>
                 </section>
