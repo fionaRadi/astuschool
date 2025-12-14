@@ -23,7 +23,7 @@ use PHPMailer\PHPMailer\Exception;
 class Mail {
     private $mail;
     private $link = 'https://davin-unoratorical-disputatiously.ngrok-free.dev/astuschool/'; //lien de base vers le site web
-    private $sendMail = True;
+    private $sendMail = False;
 
     public function __construct(){
         $this->mail = new PHPMailer(true);  // Création d'une nouvelle instance. 'true' active les exceptions (erreurs détaillées)

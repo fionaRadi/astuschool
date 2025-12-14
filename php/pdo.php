@@ -92,6 +92,13 @@ class Mypdo
         }
     }
     
+    function getAccountType($userid){
+        $req = $this -> getBddLink() -> prepare("SELECT account_type FROM as_utilisateur WHERE id_user = ?");
+        $req -> bindparam(1,$userid);
+        $req -> execute();
+        $res = $req -> fetch();
+        return $res["account_type"];
+    }
 
     function resetPassword($email, $password){
         $newPassword = password_hash($password, PASSWORD_DEFAULT);
@@ -127,8 +134,8 @@ class Mypdo
         $hasImage = false;
 
         foreach ($this->extensions as $ext) {
-            if (file_exists("../../image/ProfilImage/".$_SESSION["user_id"].".".$ext)) {
-                $imagePath = "../../image/ProfilImage/".$_SESSION["user_id"].".".$ext;
+            if (file_exists("../../image/ProfilImage/".$userId.".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$userId.".".$ext;
                 $hasImage = true;
                 break;
             }
@@ -164,7 +171,13 @@ class Mypdo
     function getBddLink(){
         return $this->bddLink;
     }
-
+    function getConversations($id){
+        $req = $this -> bddLink -> prepare("SELECT DISTINCT id_author FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
+        $req -> bindparam(1, $id);
+        $req -> execute();
+        $res = $req->fetchAll();
+        return $res; 
+    }
 
     function getMessages(){
         $id_author = $_GET["destination"];
@@ -305,9 +318,20 @@ class Mypdo
         }
     }
 
+    function deleteDocument($id){
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_a_consulte WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_doc WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        if(file_exists("../../file/".$id.".pdf")){
+        unlink("../../file/".$id.".pdf");}
+    }
+
     function getDocumentById($idDoc) {
         try {
-            $sql = "SELECT as_doc.*, as_utilisateur.username 
+            $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     WHERE id_doc = ?";
@@ -321,7 +345,7 @@ class Mypdo
 
     function getDocumentsByUserId($user_id) {
         try {
-            $sql = "SELECT as_doc.*, as_utilisateur.username 
+            $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     WHERE as_doc.author = ?";
@@ -340,7 +364,7 @@ class Mypdo
             join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
             join as_utilisateur on as_doc.author = as_utilisateur.id_user
             where as_a_consulte.id_user = ? 
-            order by date_consult desc";
+            order by date_consult desc limit 3";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$userId]);

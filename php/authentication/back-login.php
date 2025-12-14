@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         var_dump($db->getUserByEmail($_SESSION["email"]));
         $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["id_user"];
         if($_SESSION["account_type"]=="admin"){
-            header("Location: ../app/dashboard_admin.php");
+            header("Location: ../app/dashboard.php");
         }
         else{
             $mail = new Mail();

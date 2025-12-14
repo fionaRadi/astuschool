@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_profile'])) {
             move_uploaded_file($tmpName, '../../image/ProfilImage/'. $imageName);
         }
         else {
-            $message = "l'image a pas la bonne extention(";
+            $message = "L'image n'a pas la bonne extension(";
             foreach ($db->getAllowedExtensions() as $ext) {
                 $message .= "".$ext." ";
             }

@@ -51,7 +51,8 @@ $db = new Mypdo();?>
 
 <?php
 if(!empty($_POST)){
-        $id_aut = $db->getUserByEmail($_SESSION["email"])["id_user"];
+    //$id_aut = $db->getUserByEmail($_SESSION["email"])["id_user"];
+    $id_aut = $_SESSION["user_id"];
 
 if (!empty($_FILES["optionalfile"]["name"])) {
 
