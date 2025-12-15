@@ -3,15 +3,28 @@
     try {
         if (!empty($Documents)) {
             foreach ($Documents as $doc) {
-                echo '<a href="document-view.php?id=' . $doc['id_doc'] . '" style="text-decoration:none; color:inherit;">';
-                echo '<section class="document-item">';
-                echo '<h4>' . htmlspecialchars($doc['doc_name']) . '</h4>';
-                echo '<section>';
-                    echo '<img src="../../image/ProfilImage/'.$db->getImageByUserId($doc['id_user']).'" alt="Profil" class="profile-pic-header">';
-                    echo '<p>Auteur : ' . htmlspecialchars($doc['username']) . '</p>';
-                echo '</section>';
-                echo '</section>';
-                echo '</a>';
+                ?>
+                <section class="document-item" style="position: relative;">
+                    
+                    <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner" style="text-decoration:none; color:inherit;"></a>
+
+                    <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
+
+                    <section class="doc-meta">
+                        <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
+                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                    </section>
+
+                    <section class="author-section-wrapper">
+                        <a href="profil.php?id=<?php echo $doc['id_user']; ?>" class="author-link" style="text-decoration:none; color:inherit;">
+                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['id_user']); ?>" alt="Profil" class="profile-pic-header">
+                            <p>Auteur : <?php echo htmlspecialchars($doc['username']); ?></p>
+                        </a>
+                    </section>
+
+                </section>
+                <?php
             }
         } else {
             echo "<p>Aucun document.</p>";

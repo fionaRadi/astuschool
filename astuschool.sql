@@ -239,27 +239,27 @@ CREATE TABLE IF NOT EXISTS `as_doc` (
 -- Déchargement des données de la table `as_doc`
 --
 
-INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`, `doc_content`, `doc_file`) VALUES
-(1, 'Introduction à l\'Algèbre', 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00', 'Document introductif présentant les bases de l’algèbre moderne et ses concepts fondamentaux.', NULL),
-(2, 'Le Modèle OSI', 1, 'Master', 'Informatique', '2023-10-02 07:15:00', 'Présentation détaillée des sept couches du modèle OSI et de leur rôle dans les réseaux.', NULL),
-(3, 'La Révolution Française', 2, 'Master', 'Histoire', '2023-10-05 12:00:00', 'Analyse des causes, événements majeurs et conséquences de la Révolution française.', NULL),
-(4, 'Programmation Orientée Objet', 1, 'Master', 'Informatique', '2023-10-10 08:45:00', 'Cours complet sur les principes de la programmation orientée objet et leurs applications.', NULL),
-(5, 'Droit Constitutionnel', 3, 'Master', 'Droit', '2023-10-12 09:00:00', 'Étude des fondements du droit constitutionnel et des institutions politiques.', NULL),
-(6, 'Chimie Organique', 2, 'Master', 'Chimie', '2023-10-15 14:20:00', 'Introduction aux réactions, structures et mécanismes fondamentaux de la chimie organique.', NULL),
-(7, 'Marketing Digital', 1, 'Master', 'Marketing', '2023-10-18 07:00:00', 'Présentation des stratégies et outils essentiels du marketing numérique moderne.', NULL),
-(8, 'Philosophie de Kant', 3, 'Terminale', 'Philosophie', '2023-10-20 11:30:00', 'Synthèse des concepts majeurs de la pensée kantienne et de leur portée philosophique.', NULL),
-(9, 'Macroéconomie', 2, 'Master', 'Économie', '2023-10-22 06:00:00', 'Document expliquant les grands agrégats macroéconomiques et leurs interactions.', NULL),
-(10, 'Bases de données SQL', 1, 'BTS SIO', 'Informatique', '2023-10-25 13:10:00', 'Introduction aux bases de données relationnelles et aux commandes SQL essentielles.', NULL),
-(11, 'Physique Quantique', 2, 'Master 1', 'Physique', '2023-10-28 08:00:00', 'Présentation des concepts fondamentaux de la mécanique quantique et de ses applications.', NULL),
-(12, 'Littérature Anglaise', 3, 'Licence 3', 'Anglais', '2023-11-01 10:45:00', 'Analyse des œuvres majeures de la littérature anglaise et de leurs auteurs.', NULL),
-(13, 'Gestion de Projet Agile', 1, 'Master 2', 'Gestion', '2023-11-03 13:20:00', 'Présentation des méthodes agiles et de leur mise en œuvre dans la gestion de projet.', NULL),
-(14, 'Anatomie Humaine', 2, 'Médecine 1', 'Biologie', '2023-11-05 07:15:00', 'Document décrivant les systèmes anatomiques du corps humain et leurs fonctions.', NULL),
-(15, 'Géopolitique Mondiale', 3, 'Terminale', 'Géographie', '2023-11-08 16:00:00', 'Étude des enjeux géopolitiques contemporains et des relations internationales.', NULL),
-(16, 'Javascript Moderne', 1, 'BTS SIO', 'Informatique', '2023-11-10 08:30:00', 'Introduction aux fonctionnalités modernes de JavaScript et à leur utilisation pratique.', NULL),
-(17, 'Comptabilité Générale', 2, 'BTS CG', 'Gestion', '2023-11-12 09:00:00', 'Présentation des principes fondamentaux de la comptabilité et des écritures comptables.', NULL),
-(18, 'Psychologie Cognitive', 3, 'Licence 2', 'Psychologie', '2023-11-15 12:00:00', 'Document expliquant les mécanismes cognitifs et les processus mentaux humains.', NULL),
-(19, 'Algorithmique Avancée', 1, 'Master 1', 'Informatique', '2023-11-18 10:15:00', 'Cours approfondi sur les algorithmes complexes et leurs stratégies d’optimisation.', NULL),
-(20, 'Droit des Affaires', 3, 'Master 1', 'Droit', '2023-11-20 15:45:00', 'Présentation des règles juridiques encadrant les activités commerciales et les entreprises.', NULL);
+INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`, `doc_content`) VALUES
+(1, 'Introduction à l Algèbre', 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00', 'Document introductif présentant les bases de l’algèbre moderne et ses concepts fondamentaux.'),
+(2, 'Le Modèle OSI', 1, 'Master', 'Informatique', '2023-10-02 07:15:00', 'Présentation détaillée des sept couches du modèle OSI et de leur rôle dans les réseaux.'),
+(3, 'La Révolution Française', 2, 'Master', 'Histoire', '2023-10-05 12:00:00', 'Analyse des causes, événements majeurs et conséquences de la Révolution française.'),
+(4, 'Programmation Orientée Objet', 1, 'Master', 'Informatique', '2023-10-10 08:45:00', 'Cours complet sur les principes de la programmation orientée objet et leurs applications.'),
+(5, 'Droit Constitutionnel', 3, 'Master', 'Droit', '2023-10-12 09:00:00', 'Étude des fondements du droit constitutionnel et des institutions politiques.'),
+(6, 'Chimie Organique', 2, 'Master', 'Chimie', '2023-10-15 14:20:00', 'Introduction aux réactions, structures et mécanismes fondamentaux de la chimie organique.'),
+(7, 'Marketing Digital', 1, 'Master', 'Marketing', '2023-10-18 07:00:00', 'Présentation des stratégies et outils essentiels du marketing numérique moderne.'),
+(8, 'Philosophie de Kant', 3, 'Terminale', 'Philosophie', '2023-10-20 11:30:00', 'Synthèse des concepts majeurs de la pensée kantienne et de leur portée philosophique.'),
+(9, 'Macroéconomie', 2, 'Master', 'Économie', '2023-10-22 06:00:00', 'Document expliquant les grands agrégats macroéconomiques et leurs interactions.'),
+(10, 'Bases de données SQL', 1, 'BTS SIO', 'Informatique', '2023-10-25 13:10:00', 'Introduction aux bases de données relationnelles et aux commandes SQL essentielles.'),
+(11, 'Physique Quantique', 2, 'Master 1', 'Physique', '2023-10-28 08:00:00', 'Présentation des concepts fondamentaux de la mécanique quantique et de ses applications.'),
+(12, 'Littérature Anglaise', 3, 'Licence 3', 'Anglais', '2023-11-01 10:45:00', 'Analyse des œuvres majeures de la littérature anglaise et de leurs auteurs.'),
+(13, 'Gestion de Projet Agile', 1, 'Master 2', 'Gestion', '2023-11-03 13:20:00', 'Présentation des méthodes agiles et de leur mise en œuvre dans la gestion de projet.'),
+(14, 'Anatomie Humaine', 2, 'Médecine 1', 'Biologie', '2023-11-05 07:15:00', 'Document décrivant les systèmes anatomiques du corps humain et leurs fonctions.'),
+(15, 'Géopolitique Mondiale', 3, 'Terminale', 'Géographie', '2023-11-08 16:00:00', 'Étude des enjeux géopolitiques contemporains et des relations internationales.'),
+(16, 'Javascript Moderne', 1, 'BTS SIO', 'Informatique', '2023-11-10 08:30:00', 'Introduction aux fonctionnalités modernes de JavaScript et à leur utilisation pratique.'),
+(17, 'Comptabilité Générale', 2, 'BTS CG', 'Gestion', '2023-11-12 09:00:00', 'Présentation des principes fondamentaux de la comptabilité et des écritures comptables.'),
+(18, 'Psychologie Cognitive', 3, 'Licence 2', 'Psychologie', '2023-11-15 12:00:00', 'Document expliquant les mécanismes cognitifs et les processus mentaux humains.'),
+(19, 'Algorithmique Avancée', 1, 'Master 1', 'Informatique', '2023-11-18 10:15:00', 'Cours approfondi sur les algorithmes complexes et leurs stratégies d’optimisation.'),
+(20, 'Droit des Affaires', 3, 'Master 1', 'Droit', '2023-11-20 15:45:00', 'Présentation des règles juridiques encadrant les activités commerciales et les entreprises.');
 
 -- --------------------------------------------------------
 
@@ -446,7 +446,7 @@ ALTER TABLE `as_amitie`
 --
 ALTER TABLE `as_a_consulte`
   ADD CONSTRAINT `as_a_consulte_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`),
-  ADD CONSTRAINT `as_a_consulte_ibfk_3` FOREIGN KEY (`id_doc`) REFERENCES `as_doc` (`id_doc`);
+  ADD CONSTRAINT `as_a_consulte_ibfk_2` FOREIGN KEY (`id_doc`) REFERENCES `as_doc` (`id_doc`);
 
 --
 -- Contraintes pour la table `as_a_planifie`
