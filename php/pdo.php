@@ -9,8 +9,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -19,6 +19,19 @@ class Mypdo
 
     function getAllowedExtensions(){
         return $this->extensions;
+    }
+    function getSchoolSubject(){
+        $sql = "select * from as_matiere";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function getSchoolLevel(){
+        $sql = "select * from as_niveau_sco";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     function getUserByEmail($email){
@@ -247,6 +260,8 @@ class Mypdo
             SELECT *
             FROM as_doc d 
             join as_utilisateur as u on d.author = u.id_user
+            JOIN as_matiere ON d.subject = as_matiere.id_matiere 
+            JOIN as_niveau_sco ON d.study_lvl = as_niveau_sco.id_niveau 
             WHERE 1=1
         ";
 
@@ -321,6 +336,8 @@ class Mypdo
             $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
+                    LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
+                    LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
                     WHERE id_doc = ?";
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$idDoc]);
@@ -335,6 +352,8 @@ class Mypdo
             $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
+                    LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
+                    LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
                     WHERE as_doc.author = ?
                     order by date_doc desc";
                     
@@ -352,6 +371,8 @@ class Mypdo
             $sql = "select * from as_a_consulte 
             join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
             join as_utilisateur on as_doc.author = as_utilisateur.id_user
+            LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
+            LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
             where as_a_consulte.id_user = ? 
             order by date_consult desc";
 

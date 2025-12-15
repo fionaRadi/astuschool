@@ -28,7 +28,7 @@ if (!$isMe) {
     $userDocs = $db->getDocumentsByUserId($targetId); 
 }
 ?>
-
+<script src="../../javascript/profil.js"></script>
 <section class="container">
 
     <h1><?php echo $isMe ? "Profil" : "Profil de " . htmlspecialchars($userInfo['username']); ?></h1>
@@ -111,11 +111,11 @@ if (!$isMe) {
 
             <div style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
                 <?php if ($isFriend): ?>
-                    <a href="chat.php?with=<?php echo $targetId; ?>">
+                    <a href="message.php?id=<?php echo $targetId; // mettre les bonne valeur et id pour arriver au message avec quelqu'un?>">
                         <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
                     </a>
                 <?php else: ?>
-                    <form action="traitement_friend_request.php" method="POST">
+                    <form action="friend_request.php" method="POST">
                         <input type="hidden" name="target_id" value="<?php echo $targetId; ?>">
                         <button type="submit" class="btn btn-primary">Ajouter en ami</button>
                     </form>
@@ -153,16 +153,6 @@ if (!$isMe) {
     </section>
 </section>
 
-<script>
-function shareProfile() {
-    const url = window.location.href;
-    if (navigator.share) {
-        navigator.share({ title: 'Profil SchoolHub', url: url });
-    } else {
-        navigator.clipboard.writeText(url);
-        alert('Lien copié !');
-    }
-}
-</script>
+
 
 <?php include 'footer.php'; ?>

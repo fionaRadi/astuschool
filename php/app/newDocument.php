@@ -20,29 +20,18 @@ $db = new Mypdo();?>
         <fieldset> 
             <label>Niveau d'études *</label>
             <select name="etudes" required>
-                <option value="seconde">Seconde</option>
-                <option value="premiere">Première</option>
-                <option value="terminale">Terminale</option>
-                <option value="licence">Licence</option>
-                <option value="but">BUT</option>
-                <option value="bts">BTS</option>
-                <option value="prepa">Prépa</option>
-                <option value="master">Master</option>
-                <option value="ecole">Grandes Écoles</option>
-                <option value="autre">Autre</option>
+                <?php $db = new Mypdo();
+                foreach($db->getSchoolLevel() as $level){
+                    echo '<option value="'.strtolower($level["id_niveau"]).'">'.$level["nom_niveau"].'</option>';
+                } ?>
             </select>
 
             <label>Matière *</label>
             <select name="categorie" required>
-                <option value="maths">Mathématiques</option>
-                <option value="fr">Français</option>
-                <option value="sciences">Sciences</option>
-                <option value="social">Sc. Sociales</option>
-                <option value="eco">Économie</option>
-                <option value="histoire">Histoire</option>
-                <option value="anglais">Anglais</option>
-                <option value="langues">Langues Vivantes</option>
-                <option value="autre">Autre</option>
+                <?php
+                foreach($db->getSchoolSubject() as $subject){
+                    echo '<option value="'.strtolower($subject["id_matiere"]).'">'.$subject["nom_matiere"].'</option>';
+                } ?>
             </select>
         </fieldset>
         <button type="submit">Publier</button>

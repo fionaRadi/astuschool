@@ -11,8 +11,8 @@
                     <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
 
                     <section class="doc-meta">
-                        <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
-                        <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
+                        <span class="badge subject"><?php echo htmlspecialchars($doc['nom_matiere']); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars($doc['nom_niveau']); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
                     </section>
 
