@@ -44,6 +44,8 @@ function renderCalendar() {
 
 const prevBtn = document.getElementById("prev-month");
 const nextBtn = document.getElementById("next-month");
+const addButt = document.getElementsByClassName("add-panel")[0]
+const groupButt = document.getElementsByClassName("group-button")[0]
 
 prevBtn.addEventListener("click", (ev) => {
     date.setMonth(date.getMonth() - 1);
@@ -57,16 +59,28 @@ nextBtn.addEventListener("click", (ev) => {
 
 renderCalendar();
 
+const modal = document.getElementById("modal");
+const open = document.getElementById("openModal");
+
+addButt.addEventListener("click", (ev) => {
+    modal.style.display = "flex";
+});
+
+modal.addEventListener("click", (ev) => {
+    if (ev.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+groupButt.addEventListener("click", (ev) => {
+    console.log("triangle")
+});
 
 
-function ajouterCours() {
-    
-}
 
 
-const ajoutBtn = document.getElementById("next-month");
 
-ajoutBtn.addEventListener("click", ajouterCours);
+
 
 
 

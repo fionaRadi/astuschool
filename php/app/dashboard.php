@@ -27,7 +27,7 @@ foreach($bibliotheques as $bibli){
                 <?php 
                 $db = new Mypdo();
                 $Documents = $db->recentDocument($_SESSION['user_id']);
-                echo '<h3>Recherche de Documents</h3>';
+                echo '<h2>Documents récemment consultés</h2>';
                 include 'presentationDocuments.php';?>
             </section>
         </section>
