@@ -9,10 +9,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = $db->getUserByEmail($email);
 
     if ($user && password_verify($password, $user["password"])) {
+        
+        
+        
         $_SESSION["email"] = $user["email"];
         $_SESSION["username"] = $user["username"];
         $_SESSION["account_type"] = $user["account_type"];
-        var_dump($db->getUserByEmail($_SESSION["email"]));
         $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["id_user"];
         if($_SESSION["account_type"]=="admin"){
             header("Location: ../app/dashboard.php");
