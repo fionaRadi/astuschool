@@ -15,16 +15,31 @@ $events = $req->fetchAll(PDO::FETCH_ASSOC);
     
     ?>
 
-Emploi du temps
-Organisez vos cours et groupes de révision
+<div class="text-header">
+    <h1>Emploi du Temps</h1>
+    <p>Organisez vos cours et groupes de révision</p>
+</div>
 
 
+<div class="actions-card">
+    <div class="add-panel" id="openModal"><h3>Ajouter Cours</h3></div>
+    <div class="group-button"><h3>Creer Groupe</h3></div>
+</div>
 
 <div class="panel">
-    <div class="calendar-gestion">
-        <div class="add-panel" ><h3>Ajouter Cours</h3></div>
-        <div class="group-button"><h3>Creer Groupe</h3></div>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>Ajouter un évenement</h3>
+            <form>
+                <input type="text" placeholder="Nom de l'évenement" required>
+                <input type="date" required>
+                <input type="time" required>
+                <input type="time" required>
+                <button type="submit">Ajouter</button>
+            </form>
+        </div>
     </div>
+
 
     <div class="calendar-header">
         <button id="prev-month">←</button>

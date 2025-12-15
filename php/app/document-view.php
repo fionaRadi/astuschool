@@ -44,13 +44,15 @@ require_once '../pdo.php';
                 </section>
                 
                 <hr>
-                
-                <?php
-                if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $doc['author']) {
-                    echo '<button>supprimer document</button>';
-                }
-                ?>
-
+                <?php 
+                    if($_SESSION['user_id'] == $doc['author'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
+                        ?><form method="POST"><input type="text" class="invisible" name = "suppr" value="suppr"></input><button type=submit>Supprimer le document</button></form>
+                    <?php    
+                        if(!empty($_POST)){
+                        $db -> deleteDocument($idDoc);
+                        header("Location:./documents.php");
+                        }
+                    }?>
                 <section class="doc-actions">
                     <button onclick="history.back()">← Retour</button>
                 </section>
