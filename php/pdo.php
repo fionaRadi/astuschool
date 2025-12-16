@@ -146,12 +146,22 @@ class Mypdo
         return $imagePath;
     }
 
-    function getNbConnectionByUserId($userId){
+    function getNbFriendByUserId($userId){
         $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId, $userId]);
         return $stmt->fetchColumn();
     }
+
+    public function areFriends($id1, $id2) {
+    $sql = "SELECT COUNT(*) FROM as_amitie 
+            WHERE (id_user1 = ? AND id_user2 = ?) 
+            OR (id_user1 = ? AND id_user2 = ?)";
+            
+    $stmt = $this->bddLink->prepare($sql);
+    $stmt->execute([$id1, $id2, $id2, $id1]);
+    return $stmt->fetchColumn() > 0;
+}
 
     function getNbSharedDocumentsByUserId($userId){
         $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
@@ -279,7 +289,8 @@ class Mypdo
             $query .= " AND d.study_lvl LIKE :study_lvl";
             $params['study_lvl'] = "%" . $filtreEtudes . "%";
         }
-        try {
+        try {     
+            $query .= " ORDER by date_doc desc";
             $stmt = $this->bddLink->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -348,7 +359,9 @@ class Mypdo
             $sql = "SELECT *
                     FROM as_doc 
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
-                    WHERE as_doc.author = ?";
+                    WHERE as_doc.author = ?
+                    order by date_doc desc";
+                    
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$user_id]);
             return $stmt->fetchALL(PDO::FETCH_ASSOC);
@@ -391,7 +404,7 @@ class Mypdo
             $stmtCount->execute([$idUser]);
             $nbConsultations = $stmtCount->fetchColumn();
 
-            if ($nbConsultations > 10) {
+            if ($nbConsultations > 6) {
                 $sqlClean = "DELETE FROM as_a_consulte 
                             WHERE id_user = ? 
                             ORDER BY date_consult ASC 

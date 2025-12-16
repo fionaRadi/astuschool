@@ -9,6 +9,7 @@ $bibliotheques = $db->getCoordonnees($bddLink);
 foreach($bibliotheques as $bibli){
     $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]];
 }
+
 ?>
 
 

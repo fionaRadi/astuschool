@@ -1,84 +1,168 @@
-<?php include 'header.php';
+<?php 
+include 'header.php';
 require_once '../pdo.php';
 $db = new Mypdo();
+
+$myId = $_SESSION['user_id'];
+
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $targetId = $_GET['id'];
+} else {
+    $targetId = $myId;
+}
+
+$isMe = ($targetId == $myId);
+
+
+
+$userInfo = $db->getUserById($targetId);
+
+if (!$userInfo) {
+    echo "<p class='error'>Utilisateur introuvable.</p>";
+    include 'footer.php';
+    exit;
+}
+
+if (!$isMe) {
+    $isFriend = $db->areFriends($myId, $targetId); 
+    $userDocs = $db->getDocumentsByUserId($targetId); 
+}
 ?>
+
 <section class="container">
 
-    <h1>Profil</h1>
+    <h1><?php echo $isMe ? "Profil" : "Profil de " . htmlspecialchars($userInfo['username']); ?></h1>
     
-    <?php
-    if (isset($_SESSION["succes"])) {
-        ?>
-        <p class="succes-message"><?php echo $_SESSION["succes"]; ?></p>
-        <?php
-        unset($_SESSION["succes"]);
-    }
-    ?>
+    <?php if (isset($_SESSION["succes"])) { ?>
+        <p class="succes-message"><?php echo $_SESSION["succes"]; unset($_SESSION["succes"]); ?></p>
+    <?php } ?>
 
-    <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($_SESSION["user_id"]); ?>" alt="Profil" class="profile-pic">
-    <h3><?php echo $_SESSION["username"]; ?></h3>
-    <p><?php echo $_SESSION["email"]; ?></p>
+    <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($targetId); ?>" alt="Profil" class="profile-pic">
+    
+    <h3><?php echo htmlspecialchars($userInfo['username']); ?></h3>
+    
+    <?php if ($isMe) { ?>
+        <p><?php echo htmlspecialchars($userInfo['email']); ?></p>
+    <?php } ?>
 
     <section class="profil-container">
 
         <section class="stats">
             <section class="stat-item">
-                <h3><?php echo $db->getNbConnectionByUserId($_SESSION["user_id"]);?></h3>
-                <p>Connexions</p>
+                <?php if ($isMe): ?>
+                    <h3><?php echo $db->getNbFriendByUserId($myId); ?></h3>
+                    <p>Amis</p>
+                <?php else: ?>
+                     <h3><?php echo $db->getNbFriendByUserId($targetId); ?></h3>
+                    <p>Amis</p>
+                <?php endif; ?>
             </section>
+            
             <section class="stat-item">
-                <h3><?php echo $db->getNbSharedDocumentsByUserId($_SESSION["user_id"]);?></h3>
+                <h3><?php echo $db->getNbSharedDocumentsByUserId($targetId); ?></h3>
                 <p>Documents partagés</p>
             </section>
         </section>
-        <section class="profil-parametre">
-            <a href="profil-modification.php">
-                <section class="profil-container-info">
-                    <section class="profil-container-image-section" style="background-color: blue;">
-                        <i class="fas fa-user"></i>
-                    </section>
-                    <p>Informations personnelles</p>
-                </section>
-            </a>
 
-            <a href="dashboard.php">
-                <section class="profil-container-info">
-                    <section class="profil-container-image-section" style="background-color: green;">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </section>
-                    <p>Sécutité et confidentialité</p>
-                </section>
-            </a>
 
-            <!--<a href="dashboard.php">
-                <section class="profil-container-info">
-                    <section class="profil-container-image-section" style="background-color: purple;">
-                        <i class="fa-solid fa-star"></i>
-                    </section>
-                    <p>Abonnement Premium</p>
-                </section>
-            </a>-->
+        <?php if ($isMe): ?>
 
-            <a href="dashboard.php">
-                <section class="profil-container-info">
-                    <section class="profil-container-image-section" style="background-color: orange;">
-                        <i class="fa-regular fa-bell"></i>
+            <section class="profil-parametre">
+                <a href="profil-modification.php">
+                    <section class="profil-container-info">
+                        <section class="profil-container-image-section" style="background-color: blue;">
+                            <i class="fas fa-user"></i>
+                        </section>
+                        <p>Informations personnelles</p>
                     </section>
-                    <p>Notification</p>
-                </section>
-            </a>
+                </a>
 
-            <a href="dashboard.php">
-                <section class="profil-container-info">
-                    <section class="profil-container-image-section" style="background-color: gray;">
-                        <i class="fa-solid fa-circle-question"></i>
+                <a href="dashboard.php">
+                    <section class="profil-container-info">
+                        <section class="profil-container-image-section" style="background-color: green;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </section>
+                        <p>Sécurité et confidentialité</p>
                     </section>
-                    <p>Aide et support</p>
-                </section>
-            </a>
-        </section>
-        <button type="button" class="btn btn-primary" onclick="location.href='../logout.php'">Déconnexion</button>
+                </a>
+
+                <a href="notifications.php">
+                    <section class="profil-container-info">
+                        <section class="profil-container-image-section" style="background-color: orange;">
+                            <i class="fa-regular fa-bell"></i>
+                        </section>
+                        <p>Notification</p>
+                    </section>
+                </a>
+
+                <a href="help.php">
+                    <section class="profil-container-info">
+                        <section class="profil-container-image-section" style="background-color: gray;">
+                            <i class="fa-solid fa-circle-question"></i>
+                        </section>
+                        <p>Aide et support</p>
+                    </section>
+                </a>
+            </section>
+
+            <button type="button" class="btn btn-primary" onclick="location.href='../logout.php'">Déconnexion</button>
+
+        <?php else: ?>
+
+            <div style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
+                <?php if ($isFriend): ?>
+                    <a href="chat.php?with=<?php echo $targetId; ?>">
+                        <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
+                    </a>
+                <?php else: ?>
+                    <form action="traitement_friend_request.php" method="POST">
+                        <input type="hidden" name="target_id" value="<?php echo $targetId; ?>">
+                        <button type="submit" class="btn btn-primary">Ajouter en ami</button>
+                    </form>
+                <?php endif; ?>
+
+                <button class="btn btn-tertiary" onclick="shareProfile()">Partager</button>
+            </div>
+
+            <h2 style="text-align:left; margin-left: 20px;">Documents partagés</h2>
+            
+            <section class="document">
+                <?php
+                if (!empty($userDocs)) {
+                    foreach ($userDocs as $doc) {
+                        ?>
+                        <section class="document-item" style="position: relative;">
+                            <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner"></a>
+                            <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
+                            <section class="doc-meta">
+                                <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
+                                <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
+                                <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                            </section>
+                        </section>
+                        <?php
+                    }
+                } else {
+                    echo "<p>Aucun document partagé.</p>";
+                }
+                ?>
+            </section>
+
+        <?php endif; ?>
+
     </section>
 </section>
 
-<?php include 'footer.php';
+<script>
+function shareProfile() {
+    const url = window.location.href;
+    if (navigator.share) {
+        navigator.share({ title: 'Profil SchoolHub', url: url });
+    } else {
+        navigator.clipboard.writeText(url);
+        alert('Lien copié !');
+    }
+}
+</script>
+
+<?php include 'footer.php'; ?>

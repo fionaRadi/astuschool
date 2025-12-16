@@ -1,9 +1,9 @@
-<?php 
-include 'header.php'; 
+<?php
+include 'header.php';
 require_once '../pdo.php';
 ?>
 
-<section class="document-view-container">
+<section class="document-view-container" style="margin-top: 120px;">
 
     <?php
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
@@ -16,29 +16,33 @@ require_once '../pdo.php';
                 $db->recordConsultation($_SESSION['user_id'], $idDoc);
             }
             ?>
-            
+
             <article class="document-full">
                 <section class="doc-header">
                     <h1><?php echo htmlspecialchars($doc['doc_name']); ?></h1>
-                    
+
                     <section class="doc-meta">
                         <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
                         <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
                     </section>
-                    
-                    <p class="author">
-                        <img src="<?php echo $db->getImageByUserId($doc['id_user']) ?>" alt="Profil" class="profile-pic-header">
-                        Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
-                    </p>
+                    <a href="profil.php?id=<?php echo $doc['id_user']; ?>"style="text-decoration:none; color:inherit;">
+                        <p class="author">
+                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['id_user']) ?>" alt="Profil" class="profile-pic-header">
+                            Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
+                        </p>
+                    </a>
                 </section>
+
                 <section>
                     <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
-                    <?php if(file_exists("../../file/".$idDoc.".pdf")){
-                        echo "<iframe src='../../file/".$idDoc.".pdf' width='600px' height='800px'></iframe>";
-                    }?>
-                    
+                    <?php 
+                    if (file_exists("../../file/" . $idDoc . ".pdf")) {
+                        echo "<iframe src='../../file/" . $idDoc . ".pdf' width='600px' height='800px'></iframe>";
+                    } 
+                    ?>
                 </section>
+                
                 <hr>
                 <?php 
                     if($_SESSION['user_id'] == $doc['author'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
@@ -56,12 +60,9 @@ require_once '../pdo.php';
 
             <?php
         } else {
-            // Si l'ID ne correspond à aucun document
             echo "<p class='error'>Ce document n'existe pas ou a été supprimé.</p>";
         }
-
     } else {
-        // Si aucun ID n'est fourni dans l'URL
         echo "<p class='error'>Aucun document sélectionné.</p>";
     }
     ?>
