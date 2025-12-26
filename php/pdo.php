@@ -9,8 +9,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -166,7 +166,7 @@ class Mypdo
         return $stmt->fetchColumn();
     }
 
-    public function areFriends($id1, $id2) {
+    function areFriends($id1, $id2) {
     $sql = "SELECT COUNT(*) FROM as_amitie 
             WHERE (id_user1 = ? AND id_user2 = ?) 
             OR (id_user1 = ? AND id_user2 = ?)";
@@ -398,7 +398,7 @@ class Mypdo
             LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
             LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
             where as_a_consulte.id_user = ? 
-            order by date_consult desc limit 3";
+            order by date_consult desc";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$userId]);
@@ -436,6 +436,62 @@ class Mypdo
 
             return true;
         } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function addFriendRequest($id1, $id2){
+        try {
+            $sql = "INSERT INTO as_demande_ami (id_demandeur, id_receveur) VALUES (?, ?)";
+            $stmt = $this->bddLink->prepare($sql);
+            return $stmt->execute([$id1, $id2]);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    function isFriendRequest($id1, $id2){
+        // 1: id1 a envoyé à id2
+        $sql = "SELECT COUNT(*) FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$id1, $id2]);
+        if ($stmt->fetchColumn() > 0) return 1;
+
+        // 2: id2 a envoyé à id1
+        $sql = "SELECT COUNT(*) FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$id2, $id1]);
+        if ($stmt->fetchColumn() > 0) return 2;
+
+        return 0;
+    }
+    function deleteFriendRequest($id1, $id2){
+        try {
+            $sql = "DELETE FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+            $stmt = $this->bddLink->prepare($sql);
+            return $stmt->execute([$id1, $id2]);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    function deleteFriend($id1, $id2){
+        try {
+            $sql = "DELETE FROM as_amitie WHERE (id_user1 = ? AND id_user2 = ?) OR (id_user1 = ? AND id_user2 = ?)";
+            $stmt = $this->bddLink->prepare($sql);
+            return $stmt->execute([$id1, $id2, $id2, $id1]);
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+    function acceptFriendRequest($id1, $id2){
+        try {
+            $this->bddLink->beginTransaction();
+            $sqlDel = "DELETE FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+            $this->bddLink->prepare($sqlDel)->execute([$id1, $id2]);
+            $sqlAdd = "INSERT INTO as_amitie (id_user1, id_user2) VALUES (?, ?)";
+            $this->bddLink->prepare($sqlAdd)->execute([$id1, $id2]);
+            return $this->bddLink->commit();
+        } catch (PDOException $e) {
+            $this->bddLink->rollBack();
             return false;
         }
     }

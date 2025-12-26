@@ -111,14 +111,35 @@ if (!$isMe) {
 
             <div style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
                 <?php if ($isFriend): ?>
-                    <a href="message.php?id=<?php echo $targetId; // mettre les bonne valeur et id pour arriver au message avec quelqu'un?>">
+                    <a href="message_details.php?destination=<?php echo $targetId; // mettre les bonne valeur et id pour arriver au message avec quelqu'un?>">
                         <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
                     </a>
-                <?php else: ?>
-                    <form action="friend_request.php" method="POST">
-                        <input type="hidden" name="target_id" value="<?php echo $targetId; ?>">
-                        <button type="submit" class="btn btn-primary">Ajouter en ami</button>
+                    <form action="friend_request.php" method="GET">
+                        <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                        <button type="submit" name="action" value="delete" class="btn btn-secondary">supprimer ami</button>
                     </form>
+                <?php else: 
+                    $friend_request = $db->isFriendRequest($myId,$targetId);
+                    if ($friend_request === 0): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="add" class="btn btn-primary">Ajouter</button>
+                        </form>
+                    <?php elseif($friend_request === 1): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="cancel" class="btn btn-secondary">Annuler demande d'ami</button>
+                        </form>
+                    <?php elseif($friend_request === 2): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="accept" class="btn btn-primary">Accepter demande d'ami</button>
+                        </form>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="refuse" class="btn btn-secondary">Refuser demande d'ami</button>
+                        </form>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <button class="btn btn-tertiary" onclick="shareProfile()">Partager</button>
@@ -135,8 +156,8 @@ if (!$isMe) {
                             <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner"></a>
                             <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
                             <section class="doc-meta">
-                                <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
-                                <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
+                                <span class="badge subject"><?php echo htmlspecialchars($doc['nom_matiere']); ?></span>
+                                <span class="badge level"><?php echo htmlspecialchars($doc['nom_niveau']); ?></span>
                                 <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
                             </section>
                         </section>

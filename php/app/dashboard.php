@@ -32,7 +32,7 @@ foreach($bibliotheques as $bibli){
             </section>
         </section>
 
-        <section class="Carte-Accueil">
+        <?php /*<section class="Carte-Accueil">
             <h2>Cartes</h2>
 
             <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -56,7 +56,7 @@ foreach($bibliotheques as $bibli){
                 
 
             </script>
-        </section>
+        </section>*/ ?>
 </section>
 </main>
 </body>
