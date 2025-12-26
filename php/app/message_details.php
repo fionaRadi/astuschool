@@ -32,6 +32,7 @@ $id_friend = $_GET["destination"];
             
         ?>
     </section>
+    <script src="../../javascript/refrech_message.js"></script>
 </body>
 
 <?php include('footer.php'); ?>

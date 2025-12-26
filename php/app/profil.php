@@ -109,7 +109,7 @@ if (!$isMe) {
 
         <?php else: ?>
 
-            <div style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
+            <section id="friend-request-container" style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
                 <?php if ($isFriend): ?>
                     <a href="message_details.php?destination=<?php echo $targetId; // mettre les bonne valeur et id pour arriver au message avec quelqu'un?>">
                         <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
@@ -143,7 +143,7 @@ if (!$isMe) {
                 <?php endif; ?>
 
                 <button class="btn btn-tertiary" onclick="shareProfile()">Partager</button>
-            </div>
+            </section>
 
             <h2 style="text-align:left; margin-left: 20px;">Documents partagés</h2>
             
