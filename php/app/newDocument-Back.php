@@ -6,10 +6,10 @@ error_reporting(E_ALL);
 ini_set("display_errors", 1);
 if(!empty($_POST)){
     //$id_aut = $db->getUserByEmail($_SESSION["email"])["id_user"];
-    $id_aut = $_SESSION["user_id"];
+    $authorId = $_SESSION["user_id"];
     var_dump($_FILES["optionalfile"]["name"]);
     
-    $fileName = $db->addDocument($_POST['title'], $id_aut, $_POST['etudes'], $_POST['categorie'], $_POST['content'], $_POST['type_doc']);
+    $fileName = $db->addDocument($_POST['title'], $authorId, $_POST['study_level'], $_POST['subject'], $_POST['content'], $_POST['doc_type']);
     if (!empty($_FILES["optionalfile"]["name"])) {
 
         if (strtolower(pathinfo($_FILES["optionalfile"]["name"], PATHINFO_EXTENSION)) != "pdf") {

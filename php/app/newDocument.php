@@ -19,26 +19,26 @@ $db = new Mypdo();?>
         </fieldset>
         <fieldset> 
             <label>Niveau d'études *</label>
-            <select name="etudes" required>
+            <select name="study_level" required>
                 <?php $db = new Mypdo();
                 foreach($db->getSchoolLevel() as $level){
-                    echo '<option value="'.strtolower($level["id_niveau"]).'">'.$level["nom_niveau"].'</option>';
+                    echo '<option value="'.strtolower($level["level_id"]).'">'.$level["level_name"].'</option>';
                 } ?>
             </select>
 
             <label>Matière *</label>
-            <select name="categorie" required>
+            <select name="subject" required>
                 <?php
                 foreach($db->getSchoolSubject() as $subject){
-                    echo '<option value="'.strtolower($subject["id_matiere"]).'">'.$subject["nom_matiere"].'</option>';
+                    echo '<option value="'.strtolower($subject["subject_id"]).'">'.$subject["subject_name"].'</option>';
                 } ?>
             </select>
 
             <label>Type de document *</label>
-            <select name="type_doc" required>
+            <select name="doc_type" required>
                 <?php
                 foreach($db->getDocumentType() as $type){
-                    echo '<option value="'.$type["id_type_doc"].'">'.$type["nom_type_doc"].'</option>';
+                    echo '<option value="'.$type["doc_type_id"].'">'.$type["doc_type_name"].'</option>';
                 } ?>
             </select>
         </fieldset>

@@ -1,12 +1,12 @@
 <?php include('header.php'); 
-$id_friend = $_GET["destination"];
+$friendId = $_GET["destination"];
 ?>
 <body>
     <section class ="panel">
         <?php
         $db = new Mypdo();
-        $friend_usr = $db->getUserByID($id_friend);
-        echo "<h2> Conversation avec ".$friend_usr["username"]." :</h2></br>";
+        $friendUser = $db->getUserByID($friendId);
+        echo "<h2> Conversation avec ".$friendUser["username"]." :</h2></br>";
         echo "<section class = 'msg'>";
         $db->getMessages();
         echo "</section>";
@@ -17,9 +17,9 @@ $id_friend = $_GET["destination"];
         </form>
         <?php
             if(!empty($_POST["content"])){
-                $id_user = $db -> getUserByEmail($_SESSION["email"])["id_user"];
-                $db->addMessage($_POST['content'], $id_user, $id_friend);
-                $db->addNotification($id_user, $id_friend,'php/app/message_details.php?destination='.$id_user, 'nouveau message recu.');
+                $userId = $db -> getUserByEmail($_SESSION["email"])["user_id"];
+                $db->addMessage($_POST['content'], $userId, $friendId);
+                $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
                 header("Refresh:0");
             }
             

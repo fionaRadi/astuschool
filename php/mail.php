@@ -55,7 +55,7 @@ class Mail {
                     // Par exemple, ne rien faire pour ne pas révéler si un email est enregistré ou non.
                     return;
                 }
-                $token = $db->createToken($user['id_user']);
+                $token = $db->createToken($user['user_id']);
                 $resetLink = $this->link.'php/authentication/front-reset.php?token='.$token;
 
                 // Corps de l'e-mail au format HTML
@@ -94,7 +94,7 @@ class Mail {
             if (!$user) {
                 return;
             }
-            $token = $db->createToken($user['id_user']);
+            $token = $db->createToken($user['user_id']);
             $resetLink = $this->link.'php/authentication/reset.php?token='.$token;
             $_SESSION["succes"][] = $resetLink;
         }

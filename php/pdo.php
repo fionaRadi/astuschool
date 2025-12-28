@@ -21,28 +21,28 @@ class Mypdo
         return $this->extensions;
     }
     function getSchoolSubject(){
-        $sql = "select * from as_matiere";
+        $sql = "select * from as_subject";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     function getSchoolLevel(){
-        $sql = "select * from as_niveau_sco";
+        $sql = "select * from as_school_level";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     
     function getDocumentType(){
-        $sql = "select * from as_type_doc";
+        $sql = "select * from as_doc_type";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } 
 
     function getUserByEmail($email){
-        $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
+        $sql = "SELECT * FROM as_user WHERE email = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$email]);
         $user = $stmt->fetch();
@@ -50,7 +50,7 @@ class Mypdo
     }
 
     function getUserByID($id){
-        $sql = "SELECT * FROM as_utilisateur WHERE id_user = ?";
+        $sql = "SELECT * FROM as_user WHERE user_id = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$id]);
         $user = $stmt->fetch();
@@ -59,7 +59,7 @@ class Mypdo
 
     function addUser($username, $email, $password, $account_type){
         $password = password_hash($password, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO as_utilisateur (username, email, password, account_type) VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO as_user (username, email, password, account_type) VALUES (?, ?, ?, ?)";
         $stmt = $this->bddLink->prepare($sql);
         return $stmt->execute([$username, $email, $password, $account_type]);
     }
@@ -67,9 +67,9 @@ class Mypdo
     function addConfirationCode($email){
         $code = rand(100000, 999999);
         try {
-            $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
+            $sql = "INSERT INTO as_user_confirmation_code (email, code, created_at) 
                     VALUES (?, ?, NOW()) 
-                    ON DUPLICATE KEY UPDATE code = ?, date_created = NOW()";
+                    ON DUPLICATE KEY UPDATE code = ?, created_at = NOW()";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$email, $code, $code]);
@@ -92,7 +92,7 @@ class Mypdo
             if ((string)$result['code'] === (string)$code) {
 
                 //temporaire mais fait faire en sorte qu'au bout de 15 min y ce suppr dans la base
-                /*$dateCreation = new DateTime($result['date_created']);
+                /*$dateCreation = new DateTime($result['created_at']);
                 $now = new DateTime();
                 $interval = $now->diff($dateCreation);
                 if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
@@ -112,7 +112,7 @@ class Mypdo
     }
     
     function getAccountType($userid){
-        $req = $this -> getBddLink() -> prepare("SELECT account_type FROM as_utilisateur WHERE id_user = ?");
+        $req = $this -> getBddLink() -> prepare("SELECT account_type FROM as_user WHERE user_id = ?");
         $req -> bindparam(1,$userid);
         $req -> execute();
         $res = $req -> fetch();
@@ -121,20 +121,20 @@ class Mypdo
 
     function resetPassword($email, $password){
         $newPassword = password_hash($password, PASSWORD_DEFAULT);
-        $sql = "UPDATE as_utilisateur SET password = ? WHERE email = ?";
+        $sql = "UPDATE as_user SET password = ? WHERE email = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$newPassword, $email]);
         return $stmt;
     }
 
     function changeUserName($userId, $username){
-        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET username = ? WHERE ? = id_user");
+        $res = $this->bddLink->prepare("UPDATE as_user SET username = ? WHERE ? = user_id");
         $res->execute([$username, $userId]);
         return $res;
     }
 
     function changeUserEmail($userId, $email){
-        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET email = ? WHERE ? = id_user");
+        $res = $this->bddLink->prepare("UPDATE as_user SET email = ? WHERE ? = user_id");
         $res->execute([$email, $userId]);
         return $res;
 
@@ -166,16 +166,16 @@ class Mypdo
     }
 
     function getNbFriendByUserId($userId){
-        $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
+        $sql = "SELECT COUNT(*) FROM as_friendship where user_id_1 = ? OR user_id_2 = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId, $userId]);
         return $stmt->fetchColumn();
     }
 
     function areFriends($id1, $id2) {
-    $sql = "SELECT COUNT(*) FROM as_amitie 
-            WHERE (id_user1 = ? AND id_user2 = ?) 
-            OR (id_user1 = ? AND id_user2 = ?)";
+    $sql = "SELECT COUNT(*) FROM as_friendship 
+            WHERE (user_id_1 = ? AND user_id_2 = ?) 
+            OR (user_id_1 = ? AND user_id_2 = ?)";
             
     $stmt = $this->bddLink->prepare($sql);
     $stmt->execute([$id1, $id2, $id2, $id1]);
@@ -183,7 +183,7 @@ class Mypdo
 }
 
     function getNbSharedDocumentsByUserId($userId){
-        $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
+        $sql = "SELECT COUNT(*) FROM as_document where author_id = ?;";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$userId]);
         return $stmt->fetchColumn();
@@ -191,7 +191,7 @@ class Mypdo
 
 
     function getCoordonnees($bddLink){
-        $sql = "SELECT longitude, latitude, nom FROM as_bibliotheque";
+        $sql = "SELECT longitude, latitude, name FROM as_library";
         $res = $bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -201,7 +201,7 @@ class Mypdo
         return $this->bddLink;
     }
     function getConversations($id){
-        $req = $this -> bddLink -> prepare("SELECT DISTINCT id_author FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
+        $req = $this -> bddLink -> prepare("SELECT DISTINCT author_id FROM as_message WHERE dest_id=? ORDER BY message_date DESC");
         $req -> bindparam(1, $id);
         $req -> execute();
         $res = $req->fetchAll();
@@ -209,21 +209,21 @@ class Mypdo
     }
 
     function getMessages(){
-        $id_author = $_GET["destination"];
-        $id_user = $this -> getUserByEmail($_SESSION["email"])["id_user"];
-        $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE (id_dest=? AND id_author = ?) OR (id_dest=? AND id_author = ?) ORDER BY date_message ASC");
-        $req -> bindparam(1, $id_user);
-        $req -> bindparam(2, $id_author);
-        $req -> bindparam(4, $id_user);
-        $req -> bindparam(3, $id_author);
+        $authorId = $_GET["destination"];
+        $userId = $this -> getUserByEmail($_SESSION["email"])["user_id"];
+        $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE (dest_id=? AND author_id = ?) OR (dest_id=? AND author_id = ?) ORDER BY message_date ASC");
+        $req -> bindparam(1, $userId);
+        $req -> bindparam(2, $authorId);
+        $req -> bindparam(4, $userId);
+        $req -> bindparam(3, $authorId);
         $req -> execute();
         $messages = $req->fetchAll();
         foreach($messages as $row){
-            if($row["id_author"]==$id_author){
-                echo "<p class = msg_1 >".$row["msg_content"]."</p></br>";
+            if($row["author_id"]==$authorId){
+                echo "<p class = msg_1 >".$row["message_content"]."</p></br>";
             }
             else{
-                echo "<p class = msg_2 >".$row["msg_content"]."</p></br>";
+                echo "<p class = msg_2 >".$row["message_content"]."</p></br>";
             }
         }
     }
@@ -231,9 +231,9 @@ class Mypdo
     function createToken($userId) {
         try {
             $token = bin2hex(random_bytes(16)); 
-            $sql = "INSERT INTO as_token (id_user, token_value, date_created) 
+            $sql = "INSERT INTO as_token (user_id, token_value, created_at) 
                     VALUES (?, ?, NOW()) 
-                    ON DUPLICATE KEY UPDATE token_value = ?, date_created = NOW()";
+                    ON DUPLICATE KEY UPDATE token_value = ?, created_at = NOW()";
             
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$userId, $token, $token]);
@@ -245,19 +245,19 @@ class Mypdo
 
     function getUserIdByToken($token) {
         try {
-            $sql = "SELECT id_user FROM as_token WHERE token_value = ? LIMIT 1";
+            $sql = "SELECT user_id FROM as_token WHERE token_value = ? LIMIT 1";
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$token]);
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
             if ($result) {
 
-                $dateCreation = new DateTime($result['date_created']);
+                $dateCreation = new DateTime($result['created_at']);
                 $now = new DateTime();
                 $interval = $now->diff($dateCreation);
                 if ($interval->i > 15 || $interval->h > 0 || $interval->d > 0) {
                     return false; 
                 }
-                return (int) $result['id_user'];
+                return (int) $result['user_id'];
             } else {
                 return -1;
             }
@@ -266,61 +266,61 @@ class Mypdo
         }
     }
     function checkPseudoExists($username){
-        $sql = "SELECT COUNT(*) FROM as_utilisateur WHERE username = ?";
+        $sql = "SELECT COUNT(*) FROM as_user WHERE username = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$username]);
         $count = $stmt->fetchColumn();
         return $count > 0;
     }
 
-    function filterDocument($filtreAuthor = null, $filtreEtudes = null, $filtreChap = null, $filtreCategorie = null, $filtreTitre = null, $filtreContenu = null, $filtreDate = null, $filtreType = null){
+    function filterDocument($filterAuthor = null, $filterLevel = null, $filterChapter = null, $filterSubject = null, $filterTitle = null, $filterContent = null, $filterDate = null, $filterType = null){
         // Préparation de la requête documents
         $query = "
             SELECT *
-            FROM as_doc d 
-            join as_utilisateur as u on d.author = u.id_user
-            JOIN as_matiere ON d.subject = as_matiere.id_matiere 
-            JOIN as_niveau_sco ON d.study_lvl = as_niveau_sco.id_niveau 
-            LEFT JOIN as_type_doc ON d.type_doc = as_type_doc.id_type_doc
+            FROM as_document d 
+            join as_user as u on d.author_id = u.user_id
+            JOIN as_subject ON d.subject_id = as_subject.subject_id 
+            JOIN as_school_level ON d.study_level_id = as_school_level.level_id 
+            LEFT JOIN as_doc_type ON d.doc_type_id = as_doc_type.doc_type_id
             WHERE 1=1
         ";
 
         $params = [];
 
-        if ($filtreAuthor) {
-            $query .= " AND d.author LIKE :author";
-            $params['author'] = "%" . $filtreAuthor . "%";
+        if ($filterAuthor) {
+            $query .= " AND d.author_id LIKE :author";
+            $params['author'] = "%" . $filterAuthor . "%";
         }
 
-        if ($filtreTitre) {
+        if ($filterTitle) {
             $query .= " AND d.doc_name LIKE :doc_name";
-            $params['doc_name'] = "%" . $filtreTitre . "%";
+            $params['doc_name'] = "%" . $filterTitle . "%";
         }
 
-        if ($filtreContenu) {
+        if ($filterContent) {
             $query .= " AND d.doc_content LIKE :doc_content";
-            $params['doc_content'] = "%" . $filtreContenu . "%";
+            $params['doc_content'] = "%" . $filterContent . "%";
         }
 
-        if ($filtreCategorie) {
-            $query .= " AND as_matiere.nom_matiere LIKE :categorie";
-            $params['categorie'] = "%" . $filtreCategorie . "%";
+        if ($filterSubject) {
+            $query .= " AND as_subject.subject_name LIKE :categorie";
+            $params['categorie'] = "%" . $filterSubject . "%";
         }
 
-        if ($filtreEtudes) {
-            $query .= " AND as_niveau_sco.nom_niveau LIKE :study_lvl";
-            $params['study_lvl'] = "%" . $filtreEtudes . "%";
+        if ($filterLevel) {
+            $query .= " AND as_school_level.level_name LIKE :study_lvl";
+            $params['study_lvl'] = "%" . $filterLevel . "%";
         }
-        if ($filtreChap) {
-            $query .= " AND d.subject LIKE :subject";
-            $params['subject'] = "%" . $filtreChap . "%";
+        if ($filterChapter) {
+            $query .= " AND d.subject_id LIKE :subject";
+            $params['subject'] = "%" . $filterChapter . "%";
         }
-        if ($filtreType) {
-            $query .= " AND as_type_doc.nom_type_doc LIKE :type_doc";
-            $params['type_doc'] = "%" . $filtreType . "%";
+        if ($filterType) {
+            $query .= " AND as_doc_type.doc_type_name LIKE :type_doc";
+            $params['type_doc'] = "%" . $filterType . "%";
         }
         try {     
-            $query .= " ORDER by date_doc desc";
+            $query .= " ORDER by doc_date desc";
             $stmt = $this->bddLink->prepare($query);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -331,9 +331,9 @@ class Mypdo
     }
 
 
-    public function addDocument($name, $authorId, $studyLvl, $subject, $content, $typeDoc) {
+    public function addDocument($name, $authorId, $studyLvl, $subject, $content, $docType) {
         try {
-            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject, doc_content, type_doc) 
+            $sql = "INSERT INTO as_document (doc_name, author_id, study_level_id, subject_id, doc_content, doc_type_id) 
                     VALUES (?, ?, ?, ?, ?, ?)";
             
             $stmt = $this->bddLink->prepare($sql);
@@ -344,7 +344,7 @@ class Mypdo
                 $studyLvl, 
                 $subject,
                 $content,
-                $typeDoc
+                $docType
             ]);
 
             if ($success) {
@@ -361,27 +361,27 @@ class Mypdo
     }
 
     function deleteDocument($id){
-        $req = $this -> getBddLink() -> prepare("DELETE FROM as_a_consulte WHERE id_doc = ?");
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_consulted WHERE doc_id = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
-        $req = $this -> getBddLink() -> prepare("DELETE FROM as_doc WHERE id_doc = ?");
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_document WHERE doc_id = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
         if(file_exists("../../file/".$id.".pdf")){
         unlink("../../file/".$id.".pdf");}
     }
 
-    function getDocumentById($idDoc) {
+    function getDocumentById($docId) {
         try {
             $sql = "SELECT *
-                    FROM as_doc 
-                    LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
-                    LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
-                    LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
-                    LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
-                    WHERE id_doc = ?";
+                    FROM as_document 
+                    LEFT JOIN as_user ON as_document.author_id = as_user.user_id 
+                    LEFT JOIN as_subject ON as_document.subject_id = as_subject.subject_id 
+                    LEFT JOIN as_school_level ON as_document.study_level_id = as_school_level.level_id 
+                    LEFT JOIN as_doc_type ON as_document.doc_type_id = as_doc_type.doc_type_id
+                    WHERE doc_id = ?";
             $stmt = $this->bddLink->prepare($sql);
-            $stmt->execute([$idDoc]);
+            $stmt->execute([$docId]);
             return $stmt->fetch(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             return false;
@@ -391,13 +391,13 @@ class Mypdo
     function getDocumentsByUserId($user_id) {
         try {
             $sql = "SELECT *
-                    FROM as_doc 
-                    LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
-                    LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
-                    LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
-                    LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
-                    WHERE as_doc.author = ?
-                    order by date_doc desc";
+                    FROM as_document 
+                    LEFT JOIN as_user ON as_document.author_id = as_user.user_id 
+                    LEFT JOIN as_subject ON as_document.subject_id = as_subject.subject_id 
+                    LEFT JOIN as_school_level ON as_document.study_level_id = as_school_level.level_id 
+                    LEFT JOIN as_doc_type ON as_document.doc_type_id = as_doc_type.doc_type_id
+                    WHERE as_document.author_id = ?
+                    order by doc_date desc";
                     
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$user_id]);
@@ -410,14 +410,14 @@ class Mypdo
 
     function recentDocument($userId) {
         try {
-            $sql = "select * from as_a_consulte 
-            join as_doc on as_a_consulte.id_doc = as_doc.id_doc 
-            join as_utilisateur on as_doc.author = as_utilisateur.id_user
-            LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
-            LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
-            LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
-            where as_a_consulte.id_user = ? 
-            order by date_consult desc";
+            $sql = "select * from as_consulted 
+            join as_document on as_consulted.doc_id = as_document.doc_id 
+            join as_user on as_document.author_id = as_user.user_id
+            LEFT JOIN as_subject ON as_document.subject_id = as_subject.subject_id 
+            LEFT JOIN as_school_level ON as_document.study_level_id = as_school_level.level_id 
+            LEFT JOIN as_doc_type ON as_document.doc_type_id = as_doc_type.doc_type_id
+            where as_consulted.user_id = ? 
+            order by consult_date desc";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$userId]);
@@ -429,28 +429,28 @@ class Mypdo
         }
     }
 
-    function recordConsultation($idUser, $idDoc) {
+    function recordConsultation($userId, $docId) {
         try {
-            $sqlDelete = "DELETE FROM as_a_consulte WHERE id_user = ? AND id_doc = ?";
+            $sqlDelete = "DELETE FROM as_consulted WHERE user_id = ? AND doc_id = ?";
             $stmtDelete = $this->bddLink->prepare($sqlDelete);
-            $stmtDelete->execute([$idUser, $idDoc]);
+            $stmtDelete->execute([$userId, $docId]);
 
-            $sqlInsert = "INSERT INTO as_a_consulte (id_user, id_doc, date_consult) VALUES (?, ?, NOW())";
+            $sqlInsert = "INSERT INTO as_consulted (user_id, doc_id, consult_date) VALUES (?, ?, NOW())";
             $stmtInsert = $this->bddLink->prepare($sqlInsert);
-            $stmtInsert->execute([$idUser, $idDoc]);
+            $stmtInsert->execute([$userId, $docId]);
 
-            $sqlCount = "SELECT COUNT(*) FROM as_a_consulte WHERE id_user = ?";
+            $sqlCount = "SELECT COUNT(*) FROM as_consulted WHERE user_id = ?";
             $stmtCount = $this->bddLink->prepare($sqlCount);
-            $stmtCount->execute([$idUser]);
+            $stmtCount->execute([$userId]);
             $nbConsultations = $stmtCount->fetchColumn();
 
             if ($nbConsultations > 6) {
-                $sqlClean = "DELETE FROM as_a_consulte 
-                            WHERE id_user = ? 
-                            ORDER BY date_consult ASC 
+                $sqlClean = "DELETE FROM as_consulted 
+                            WHERE user_id = ? 
+                            ORDER BY consult_date ASC 
                             LIMIT 1";
                 $stmtClean = $this->bddLink->prepare($sqlClean);
-                $stmtClean->execute([$idUser]);
+                $stmtClean->execute([$userId]);
             }
 
             return true;
@@ -461,7 +461,7 @@ class Mypdo
 
     function addFriendRequest($id1, $id2){
         try {
-            $sql = "INSERT INTO as_demande_ami (id_demandeur, id_receveur) VALUES (?, ?)";
+            $sql = "INSERT INTO as_friend_request (requester_id, receiver_id) VALUES (?, ?)";
             $stmt = $this->bddLink->prepare($sql);
             return $stmt->execute([$id1, $id2]);
         } catch (PDOException $e) {
@@ -470,13 +470,13 @@ class Mypdo
     }
     function isFriendRequest($id1, $id2){
         // 1: id1 a envoyé à id2
-        $sql = "SELECT COUNT(*) FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+        $sql = "SELECT COUNT(*) FROM as_friend_request WHERE requester_id = ? AND receiver_id = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$id1, $id2]);
         if ($stmt->fetchColumn() > 0) return 1;
 
         // 2: id2 a envoyé à id1
-        $sql = "SELECT COUNT(*) FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+        $sql = "SELECT COUNT(*) FROM as_friend_request WHERE requester_id = ? AND receiver_id = ?";
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([$id2, $id1]);
         if ($stmt->fetchColumn() > 0) return 2;
@@ -485,7 +485,7 @@ class Mypdo
     }
     function deleteFriendRequest($id1, $id2){
         try {
-            $sql = "DELETE FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+            $sql = "DELETE FROM as_friend_request WHERE requester_id = ? AND receiver_id = ?";
             $stmt = $this->bddLink->prepare($sql);
             return $stmt->execute([$id1, $id2]);
         } catch (PDOException $e) {
@@ -494,7 +494,7 @@ class Mypdo
     }
     function deleteFriend($id1, $id2){
         try {
-            $sql = "DELETE FROM as_amitie WHERE (id_user1 = ? AND id_user2 = ?) OR (id_user1 = ? AND id_user2 = ?)";
+            $sql = "DELETE FROM as_friendship WHERE (user_id_1 = ? AND user_id_2 = ?) OR (user_id_1 = ? AND user_id_2 = ?)";
             $stmt = $this->bddLink->prepare($sql);
             return $stmt->execute([$id1, $id2, $id2, $id1]);
         } catch (PDOException $e) {
@@ -504,9 +504,9 @@ class Mypdo
     function acceptFriendRequest($id1, $id2){
         try {
             $this->bddLink->beginTransaction();
-            $sqlDel = "DELETE FROM as_demande_ami WHERE id_demandeur = ? AND id_receveur = ?";
+            $sqlDel = "DELETE FROM as_friend_request WHERE requester_id = ? AND receiver_id = ?";
             $this->bddLink->prepare($sqlDel)->execute([$id1, $id2]);
-            $sqlAdd = "INSERT INTO as_amitie (id_user1, id_user2) VALUES (?, ?)";
+            $sqlAdd = "INSERT INTO as_friendship (user_id_1, user_id_2) VALUES (?, ?)";
             $this->bddLink->prepare($sqlAdd)->execute([$id1, $id2]);
             return $this->bddLink->commit();
         } catch (PDOException $e) {
@@ -515,16 +515,16 @@ class Mypdo
         }
     }
 
-    function getNotificationByUserId($id_user){
+    function getNotificationByUserId($userId){
         try {
             $sql = "SELECT *
                     FROM as_notification 
-                    LEFT JOIN as_utilisateur ON as_notification.utilisateur_demandeur = as_utilisateur.id_user 
-                    WHERE utilisateur_receveur = ?
-                    order by date_notification desc";
+                    LEFT JOIN as_user ON as_notification.requester_user_id = as_user.user_id 
+                    WHERE receiver_user_id = ?
+                    order by notification_date desc";
                     
             $stmt = $this->bddLink->prepare($sql);
-            $stmt->execute([$id_user]);
+            $stmt->execute([$userId]);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         } catch (PDOException $e) {
@@ -532,25 +532,25 @@ class Mypdo
         }
     }
 
-    function addNotification ($id_user_sender, $id_user_receiver, $link, $description){
-        $sqlDelete = "DELETE FROM as_notification WHERE utilisateur_demandeur = ? AND utilisateur_receveur = ? AND description_notification = ?";
+    function addNotification ($senderId, $receiverId, $link, $description){
+        $sqlDelete = "DELETE FROM as_notification WHERE requester_user_id = ? AND receiver_user_id = ? AND notification_description = ?";
         $stmtDelete = $this->bddLink->prepare($sqlDelete);
-        $stmtDelete->execute([$id_user_sender, $id_user_receiver, $description]);
+        $stmtDelete->execute([$senderId, $receiverId, $description]);
 
-        $sql = "INSERT INTO as_notification (utilisateur_demandeur, utilisateur_receveur, lien_notification, description_notification, vu_notification) 
+        $sql = "INSERT INTO as_notification (requester_user_id, receiver_user_id, notification_link, notification_description, notification_read) 
                 VALUES (?, ?, ?, ?, False)";
         $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$id_user_sender, $id_user_receiver, $link, $description]);
+        return $stmt->execute([$senderId, $receiverId, $link, $description]);
     }
 
-    function markNotificationAsRead($id_notification){
-        $sql = "UPDATE as_notification SET vu_notification = TRUE WHERE id_notification = ?";
+    function markNotificationAsRead($notificationId){
+        $sql = "UPDATE as_notification SET notification_read = TRUE WHERE notification_id = ?";
         $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$id_notification]);
+        return $stmt->execute([$notificationId]);
     }
 
     function addMessage($content, $authorId, $destId){
-        $sql = "INSERT INTO as_message(msg_content,id_author,id_dest,msg_vu) VALUES (?,?,?,0)";
+        $sql = "INSERT INTO as_message(message_content,author_id,dest_id,message_read) VALUES (?,?,?,0)";
         $stmt = $this->bddLink->prepare($sql);
         return $stmt->execute([$content, $authorId, $destId]);
     }

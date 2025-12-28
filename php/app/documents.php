@@ -20,35 +20,35 @@
         <form method="GET" action="documents-back.php" id="form_docs">
 
             <label>Niveau d'études</label>
-            <select name="etudes">
+            <select name="study_level">
                 <?php $db = new Mypdo();
                 foreach($db->getSchoolLevel() as $level){
-                    echo '<option value="'.strtolower($level["nom_niveau"]).'">'.$level["nom_niveau"].'</option>';
+                    echo '<option value="'.strtolower($level["level_name"]).'">'.$level["level_name"].'</option>';
                 } ?>
             </select>
 
             <label>Matière</label>
-            <select name="categorie">
+            <select name="subject">
                 <?php
                 foreach($db->getSchoolSubject() as $subject){
-                    echo '<option value="'.strtolower($subject["nom_matiere"]).'">'.$subject["nom_matiere"].'</option>';
+                    echo '<option value="'.strtolower($subject["subject_name"]).'">'.$subject["subject_name"].'</option>';
                 } ?>
             </select>
  
             <label>Type de document</label>
-            <select name="type_doc">
+            <select name="doc_type">
                 <option value="">Tous</option>
                 <?php
                 foreach($db->getDocumentType() as $type){
-                    echo '<option value="'.strtolower($type["nom_type_doc"]).'">'.$type["nom_type_doc"].'</option>';
+                    echo '<option value="'.strtolower($type["doc_type_name"]).'">'.$type["doc_type_name"].'</option>';
                 } ?>
             </select>
 
             <label>Chapitre</label>
-            <input type="text" name="chapitre" placeholder="Rechercher">
+            <input type="text" name="chapter" placeholder="Rechercher">
 
             <label>Auteur</label>
-            <input type="text" name="auteur" placeholder="Rechercher">
+            <input type="text" name="author" placeholder="Rechercher">
 
             <button type="submit">Filtrer</button>
 
@@ -63,7 +63,7 @@
             <input 
                 type="search" 
                 id="doc-search" 
-                name="docsearch" 
+                name="doc_search" 
                 placeholder="Rechercher des ressources..." 
             />
             <button id="rechercherDocs">recherche</button>
@@ -84,14 +84,14 @@
         <?php
             if (!empty($_SESSION['documentFilter'])) {
                 $db = new Mypdo();
-                $Documents = $_SESSION['documentFilter'];
+                $documents = $_SESSION['documentFilter'];
                 echo '<h3>Recherche de Documents</h3>';
                 include 'presentationDocuments.php';
                 unset($_SESSION['documentFilter']);
 
             } else {
                 $db = new Mypdo();
-                $Documents = $db->filterDocument();
+                $documents = $db->filterDocument();
                 echo '<h3>Tout les Documents</h3>';
                 include 'presentationDocuments.php';
             }

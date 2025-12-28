@@ -7,13 +7,13 @@ require_once '../pdo.php';
 
     <?php
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
-        $idDoc = $_GET['id'];
+        $docId = $_GET['id'];
         $db = new Mypdo();
 
-        $doc = $db->getDocumentById($idDoc);
+        $doc = $db->getDocumentById($docId);
         if ($doc) {
             if (isset($_SESSION['user_id'])) {
-                $db->recordConsultation($_SESSION['user_id'], $idDoc);
+                $db->recordConsultation($_SESSION['user_id'], $docId);
             }
             ?>
 
@@ -22,14 +22,14 @@ require_once '../pdo.php';
                     <h1><?php echo htmlspecialchars($doc['doc_name']); ?></h1>
 
                     <section class="doc-meta">
-                        <span class="badge subject"><?php echo htmlspecialchars($doc['nom_niveau']); ?></span>
-                        <span class="badge level"><?php echo htmlspecialchars($doc['nom_matiere']); ?></span>
-                        <span class="badge type"><?php echo htmlspecialchars($doc['nom_type_doc'] ?? ''); ?></span>
-                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                        <span class="badge subject"><?php echo htmlspecialchars($doc['level_name']); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
+                        <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
+                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                     </section>
-                    <a href="profil.php?id=<?php echo $doc['id_user']; ?>"style="text-decoration:none; color:inherit;">
+                    <a href="profil.php?id=<?php echo $doc['user_id']; ?>"style="text-decoration:none; color:inherit;">
                         <p class="author">
-                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['id_user']) ?>" alt="Profil" class="profile-pic-header">
+                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['user_id']) ?>" alt="Profil" class="profile-pic-header">
                             Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
                         </p>
                     </a>
@@ -38,19 +38,19 @@ require_once '../pdo.php';
                 <section>
                     <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
                     <?php 
-                    if (file_exists("../../file/" . $idDoc . ".pdf")) {
-                        echo "<iframe src='../../file/" . $idDoc . ".pdf' width='600px' height='800px'></iframe>";
+                    if (file_exists("../../file/" . $docId . ".pdf")) {
+                        echo "<iframe src='../../file/" . $docId . ".pdf' width='600px' height='800px'></iframe>";
                     } 
                     ?>
                 </section>
                 
                 <hr>
                 <?php 
-                    if($_SESSION['user_id'] == $doc['author'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
+                    if($_SESSION['user_id'] == $doc['author_id'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
                         ?><form method="POST"><input type="text" class="invisible" name = "suppr" value="suppr"></input><button type=submit>Supprimer le document</button></form>
                     <?php    
                         if(!empty($_POST)){
-                        $db -> deleteDocument($idDoc);
+                        $db -> deleteDocument($docId);
                         header("Location:./documents.php");
                         }
                     }?>

@@ -19,9 +19,9 @@
     $notifications = $db->getNotificationByUserId($_SESSION['user_id']);
     if($notifications){
         foreach($notifications as $key => $n){
-            if(!$n['vu_notification'] && strpos($_SERVER['REQUEST_URI'], $n['lien_notification']) !== false){
-                $db->markNotificationAsRead($n['id_notification']);
-                $notifications[$key]['vu_notification'] = 1; // Mise à jour locale pour l'affichage immédiat
+            if(!$n['notification_read'] && strpos($_SERVER['REQUEST_URI'], $n['notification_link']) !== false){
+                $db->markNotificationAsRead($n['notification_id']);
+                $notifications[$key]['notification_read'] = 1; // Mise à jour locale pour l'affichage immédiat
             }
         }
     }
@@ -66,7 +66,7 @@
                 $unreadCount = 0;
                 if($notifications){
                     foreach($notifications as $n){
-                        if(!$n['vu_notification']){
+                        if(!$n['notification_read']){
                             $unreadCount++;
                         }
                     }
@@ -81,9 +81,9 @@
                 <div id="notifDropdown" class="notif-dropdown">
                     <?php if($notifications): ?>
                         <?php foreach($notifications as $notif): ?>
-                            <a href="<?php echo htmlspecialchars("../../".$notif['lien_notification']); ?>" class="<?php echo !$notif['vu_notification'] ? 'unread' : ''; ?>">
+                            <a href="<?php echo htmlspecialchars("../../".$notif['notification_link']); ?>" class="<?php echo !$notif['notification_read'] ? 'unread' : ''; ?>">
                                 <strong><?php echo htmlspecialchars($notif['username'] ?? 'Système'); ?></strong><br>
-                                <?php echo htmlspecialchars($notif['description_notification']); ?>
+                                <?php echo htmlspecialchars($notif['notification_description']); ?>
                             </a>
                         <?php endforeach; ?>
                     <?php else: ?>

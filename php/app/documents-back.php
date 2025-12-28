@@ -78,26 +78,25 @@ ini_set("display_errors", 1);
 $db = new Mypdo();
 
 // Récupération des filtres
-$filtreAuthor  = isset($_GET['auteur'])   ? trim($_GET['auteur'])   : null;
-$filtreEtudes  = isset($_GET['etudes'])   ? trim($_GET['etudes'])   : null;
-$filtreChap   = isset($_GET['chapitre']) ? trim($_GET['chapitre']) : null;
-$filtreCategorie = isset($_GET['categorie']) ? trim($_GET['categorie']) : null;
-$filtreType = isset($_GET['type_doc']) ? trim($_GET['type_doc']) : null;
-$filtreTitre  = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
-$filtreTitre   = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
-$filtreContenu = isset($_GET['content'])  ? trim($_GET['content'])  : null;
-$filtreDate    = isset($_GET['date'])     ? trim($_GET['date'])     : null;
+$filterAuthor  = isset($_GET['author'])   ? trim($_GET['author'])   : null;
+$filterLevel  = isset($_GET['study_level'])   ? trim($_GET['study_level'])   : null;
+$filterChapter   = isset($_GET['chapter']) ? trim($_GET['chapter']) : null;
+$filterSubject = isset($_GET['subject']) ? trim($_GET['subject']) : null;
+$filterType = isset($_GET['doc_type']) ? trim($_GET['doc_type']) : null;
+$filterTitle  = isset($_GET['doc_search'])? trim($_GET['doc_search']): null;
+$filterContent = isset($_GET['content'])  ? trim($_GET['content'])  : null;
+$filterDate    = isset($_GET['date'])     ? trim($_GET['date'])     : null;
 
-var_dump($filtreAuthor);
-var_dump($filtreEtudes);
-var_dump($filtreChap);
-var_dump($filtreCategorie);
-var_dump($filtreType);
-var_dump($filtreTitre);
-var_dump($filtreContenu);
-var_dump($filtreDate);
+var_dump($filterAuthor);
+var_dump($filterLevel);
+var_dump($filterChapter);
+var_dump($filterSubject);
+var_dump($filterType);
+var_dump($filterTitle);
+var_dump($filterContent);
+var_dump($filterDate);
 
 
-$_SESSION['documentFilter'] = $db->filterDocument($filtreAuthor, $filtreEtudes, $filtreChap, $filtreCategorie, $filtreTitre, $filtreContenu, $filtreDate, $filtreType);
+$_SESSION['documentFilter'] = $db->filterDocument($filterAuthor, $filterLevel, $filterChapter, $filterSubject, $filterTitle, $filterContent, $filterDate, $filterType);
 header("Location: documents.php");
 ?>

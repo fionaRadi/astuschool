@@ -153,13 +153,13 @@ if (!$isMe) {
                     foreach ($userDocs as $doc) {
                         ?>
                         <section class="document-item" style="position: relative;">
-                            <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner"></a>
+                            <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner"></a>
                             <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
                             <section class="doc-meta">
-                                <span class="badge subject"><?php echo htmlspecialchars($doc['nom_matiere']); ?></span>
-                                <span class="badge level"><?php echo htmlspecialchars($doc['nom_niveau']); ?></span>
-                                <span class="badge type"><?php echo htmlspecialchars($doc['nom_type_doc'] ?? ''); ?></span>
-                                <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                                <span class="badge subject"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
+                                <span class="badge level"><?php echo htmlspecialchars($doc['level_name']); ?></span>
+                                <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
+                                <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                             </section>
                         </section>
                         <?php
