@@ -3,26 +3,26 @@
 session_start();
 require_once '../pdo.php';
 
-// Vérification de l'authentification
+// Authentication check
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../../index.html");
     exit;
 }
 
-// Vérification des paramètres
+// Parameter check
 if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
     $db = new Mypdo();
     $myId = $_SESSION['user_id'];
     $targetId = (int)$_GET['id'];
     $action = $_GET['action'];
 
-    // On ne peut pas interagir avec soi-même
+    // Cannot interact with oneself
     if ($myId === $targetId) {
         header("Location: profil.php");
         exit;
     }
 
-    // Vérification optionnelle de l'existence de l'utilisateur cible
+    // Optional check for target user existence
     $targetUser = $db->getUserByID($targetId);
     if (!$targetUser) {
         header("Location: dashboard.php");
@@ -31,8 +31,8 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
 
     switch ($action) {
         case 'add':
-            // Envoyer une demande
-            // On vérifie qu'ils ne sont pas déjà amis et qu'aucune demande n'existe
+            // Send a request
+            // Check if they are not already friends and no request exists
             if (!$db->areFriends($myId, $targetId) && $db->isFriendRequest($myId, $targetId) === 0) {
                 $db->addFriendRequest($myId, $targetId);
                 $db->addNotification($myId, $targetId,'php/app/profil.php?id='.$myId, "nouvelle demande d'ami.");
@@ -40,8 +40,8 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             break;
 
         case 'accept':
-            // Accepter une demande reçue
-            // isFriendRequest retourne 2 si targetId a envoyé une demande à myId
+            // Accept a received request
+            // isFriendRequest returns 2 if targetId sent a request to myId
             if ($db->isFriendRequest($myId, $targetId) === 2) {
                 $db->acceptFriendRequest($targetId, $myId);
                 $db->addNotification($myId, $targetId,'php/app/profil.php?id='.$myId, "a accepté votre demande d'ami.");
@@ -49,7 +49,7 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             break;
 
         case 'refuse':
-            // Refuser une demande reçue
+            // Refuse a received request
             if ($db->isFriendRequest($myId, $targetId) === 2) {
                 $db->deleteFriendRequest($targetId, $myId);
             }
@@ -68,11 +68,11 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             break;
     }
 
-    // Redirection vers le profil de l'utilisateur cible pour voir le changement d'état
+    // Redirect to target user profile to see state change
     header("Location: profil.php?id=" . $targetId);
     exit;
 } else {
-    // Paramètres manquants
+    // Missing parameters
     header("Location: dashboard.php");
     exit;
 }

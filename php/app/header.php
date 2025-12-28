@@ -15,13 +15,13 @@
     require_once "../pdo.php";
     $db = new Mypdo();
 
-    // Récupération des notifications et marquage comme "vue" si on est sur la page concernée
+    // Retrieve notifications and mark as "read" if on the relevant page
     $notifications = $db->getNotificationByUserId($_SESSION['user_id']);
     if($notifications){
         foreach($notifications as $key => $n){
             if(!$n['notification_read'] && strpos($_SERVER['REQUEST_URI'], $n['notification_link']) !== false){
                 $db->markNotificationAsRead($n['notification_id']);
-                $notifications[$key]['notification_read'] = 1; // Mise à jour locale pour l'affichage immédiat
+                $notifications[$key]['notification_read'] = 1; // Local update for immediate display
             }
         }
     }

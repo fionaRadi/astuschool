@@ -3,8 +3,7 @@ include_once '../pdo.php';
 
 
 $db = new Mypdo() ;
-$bddLink = $db->getBddLink();
-$bibliotheques = $db->getCoordonnees($bddLink);
+$bibliotheques = $db->getCoordonnees();
 
 foreach($bibliotheques as $bibli){
     $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]];

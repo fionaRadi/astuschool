@@ -111,7 +111,7 @@ if (!$isMe) {
 
             <section id="friend-request-container" style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
                 <?php if ($isFriend): ?>
-                    <a href="message_details.php?destination=<?php echo $targetId; // mettre les bonne valeur et id pour arriver au message avec quelqu'un?>">
+                    <a href="message_details.php?destination=<?php echo $targetId; // set correct value and id to reach message with someone?>">
                         <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
                     </a>
                     <form action="friend_request.php" method="GET">

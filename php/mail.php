@@ -1,39 +1,39 @@
 <?php
-// Importer les classes de PHPMailer
+// Import PHPMailer classes
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 // ---------------------------------------------------------
-// CHARGEMENT DE LA LIBRAIRIE
+// LIBRARY LOADING
 // ---------------------------------------------------------
 
 
-// CAS 1 : Si tu as utilisé Composer
+// CASE 1: If you used Composer
 
-// CAS 2 : Si tu as téléchargé les fichiers manuellement (décommente ces lignes)
+// CASE 2: If you downloaded files manually (uncomment these lines)
 
 
 
 // ---------------------------------------------------------
-// CONFIGURATION ET ENVOI
+// CONFIGURATION AND SENDING
 // ---------------------------------------------------------
 
 
 class Mail {
     private $mail;
-    private $link = 'https://davin-unoratorical-disputatiously.ngrok-free.dev/astuschool/'; //lien de base vers le site web
+    private $link = 'https://davin-unoratorical-disputatiously.ngrok-free.dev/astuschool/'; // base link to the website
     private $sendMail = False;
 
     public function __construct(){
-        $this->mail = new PHPMailer(true);  // Création d'une nouvelle instance. 'true' active les exceptions (erreurs détaillées)
+        $this->mail = new PHPMailer(true);  // Create a new instance. 'true' enables exceptions (detailed errors)
         try {
-            $this->mail->isSMTP();                                            // Dire qu'on utilise SMTP
-            $this->mail->Host       = 'smtp.gmail.com';                       // Le serveur de Gmail
-            $this->mail->SMTPAuth   = true;                                   // Activer l'authentification
-            $this->mail->Username   = 'astuschool@gmail.com';                  // Ton adresse Gmail
-            $this->mail->Password   = 'mryt sfui wdoe obte';                  // TON MOT DE PASSE D'APPLICATION (le code de 16 lettres)
-            $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;         // Chiffrement TLS
+            $this->mail->isSMTP();                                            // Set mailer to use SMTP
+            $this->mail->Host       = 'smtp.gmail.com';                       // Gmail server
+            $this->mail->SMTPAuth   = true;                                   // Enable SMTP authentication
+            $this->mail->Username   = 'astuschool@gmail.com';                  // Your Gmail address
+            $this->mail->Password   = 'mryt sfui wdoe obte';                  // YOUR APP PASSWORD (the 16-letter code)
+            $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;         // TLS encryption
             $this->mail->Port       = 587;      
             $this->mail->setFrom('astuschool@gmail.com', 'AstuSchool');  
         } catch (Exception $e) {
@@ -46,19 +46,19 @@ class Mail {
         if($this->sendMail){
             try {
                 $this->mail->addAddress($email);
-                $this->mail->isHTML(true);                                        // Format HTML
+                $this->mail->isHTML(true);                                        // HTML Format
                 $this->mail->Subject = 'Reinitialisation de votre mot de passe';
                 $db = new Mypdo();
                 $user = $db->getUserByEmail($email);
                 if (!$user) {
-                    // Gérer le cas où l'email n'existe pas, si nécessaire
-                    // Par exemple, ne rien faire pour ne pas révéler si un email est enregistré ou non.
+                    // Handle case where email does not exist, if necessary
+                    // For example, do nothing to avoid revealing if an email is registered or not.
                     return;
                 }
                 $token = $db->createToken($user['user_id']);
                 $resetLink = $this->link.'php/authentication/front-reset.php?token='.$token;
 
-                // Corps de l'e-mail au format HTML
+                // Email body in HTML format
                 $this->mail->Body = '
                     <section style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 20px auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
                         <section style="background-color: #4a90e2; color: white; padding: 20px; text-align: center;">
@@ -79,7 +79,7 @@ class Mail {
                         </section>
                     </section>';
 
-                // Version texte brut pour les clients mail qui ne supportent pas le HTML
+                // Plain text version for mail clients that do not support HTML
                 $this->mail->AltBody = "Bonjour,\n\nNous avons reçu une demande de réinitialisation du mot de passe pour votre compte AstuSchool.\n\nPour choisir un nouveau mot de passe, veuillez visiter le lien suivant :\n".$resetLink."\n\nSi vous n'êtes pas à l'origine de cette demande, veuillez ignorer cet e-mail.\n\nCordialement,\nL'équipe AstuSchool";
 
                 $this->mail->send();
@@ -104,9 +104,9 @@ class Mail {
         if($this->sendMail){
             try {
                 $this->mail->addAddress($email);
-                $this->mail->isHTML(true);                                        // Format HTML
+                $this->mail->isHTML(true);                                        // HTML Format
                 $this->mail->Subject = 'Votre code de verification AstuSchool';
-                // Corps de l'e-mail au format HTML
+                // Email body in HTML format
                 $this->mail->Body = '
                     <section style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 20px auto; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
                         <section style="background-color: #4a90e2; color: white; padding: 20px; text-align: center;">
@@ -130,7 +130,7 @@ class Mail {
                         </section>
                     </section>';
 
-                // Version texte brut
+                // Plain text version
                 $this->mail->AltBody = "Bonjour,\n\nVotre code de vérification AstuSchool est : ".$code."\n\nCe code est valide pendant 15 minutes.";
                 
                 $this->mail->send();

@@ -15,11 +15,8 @@ $_SESSION["current_page"] = "messages";?>
         echo "<p>Vous n'avez aucun message.</p>";
     }
     foreach($res as $row){
-        $req = $db->getBddLink()->prepare("SELECT username FROM as_utilisateur WHERE id_user = ?");
-        $req -> bindparam(1,$row["id_author"]);
-        $req ->execute();
-        $pseudo_author = $req -> fetch();
-        echo "<a href='./message_details.php?destination=".$row["id_author"]."'><section class = 'profil-container-info'><h3>".$pseudo_author["username"]."</h3></section></a>";
+        $pseudo_author = $db->getUserByID($row["author_id"]);
+        echo "<a href='./message_details.php?destination=".$row["author_id"]."'><section class = 'profil-container-info'><h3>".$pseudo_author["username"]."</h3></section></a>";
     }
     ?>
 </section>
