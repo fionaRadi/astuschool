@@ -33,6 +33,14 @@ $db = new Mypdo();?>
                     echo '<option value="'.strtolower($subject["id_matiere"]).'">'.$subject["nom_matiere"].'</option>';
                 } ?>
             </select>
+
+            <label>Type de document *</label>
+            <select name="type_doc" required>
+                <?php
+                foreach($db->getDocumentType() as $type){
+                    echo '<option value="'.$type["id_type_doc"].'">'.$type["nom_type_doc"].'</option>';
+                } ?>
+            </select>
         </fieldset>
         <button type="submit">Publier</button>
     </form>

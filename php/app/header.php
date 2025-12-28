@@ -14,6 +14,17 @@
     }
     require_once "../pdo.php";
     $db = new Mypdo();
+
+    // Récupération des notifications et marquage comme "vue" si on est sur la page concernée
+    $notifications = $db->getNotificationByUserId($_SESSION['user_id']);
+    if($notifications){
+        foreach($notifications as $key => $n){
+            if(!$n['vu_notification'] && strpos($_SERVER['REQUEST_URI'], $n['lien_notification']) !== false){
+                $db->markNotificationAsRead($n['id_notification']);
+                $notifications[$key]['vu_notification'] = 1; // Mise à jour locale pour l'affichage immédiat
+            }
+        }
+    }
     ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -51,7 +62,35 @@
         </nav>
 
         <aside class="header-right">
-            <i class="fa-regular fa-bell"></i>
+            <?php
+                $unreadCount = 0;
+                if($notifications){
+                    foreach($notifications as $n){
+                        if(!$n['vu_notification']){
+                            $unreadCount++;
+                        }
+                    }
+                }
+            ?>
+            <div class="notification-container" onclick="toggleNotifications()">
+                <i class="fa-regular fa-bell"></i>
+                <?php if($unreadCount > 0): ?>
+                    <span class="notif-badge"><?php echo $unreadCount; ?></span>
+                <?php endif; ?>
+                
+                <div id="notifDropdown" class="notif-dropdown">
+                    <?php if($notifications): ?>
+                        <?php foreach($notifications as $notif): ?>
+                            <a href="<?php echo htmlspecialchars("../../".$notif['lien_notification']); ?>" class="<?php echo !$notif['vu_notification'] ? 'unread' : ''; ?>">
+                                <strong><?php echo htmlspecialchars($notif['username'] ?? 'Système'); ?></strong><br>
+                                <?php echo htmlspecialchars($notif['description_notification']); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="notif-empty">Aucune notification</div>
+                    <?php endif; ?>
+                </div>
+            </div>
 
             <a href="../logout.php">
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -63,5 +102,15 @@
         </aside>
 
     </header>
+    <script>
+        function toggleNotifications() {
+            var dropdown = document.getElementById("notifDropdown");
+            if (dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "block";
+            }
+        }
+    </script>
 
     <main>

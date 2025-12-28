@@ -24,6 +24,7 @@ require_once '../pdo.php';
                     <section class="doc-meta">
                         <span class="badge subject"><?php echo htmlspecialchars($doc['nom_niveau']); ?></span>
                         <span class="badge level"><?php echo htmlspecialchars($doc['nom_matiere']); ?></span>
+                        <span class="badge type"><?php echo htmlspecialchars($doc['nom_type_doc'] ?? ''); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
                     </section>
                     <a href="profil.php?id=<?php echo $doc['id_user']; ?>"style="text-decoration:none; color:inherit;">

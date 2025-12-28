@@ -13,7 +13,16 @@ include_once 'header.php';
 
 <body>
     <main>
-
+        <?php
+        if (isset($_GET["resend"]) && $_GET["resend"]== "true") {
+            $_SESSION["succes"][] = "Mail de verification renvoye ! Veuillez verifier votre boite mail.";
+            $email = $_SESSION["tmp_email"];
+            $db = new Mypdo();
+            $code = $db->addConfirationCode($email);
+            $mail = new Mail();
+            $mail->MailVerificationCode($email, $code);
+        }
+        ?>
         <section class="autentication-container">
             <h1>validation</h1>
             <?php
@@ -22,6 +31,9 @@ include_once 'header.php';
             <form action="back-verification.php" method="POST">
                 <input type="text" name="code" placeholder="Code de verification *" required>
                 <button class="btn btn-primary" type="submit">Valider</button>
+            </form>
+            <form action="front-verification.php?resend=true" method="POST">
+                <button class="btn btn-secondary" type="submit">renvoyer le mail</button>
             </form>
         </section>
     </main>

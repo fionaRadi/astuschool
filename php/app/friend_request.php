@@ -35,6 +35,7 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             // On vérifie qu'ils ne sont pas déjà amis et qu'aucune demande n'existe
             if (!$db->areFriends($myId, $targetId) && $db->isFriendRequest($myId, $targetId) === 0) {
                 $db->addFriendRequest($myId, $targetId);
+                $db->addNotification($myId, $targetId,'php/app/profil.php?id='.$myId, "nouvelle demande d'ami.");
             }
             break;
 
@@ -43,6 +44,7 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             // isFriendRequest retourne 2 si targetId a envoyé une demande à myId
             if ($db->isFriendRequest($myId, $targetId) === 2) {
                 $db->acceptFriendRequest($targetId, $myId);
+                $db->addNotification($myId, $targetId,'php/app/profil.php?id='.$myId, "a accepté votre demande d'ami.");
             }
             break;
 

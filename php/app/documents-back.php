@@ -12,7 +12,7 @@ ini_set("display_errors", 1);
 // Récupération des filtres
 $filtreAuthor  = isset($_GET['auteur'])   ? trim($_GET['auteur'])   : null;
 $filtreEtudes  = isset($_GET['etudes'])   ? trim($_GET['etudes'])   : null;
-$filtreSujet   = isset($_GET['chapitre']) ? trim($_GET['chapitre']) : null;
+$filtreChap   = isset($_GET['chapitre']) ? trim($_GET['chapitre']) : null;
 $filtreTitre   = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
 $filtreContenu = isset($_GET['content'])  ? trim($_GET['content'])  : null;
 $filtreDate    = isset($_GET['date'])     ? trim($_GET['date'])     : null;
@@ -42,9 +42,9 @@ if ($filtreContenu) {
     $params['doc_content'] = "%" . $filtreContenu . "%";
 }
 
-if ($filtreSujet) {
+if ($filtreChap) {
     $query .= " AND d.subject LIKE :subject";
-    $params['subject'] = "%" . $filtreSujet . "%";
+    $params['subject'] = "%" . $filtreChap . "%";
 }
 
 if ($filtreEtudes) {
@@ -80,11 +80,24 @@ $db = new Mypdo();
 // Récupération des filtres
 $filtreAuthor  = isset($_GET['auteur'])   ? trim($_GET['auteur'])   : null;
 $filtreEtudes  = isset($_GET['etudes'])   ? trim($_GET['etudes'])   : null;
-$filtreSujet   = isset($_GET['chapitre']) ? trim($_GET['chapitre']) : null;
+$filtreChap   = isset($_GET['chapitre']) ? trim($_GET['chapitre']) : null;
+$filtreCategorie = isset($_GET['categorie']) ? trim($_GET['categorie']) : null;
+$filtreType = isset($_GET['type_doc']) ? trim($_GET['type_doc']) : null;
+$filtreTitre  = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
 $filtreTitre   = isset($_GET['docsearch'])? trim($_GET['docsearch']): null;
 $filtreContenu = isset($_GET['content'])  ? trim($_GET['content'])  : null;
 $filtreDate    = isset($_GET['date'])     ? trim($_GET['date'])     : null;
 
-$_SESSION['documentFilter'] = $db->filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate);
+var_dump($filtreAuthor);
+var_dump($filtreEtudes);
+var_dump($filtreChap);
+var_dump($filtreCategorie);
+var_dump($filtreType);
+var_dump($filtreTitre);
+var_dump($filtreContenu);
+var_dump($filtreDate);
+
+
+$_SESSION['documentFilter'] = $db->filterDocument($filtreAuthor, $filtreEtudes, $filtreChap, $filtreCategorie, $filtreTitre, $filtreContenu, $filtreDate, $filtreType);
 header("Location: documents.php");
 ?>

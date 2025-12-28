@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : ven. 26 déc. 2025 à 18:34
+-- Généré le : dim. 28 déc. 2025 à 15:42
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -31,15 +31,6 @@ CREATE TABLE `as_amitie` (
   `id_user1` int(11) NOT NULL,
   `id_user2` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_amitie`
---
-
-INSERT INTO `as_amitie` (`id_user1`, `id_user2`) VALUES
-(1, 2),
-(2, 3),
-(5, 7);
 
 -- --------------------------------------------------------
 
@@ -72,37 +63,6 @@ CREATE TABLE `as_a_consulte` (
   `id_doc` int(11) NOT NULL,
   `date_consult` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_a_consulte`
---
-
-INSERT INTO `as_a_consulte` (`id_user`, `id_doc`, `date_consult`) VALUES
-(1, 1, '2025-12-11 13:43:19'),
-(1, 20, '2025-12-11 14:53:53'),
-(1, 26, '2025-12-11 14:51:43'),
-(1, 29, '2025-12-11 14:35:51'),
-(1, 30, '2025-12-11 14:42:21'),
-(1, 31, '2025-12-11 14:42:55'),
-(1, 34, '2025-12-11 14:50:02'),
-(1, 36, '2025-12-11 14:49:35'),
-(1, 37, '2025-12-11 14:50:39'),
-(1, 38, '2025-12-11 14:53:19'),
-(2, 1, '2023-11-15 10:30:00'),
-(2, 5, '2023-11-16 14:00:00'),
-(3, 10, '2023-11-17 09:15:00'),
-(4, 1, '2025-12-11 11:43:18'),
-(4, 2, '2025-12-11 11:43:21'),
-(4, 3, '2025-12-11 11:16:28'),
-(4, 4, '2025-12-11 11:32:15'),
-(4, 5, '2025-12-11 11:32:21'),
-(5, 40, '2025-12-24 13:52:53'),
-(5, 44, '2025-12-24 14:24:37'),
-(5, 45, '2025-12-24 14:24:45'),
-(6, 45, '2025-12-24 14:42:50'),
-(6, 46, '2025-12-24 14:46:11'),
-(6, 52, '2025-12-24 14:43:11'),
-(7, 53, '2025-12-26 18:08:47');
 
 -- --------------------------------------------------------
 
@@ -223,13 +183,6 @@ CREATE TABLE `as_demande_ami` (
   `id_receveur` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Déchargement des données de la table `as_demande_ami`
---
-
-INSERT INTO `as_demande_ami` (`id_demande_ami`, `id_demandeur`, `id_receveur`) VALUES
-(6, 6, 5);
-
 -- --------------------------------------------------------
 
 --
@@ -242,6 +195,7 @@ CREATE TABLE `as_doc` (
   `author` int(11) NOT NULL,
   `study_lvl` int(11) NOT NULL,
   `subject` int(11) NOT NULL,
+  `type_doc` int(11) NOT NULL,
   `date_doc` timestamp NULL DEFAULT current_timestamp(),
   `doc_content` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -250,12 +204,14 @@ CREATE TABLE `as_doc` (
 -- Déchargement des données de la table `as_doc`
 --
 
-INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`, `doc_content`) VALUES
-(44, 'JOBV', 5, 1, 1, '2025-12-24 13:05:21', 'J'),
-(45, 'sfbbf', 5, 1, 1, '2025-12-24 13:15:29', 'dfdbd'),
-(46, 'sfbbf', 5, 1, 1, '2025-12-24 13:16:51', 'dfdbd'),
-(52, 'tester pour b ', 6, 1, 9, '2025-12-24 13:43:08', 'b'),
-(53, 'mon document ', 7, 4, 5, '2025-12-26 17:08:41', 'test doc pdf');
+INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `type_doc`, `date_doc`, `doc_content`) VALUES
+(44, 'JOBV', 5, 1, 1, 1, '2025-12-24 13:05:21', 'J'),
+(45, 'sfbbf', 5, 1, 1, 3, '2025-12-24 13:15:29', 'dfdbd'),
+(46, 'sfbbf', 5, 1, 1, 3, '2025-12-24 13:16:51', 'dfdbd'),
+(52, 'tester pour b ', 6, 1, 9, 4, '2025-12-24 13:43:08', 'b'),
+(53, 'mon document ', 7, 4, 5, 1, '2025-12-26 17:08:41', 'test doc pdf'),
+(54, 'sdv', 5, 1, 10, 1, '2025-12-28 12:50:46', 'sdvsvsvsvtextettetetetette'),
+(55, 'test de fiche de revision', 5, 6, 8, 5, '2025-12-28 13:14:38', 'fiche de revision de francais pour le bac ');
 
 -- --------------------------------------------------------
 
@@ -359,21 +315,6 @@ CREATE TABLE `as_message` (
   `date_message` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
---
--- Déchargement des données de la table `as_message`
---
-
-INSERT INTO `as_message` (`msg_id`, `msg_content`, `id_author`, `id_dest`, `msg_vu`, `date_message`) VALUES
-(1, 'Salut, tu as avancé sur le projet ?', 1, 3, 1, '2023-11-10 09:00:00'),
-(2, 'Oui, j ai fini la partie BDD.', 3, 1, 0, '2023-11-10 09:05:00'),
-(3, 'Super, on se voit demain à la BU ?', 1, 3, 0, '2023-11-10 09:10:00'),
-(4, 'Bonjour !', 1, 2, 0, '2025-12-09 10:36:19'),
-(5, 'ahhhh', 5, 6, 0, '2025-12-26 16:42:26'),
-(6, 'mais nan ', 6, 5, 0, '2025-12-26 16:42:38'),
-(7, 't\'est sur ', 6, 5, 0, '2025-12-26 16:42:43'),
-(8, 'bahh oui c\'est logique', 5, 6, 0, '2025-12-26 16:42:56'),
-(9, 'js flllllll', 5, 6, 0, '2025-12-26 16:43:19');
-
 -- --------------------------------------------------------
 
 --
@@ -407,10 +348,11 @@ INSERT INTO `as_niveau_sco` (`id_niveau`, `nom_niveau`) VALUES
 CREATE TABLE `as_notification` (
   `id_notification` int(11) NOT NULL,
   `description_notification` varchar(200) NOT NULL,
-  `lien_notification` varchar(30) NOT NULL,
+  `lien_notification` varchar(200) NOT NULL,
   `vu_notification` tinyint(1) NOT NULL,
   `utilisateur_demandeur` int(11) NOT NULL,
-  `utilisateur_receveur` int(11) NOT NULL
+  `utilisateur_receveur` int(11) NOT NULL,
+  `date_notification` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -426,13 +368,26 @@ CREATE TABLE `as_token` (
   `date_created` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+-- --------------------------------------------------------
+
 --
--- Déchargement des données de la table `as_token`
+-- Structure de la table `as_type_doc`
 --
 
-INSERT INTO `as_token` (`id_token`, `id_user`, `token_value`, `date_created`) VALUES
-(1, 2, 'a1b2c3d4e5_token_alice', '2025-12-09 10:33:23'),
-(2, 3, 'f6g7h8i9j0_token_bob', '2025-12-09 10:33:23');
+CREATE TABLE `as_type_doc` (
+  `id_type_doc` int(11) NOT NULL,
+  `nom_type_doc` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `as_type_doc`
+--
+
+INSERT INTO `as_type_doc` (`id_type_doc`, `nom_type_doc`) VALUES
+(1, 'Cours'),
+(3, 'Astuce'),
+(4, 'Exercices'),
+(5, 'Fiche de Revision');
 
 -- --------------------------------------------------------
 
@@ -446,14 +401,6 @@ CREATE TABLE `as_user_confirmation_code` (
   `code` varchar(255) NOT NULL,
   `date_created` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_user_confirmation_code`
---
-
-INSERT INTO `as_user_confirmation_code` (`id_code`, `email`, `code`, `date_created`) VALUES
-(1, 'alice@etudiant.fr', '123456', '2025-12-09 10:33:23'),
-(2, 'bob@etudiant.fr', '654321', '2025-12-09 10:33:23');
 
 -- --------------------------------------------------------
 
@@ -581,6 +528,12 @@ ALTER TABLE `as_token`
   ADD UNIQUE KEY `id_user` (`id_user`);
 
 --
+-- Index pour la table `as_type_doc`
+--
+ALTER TABLE `as_type_doc`
+  ADD PRIMARY KEY (`id_type_doc`);
+
+--
 -- Index pour la table `as_user_confirmation_code`
 --
 ALTER TABLE `as_user_confirmation_code`
@@ -615,13 +568,13 @@ ALTER TABLE `as_creneau`
 -- AUTO_INCREMENT pour la table `as_demande_ami`
 --
 ALTER TABLE `as_demande_ami`
-  MODIFY `id_demande_ami` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_demande_ami` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `as_doc`
 --
 ALTER TABLE `as_doc`
-  MODIFY `id_doc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+  MODIFY `id_doc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
 -- AUTO_INCREMENT pour la table `as_edt`
@@ -651,7 +604,7 @@ ALTER TABLE `as_matiere`
 -- AUTO_INCREMENT pour la table `as_message`
 --
 ALTER TABLE `as_message`
-  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `as_niveau_sco`
@@ -669,13 +622,19 @@ ALTER TABLE `as_notification`
 -- AUTO_INCREMENT pour la table `as_token`
 --
 ALTER TABLE `as_token`
-  MODIFY `id_token` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_token` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_type_doc`
+--
+ALTER TABLE `as_type_doc`
+  MODIFY `id_type_doc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT pour la table `as_user_confirmation_code`
 --
 ALTER TABLE `as_user_confirmation_code`
-  MODIFY `id_code` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_code` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `as_utilisateur`

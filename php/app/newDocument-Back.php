@@ -9,7 +9,7 @@ if(!empty($_POST)){
     $id_aut = $_SESSION["user_id"];
     var_dump($_FILES["optionalfile"]["name"]);
     
-    $fileName = $db->addDocument($_POST['title'], $id_aut, $_POST['etudes'], $_POST['categorie'], $_POST['content']);
+    $fileName = $db->addDocument($_POST['title'], $id_aut, $_POST['etudes'], $_POST['categorie'], $_POST['content'], $_POST['type_doc']);
     if (!empty($_FILES["optionalfile"]["name"])) {
 
         if (strtolower(pathinfo($_FILES["optionalfile"]["name"], PATHINFO_EXTENSION)) != "pdf") {

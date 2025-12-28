@@ -35,6 +35,14 @@
                 } ?>
             </select>
  
+            <label>Type de document</label>
+            <select name="type_doc">
+                <option value="">Tous</option>
+                <?php
+                foreach($db->getDocumentType() as $type){
+                    echo '<option value="'.strtolower($type["nom_type_doc"]).'">'.$type["nom_type_doc"].'</option>';
+                } ?>
+            </select>
 
             <label>Chapitre</label>
             <input type="text" name="chapitre" placeholder="Rechercher">
@@ -74,7 +82,7 @@
 
     </section>
         <?php
-            if (isset($_SESSION['documentFilter']) && !empty($_SESSION['documentFilter'])) {
+            if (!empty($_SESSION['documentFilter'])) {
                 $db = new Mypdo();
                 $Documents = $_SESSION['documentFilter'];
                 echo '<h3>Recherche de Documents</h3>';
@@ -83,8 +91,8 @@
 
             } else {
                 $db = new Mypdo();
-                $Documents = $db->filterDocument(null,null,null,null,null,null);
-                echo '<h3>Recherche de Documents</h3>';
+                $Documents = $db->filterDocument();
+                echo '<h3>Tout les Documents</h3>';
                 include 'presentationDocuments.php';
             }
         ?>

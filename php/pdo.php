@@ -33,6 +33,13 @@ class Mypdo
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    
+    function getDocumentType(){
+        $sql = "select * from as_type_doc";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } 
 
     function getUserByEmail($email){
         $sql = "SELECT * FROM as_utilisateur WHERE email = ?";
@@ -59,7 +66,6 @@ class Mypdo
 
     function addConfirationCode($email){
         $code = rand(100000, 999999);
-        var_dump($code);
         try {
             $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
                     VALUES (?, ?, NOW()) 
@@ -267,7 +273,7 @@ class Mypdo
         return $count > 0;
     }
 
-    function filterDocument($filtreAuthor, $filtreEtudes, $filtreSujet, $filtreTitre, $filtreContenu, $filtreDate){
+    function filterDocument($filtreAuthor = null, $filtreEtudes = null, $filtreChap = null, $filtreCategorie = null, $filtreTitre = null, $filtreContenu = null, $filtreDate = null, $filtreType = null){
         // Préparation de la requête documents
         $query = "
             SELECT *
@@ -275,6 +281,7 @@ class Mypdo
             join as_utilisateur as u on d.author = u.id_user
             JOIN as_matiere ON d.subject = as_matiere.id_matiere 
             JOIN as_niveau_sco ON d.study_lvl = as_niveau_sco.id_niveau 
+            LEFT JOIN as_type_doc ON d.type_doc = as_type_doc.id_type_doc
             WHERE 1=1
         ";
 
@@ -295,14 +302,22 @@ class Mypdo
             $params['doc_content'] = "%" . $filtreContenu . "%";
         }
 
-        if ($filtreSujet) {
-            $query .= " AND d.subject LIKE :subject";
-            $params['subject'] = "%" . $filtreSujet . "%";
+        if ($filtreCategorie) {
+            $query .= " AND as_matiere.nom_matiere LIKE :categorie";
+            $params['categorie'] = "%" . $filtreCategorie . "%";
         }
 
         if ($filtreEtudes) {
-            $query .= " AND d.study_lvl LIKE :study_lvl";
+            $query .= " AND as_niveau_sco.nom_niveau LIKE :study_lvl";
             $params['study_lvl'] = "%" . $filtreEtudes . "%";
+        }
+        if ($filtreChap) {
+            $query .= " AND d.subject LIKE :subject";
+            $params['subject'] = "%" . $filtreChap . "%";
+        }
+        if ($filtreType) {
+            $query .= " AND as_type_doc.nom_type_doc LIKE :type_doc";
+            $params['type_doc'] = "%" . $filtreType . "%";
         }
         try {     
             $query .= " ORDER by date_doc desc";
@@ -316,10 +331,10 @@ class Mypdo
     }
 
 
-    public function addDocument($name, $authorId, $studyLvl, $subject, $content) {
+    public function addDocument($name, $authorId, $studyLvl, $subject, $content, $typeDoc) {
         try {
-            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject,doc_content) 
-                    VALUES (?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO as_doc (doc_name, author, study_lvl, subject, doc_content, type_doc) 
+                    VALUES (?, ?, ?, ?, ?, ?)";
             
             $stmt = $this->bddLink->prepare($sql);
             
@@ -328,7 +343,8 @@ class Mypdo
                 $authorId, 
                 $studyLvl, 
                 $subject,
-                $content
+                $content,
+                $typeDoc
             ]);
 
             if ($success) {
@@ -362,6 +378,7 @@ class Mypdo
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
                     LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
+                    LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
                     WHERE id_doc = ?";
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$idDoc]);
@@ -378,6 +395,7 @@ class Mypdo
                     LEFT JOIN as_utilisateur ON as_doc.author = as_utilisateur.id_user 
                     LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
                     LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
+                    LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
                     WHERE as_doc.author = ?
                     order by date_doc desc";
                     
@@ -397,6 +415,7 @@ class Mypdo
             join as_utilisateur on as_doc.author = as_utilisateur.id_user
             LEFT JOIN as_matiere ON as_doc.subject = as_matiere.id_matiere 
             LEFT JOIN as_niveau_sco ON as_doc.study_lvl = as_niveau_sco.id_niveau 
+            LEFT JOIN as_type_doc ON as_doc.type_doc = as_type_doc.id_type_doc
             where as_a_consulte.id_user = ? 
             order by date_consult desc";
 
@@ -495,5 +514,44 @@ class Mypdo
             return false;
         }
     }
-}
 
+    function getNotificationByUserId($id_user){
+        try {
+            $sql = "SELECT *
+                    FROM as_notification 
+                    LEFT JOIN as_utilisateur ON as_notification.utilisateur_demandeur = as_utilisateur.id_user 
+                    WHERE utilisateur_receveur = ?
+                    order by date_notification desc";
+                    
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([$id_user]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    function addNotification ($id_user_sender, $id_user_receiver, $link, $description){
+        $sqlDelete = "DELETE FROM as_notification WHERE utilisateur_demandeur = ? AND utilisateur_receveur = ? AND description_notification = ?";
+        $stmtDelete = $this->bddLink->prepare($sqlDelete);
+        $stmtDelete->execute([$id_user_sender, $id_user_receiver, $description]);
+
+        $sql = "INSERT INTO as_notification (utilisateur_demandeur, utilisateur_receveur, lien_notification, description_notification, vu_notification) 
+                VALUES (?, ?, ?, ?, False)";
+        $stmt = $this->bddLink->prepare($sql);
+        return $stmt->execute([$id_user_sender, $id_user_receiver, $link, $description]);
+    }
+
+    function markNotificationAsRead($id_notification){
+        $sql = "UPDATE as_notification SET vu_notification = TRUE WHERE id_notification = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        return $stmt->execute([$id_notification]);
+    }
+
+    function addMessage($content, $authorId, $destId){
+        $sql = "INSERT INTO as_message(msg_content,id_author,id_dest,msg_vu) VALUES (?,?,?,0)";
+        $stmt = $this->bddLink->prepare($sql);
+        return $stmt->execute([$content, $authorId, $destId]);
+    }
+}
