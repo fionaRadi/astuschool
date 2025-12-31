@@ -72,13 +72,13 @@
                     }
                 }
             ?>
-            <div class="notification-container" onclick="toggleNotifications()">
-                <i class="fa-regular fa-bell"></i>
-                <?php if($unreadCount > 0): ?>
-                    <span class="notif-badge"><?php echo $unreadCount; ?></span>
-                <?php endif; ?>
-                
-                <div id="notifDropdown" class="notif-dropdown">
+            
+            <i onclick="toggleNotifications()" class="fa-regular fa-bell"></i>
+            <?php if($unreadCount > 0): ?>
+                <span class="notif-badge"><?php echo $unreadCount; ?></span>
+            <?php endif; ?>
+            <div id="notifDropdown" class="notif-dropdown"> 
+                <div class="notification-container">
                     <?php if($notifications): ?>
                         <?php foreach($notifications as $notif): ?>
                             <a href="<?php echo htmlspecialchars("../../".$notif['notification_link']); ?>" class="<?php echo !$notif['notification_read'] ? 'unread' : ''; ?>">
