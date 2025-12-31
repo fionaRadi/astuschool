@@ -13,7 +13,6 @@ $id_friend = $_GET["destination"];
         echo "<h2> Conversation avec ".$friend_usr["username"]." :</h2></br>";
         echo "<section class = 'msg'>";
         $db->getMessages();
-        $db -> changeMessageStatus($id_friend);
         echo "</section>";
         ?>
         <form class="saisie" method="POST">

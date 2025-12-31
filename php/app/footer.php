@@ -28,6 +28,5 @@
         </nav>
     </footer>
 </body>
-<script src="../../javascript/notification.js" defer></script>
 </html>
 

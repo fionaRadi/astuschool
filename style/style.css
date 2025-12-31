@@ -312,44 +312,6 @@ a:has(.profil-container-info) {
 }
 
 /*dashboard*/
-.notifpanel{
-  padding : 5px;
-  background-color: white;
-  width: auto;
-  height : auto;
-  display : none;
-  flex-direction : column;
-  justify-self: flex-end;
-  border-radius : 10px;
-}
-.notifpanel *{
-  font-family: "Arial","Sans-serif";
-  text-decoration: none;
-}
-h3{
-  align-self : center;
-  color :#333;
-}
-
-.notification-container{
-  width: 90%;
-  height : 90%;
-  border-top: solid #4f46e5 2px; 
-  margin-top : 10px;
-  border-radius : 10px;
-  padding : 5px;
-  color :#333
-}
-.notification-container:hover{
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.956);
-}
-.notification-container p:first-of-type{
-  font-weight: bold;
-  color :#1e40af;
-
-}
 .panel {
   background: white;
   padding: 30px;

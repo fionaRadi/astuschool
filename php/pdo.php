@@ -10,8 +10,8 @@ class Mypdo
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
             //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029"); 
-            $this->bddLink = new PDO("mysql:host=127.0.0.1;dbname=astuschool;charset=utf8", "astuschool", "EtudianT69");           
-            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=127.0.0.1;dbname=astuschool;charset=utf8", "astuschool", "EtudianT69");           
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -208,22 +208,6 @@ class Mypdo
                 echo "<p class = msg_2 >".$row["msg_content"]."</p></br>";
             }
         }
-    }
-
-    function getUnreadMessages(){
-            $id_user = $this -> getUserByEmail($_SESSION["email"])["id_user"];
-            $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE id_dest=? AND msg_vu = 0");
-            $req -> bindparam(1, $id_user);
-            $req -> execute();
-            $messages = $req->fetchAll();
-            return $messages;
-    }
-
-    function changeMessageStatus($conversation){
-        $req = $this -> getBddLink() -> prepare("UPDATE as_message SET msg_vu=1 WHERE id_dest=? AND id_author=?");
-        $req -> bindparam(1, $_SESSION["user_id"]);
-        $req -> bindparam(2, $conversation);
-        $req -> execute();
     }
 
     function createToken($userId) {

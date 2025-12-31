@@ -51,7 +51,7 @@
         </nav>
 
         <aside class="header-right">
-            <i class="fa-regular fa-bell" id="notif"></i>
+            <i class="fa-regular fa-bell"></i>
             <a href="../logout.php">
                 <i class="fa-solid fa-right-from-bracket"></i>
             </a>
@@ -62,17 +62,4 @@
         </aside>
 
     </header>
-        <section class="notifpanel">
-            <h3>Notifications</h3>
-            <?php
-                $new = $db -> getUnreadMessages();
-                if(empty($new)){
-                    echo "<p>Aucune notification</p>";
-                }else{
-                    foreach($new as $msg){
-                        echo "<a href='./message_details.php?destination=".$msg["id_author"]."'><section class = 'notification-container'><p>".$db -> getUserByID($msg["id_author"])["username"]."</p><p>".$msg["msg_content"]."</p></section></a>";
-                    }
-                }
-            ?>
-        </section>
     <main>

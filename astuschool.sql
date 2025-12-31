@@ -215,11 +215,6 @@ CREATE TABLE `as_doc` (
   `author` int(11) NOT NULL,
   `study_lvl` varchar(50) NOT NULL,
   `subject` varchar(100) NOT NULL,
-<<<<<<< HEAD
-  `date_doc` timestamp NULL DEFAULT current_timestamp(),
-  `doc_content` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-=======
   `date_doc` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `doc_content` text,
   PRIMARY KEY (`id_doc`)
@@ -250,7 +245,6 @@ INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `d
 (18, 'Psychologie Cognitive', 3, 'Licence 2', 'Psychologie', '2023-11-15 12:00:00', 'Document expliquant les mécanismes cognitifs et les processus mentaux humains.'),
 (19, 'Algorithmique Avancée', 1, 'Master 1', 'Informatique', '2023-11-18 10:15:00', 'Cours approfondi sur les algorithmes complexes et leurs stratégies d’optimisation.'),
 (20, 'Droit des Affaires', 3, 'Master 1', 'Droit', '2023-11-20 15:45:00', 'Présentation des règles juridiques encadrant les activités commerciales et les entreprises.');
->>>>>>> 7a5ee95f294fa7ac4984496526d644eac37be903
 
 -- --------------------------------------------------------
 
@@ -567,8 +561,6 @@ ALTER TABLE `as_utilisateur`
 ALTER TABLE `as_amitie`
   ADD CONSTRAINT `as_amitie_ibfk_1` FOREIGN KEY (`id_user1`) REFERENCES `as_utilisateur` (`id_user`),
   ADD CONSTRAINT `as_amitie_ibfk_2` FOREIGN KEY (`id_user2`) REFERENCES `as_utilisateur` (`id_user`);
-<<<<<<< HEAD
-=======
 
 --
 -- Contraintes pour la table `as_a_consulte`
@@ -589,7 +581,6 @@ ALTER TABLE `as_a_planifie`
 --
 ALTER TABLE `as_token`
   ADD CONSTRAINT `as_token_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`) ON DELETE CASCADE;
->>>>>>> 7a5ee95f294fa7ac4984496526d644eac37be903
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
