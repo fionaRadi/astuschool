@@ -63,6 +63,23 @@ class Mypdo
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Search users by name with friend status (1 if friend, 0 otherwise)
+    function searchUsersWithStatus($term, $currentUserId){
+        $term = "%" . $term . "%";
+        $sql = "SELECT u.user_id, u.username, 
+                CASE WHEN EXISTS (
+                    SELECT 1 FROM as_friendship f 
+                    WHERE (f.user_id_1 = u.user_id AND f.user_id_2 = ?) 
+                       OR (f.user_id_1 = ? AND f.user_id_2 = u.user_id)
+                ) THEN 1 ELSE 0 END as is_friend
+                FROM as_user u 
+                WHERE u.username LIKE ? AND u.user_id != ?
+                ORDER BY is_friend DESC, u.username ASC";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$currentUserId, $currentUserId, $term, $currentUserId]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     // Registers a new user in the database
     function addUser($username, $email, $password, $account_type){
         $password = password_hash($password, PASSWORD_DEFAULT);
@@ -540,7 +557,7 @@ class Mypdo
     $stmt = $this->bddLink->prepare($sql);
     $stmt->execute([$id1, $id2, $id2, $id1]);
     return $stmt->fetchColumn() > 0;
-}
+    }
 
     // Counts the number of friends a user has
     function getNbFriendByUserId($userId){
@@ -549,6 +566,15 @@ class Mypdo
         $stmt->execute([$userId, $userId]);
         return $stmt->fetchColumn();
     }
+
+    // Counts the number of shared documents a user has
+    function getNbSharedDocumentsByUserId($userId){
+        $sql = "SELECT COUNT(*) FROM as_document where author_id = ?;";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchColumn();
+    }
+
 
     // ---------------------------------------------------------
     // MESSAGING
@@ -584,9 +610,28 @@ class Mypdo
 
     // Retrieves the list of users with whom a conversation exists
     function getConversations($id){
-        $req = $this -> bddLink -> prepare("SELECT DISTINCT author_id FROM as_message WHERE dest_id=? ORDER BY message_date DESC");
-        $req -> bindparam(1, $id);
-        $req -> execute();
+        $sql = "SELECT 
+                    m.message_content,
+                    m.message_date,
+                    m.author_id as last_author_id,
+                    CASE 
+                        WHEN m.author_id = ? THEN m.dest_id 
+                        ELSE m.author_id 
+                    END as conversation_user_id
+                FROM as_message m
+                INNER JOIN (
+                    SELECT MAX(message_id) as max_id
+                    FROM as_message
+                    WHERE author_id = ? OR dest_id = ?
+                    GROUP BY 
+                        CASE 
+                            WHEN author_id = ? THEN dest_id 
+                            ELSE author_id 
+                        END
+                ) latest ON m.message_id = latest.max_id
+                ORDER BY m.message_date DESC";
+        $req = $this -> bddLink -> prepare($sql);
+        $req -> execute([$id, $id, $id, $id]);
         $res = $req->fetchAll();
         return $res; 
     }

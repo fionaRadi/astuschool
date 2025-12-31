@@ -4,7 +4,7 @@
     ini_set("display_errors", 1);
     if(!isset($_SESSION["user_id"])){
         header("Location: ../../index.html");
-    } 
+    }
 
     if (!isset($_SESSION["current_page"])) {
         $_SESSION["current_page"] = "dashboard";

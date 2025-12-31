@@ -6,7 +6,11 @@ $friendId = $_GET["destination"];
         <?php
         $db = new Mypdo();
         $friendUser = $db->getUserByID($friendId);
-        echo "<h2> Conversation avec ".$friendUser["username"]." :</h2></br>";
+        $picPath = $db->getImageByUserId($friendId);
+        echo "<a href='profil.php?id=".$friendId."' class='no-style-link conversation-header'>";
+        echo "<img src='../../image/ProfilImage/".$picPath."' alt='Profil' class='profile-pic-header'>";
+        echo "<h2>".$friendUser["username"]."</h2>";
+        echo "</a>";
         echo "<section class = 'msg'>";
         $db->getMessages();
         echo "</section>";

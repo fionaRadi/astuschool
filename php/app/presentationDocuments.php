@@ -4,9 +4,9 @@
         if (!empty($documents)) {
             foreach ($documents as $doc) {
                 ?>
-                <section class="document-item" style="position: relative;">
+                <section class="document-item">
                     
-                    <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner" style="text-decoration:none; color:inherit;"></a>
+                    <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner no-style-link"></a>
 
                     <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
 
@@ -18,7 +18,7 @@
                     </section>
 
                     <section class="author-section-wrapper">
-                        <a href="profil.php?id=<?php echo $doc['user_id']; ?>" class="author-link" style="text-decoration:none; color:inherit;">
+                        <a href="profil.php?id=<?php echo $doc['user_id']; ?>" class="author-link no-style-link">
                             <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['user_id']); ?>" alt="Profil" class="profile-pic-header">
                             <p>Auteur : <?php echo htmlspecialchars($doc['username']); ?></p>
                         </a>

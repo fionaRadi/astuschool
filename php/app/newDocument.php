@@ -5,8 +5,8 @@ $db = new Mypdo();?>
 <section class="panel">
     <form action="newDocument-Back.php" method="POST" enctype="multipart/form-data" id="newdoc">
         <fieldset>
-            <label>Titre de la publication *</label>
-            <input name="title" type="text" maxlength="100" required ></input>
+            <label>Titre de la publication *  (max 30 caractères)</label>
+            <input name="title" type="text" maxlength="30" required ></input>
         </fieldset>
         <fieldset>
             <label>Contenu écrit *</label>

@@ -6,7 +6,7 @@ $db = new Mypdo() ;
 $bibliotheques = $db->getCoordonnees();
 
 foreach($bibliotheques as $bibli){
-    $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["nom"]];
+    $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["name"]];
 }
 
 ?>
@@ -25,7 +25,7 @@ foreach($bibliotheques as $bibli){
             <section class="lienDocs">
                 <?php 
                 $db = new Mypdo();
-                $Documents = $db->recentDocument($_SESSION['user_id']);
+                $documents = $db->recentDocument($_SESSION['user_id']);
                 echo '<h2>Documents récemment consultés</h2>';
                 include 'presentationDocuments.php';?>
             </section>

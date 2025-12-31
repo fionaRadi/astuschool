@@ -70,34 +70,33 @@ if (!$isMe) {
             <section class="profil-parametre">
                 <a href="profil-modification.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: blue;">
+                        <section class="profil-container-image-section profil-icon-blue">
                             <i class="fas fa-user"></i>
                         </section>
                         <p>Informations personnelles</p>
                     </section>
                 </a>
 
-                <a href="dashboard.php">
+                <a href="mydocs.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: green;">
-                            <i class="fa-solid fa-shield-halved"></i>
+                        <section class="profil-container-image-section profil-icon-green">
+                            <i class="fa-solid fa-book"></i>
                         </section>
-                        <p>Sécurité et confidentialité</p>
+                        <p>Mes documents</p>
                     </section>
                 </a>
 
-                <a href="notifications.php">
-                    <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: orange;">
+                    <section class="profil-container-info" onclick="toggleNotifications()">
+                        <section class="profil-container-image-section profil-icon-orange">
                             <i class="fa-regular fa-bell"></i>
                         </section>
                         <p>Notification</p>
                     </section>
-                </a>
+                
 
                 <a href="help.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: gray;">
+                        <section class="profil-container-image-section profil-icon-gray">
                             <i class="fa-solid fa-circle-question"></i>
                         </section>
                         <p>Aide et support</p>
@@ -109,10 +108,10 @@ if (!$isMe) {
 
         <?php else: ?>
 
-            <section id="friend-request-container" style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
+            <section id="friend-request-container">
                 <?php if ($isFriend): ?>
                     <a href="message_details.php?destination=<?php echo $targetId; // set correct value and id to reach message with someone?>">
-                        <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
+                        <button class="btn btn-primary btn-message">Message</button>
                     </a>
                     <form action="friend_request.php" method="GET">
                         <input type="hidden" name="id" value="<?php echo $targetId; ?>">
@@ -145,14 +144,14 @@ if (!$isMe) {
                 <button class="btn btn-tertiary" onclick="shareProfile()">Partager</button>
             </section>
 
-            <h2 style="text-align:left; margin-left: 20px;">Documents partagés</h2>
+            <h2 class="shared-docs-title">Documents partagés</h2>
             
             <section class="document">
                 <?php
                 if (!empty($userDocs)) {
                     foreach ($userDocs as $doc) {
                         ?>
-                        <section class="document-item" style="position: relative;">
+                        <section class="document-item">
                             <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner"></a>
                             <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
                             <section class="doc-meta">

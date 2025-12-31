@@ -3,7 +3,7 @@ include 'header.php';
 require_once '../pdo.php';
 ?>
 
-<section class="document-view-container" style="margin-top: 120px;">
+<section class="document-view-container">
 
     <?php
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
@@ -27,7 +27,7 @@ require_once '../pdo.php';
                         <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                     </section>
-                    <a href="profil.php?id=<?php echo $doc['user_id']; ?>"style="text-decoration:none; color:inherit;">
+                    <a href="profil.php?id=<?php echo $doc['user_id']; ?>" class="no-style-link">
                         <p class="author">
                             <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['user_id']) ?>" alt="Profil" class="profile-pic-header">
                             Par <strong><?php echo htmlspecialchars($doc['username'] ?? 'Inconnu'); ?></strong>
@@ -36,7 +36,7 @@ require_once '../pdo.php';
                 </section>
 
                 <section>
-                    <p><?php echo htmlspecialchars($doc['doc_content']); ?></p>
+                    <p><?php echo nl2br(htmlspecialchars($doc['doc_content'])); ?></p>
                     <?php 
                     if (file_exists("../../file/" . $docId . ".pdf")) {
                         echo "<iframe src='../../file/" . $docId . ".pdf' width='600px' height='800px'></iframe>";

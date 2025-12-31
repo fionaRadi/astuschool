@@ -251,7 +251,7 @@ header {
 .profil-container-info {
   width: 90%;
   max-width: 800px;
-  margin: 50px auto;
+  margin: 20px auto;
   padding: 20px;
   border: 1px solid #ddd;
   border-radius: 10px;
@@ -849,6 +849,11 @@ h1 {
   margin-top: auto;
 }
 
+p{
+  overflow-wrap: break-word; 
+  word-wrap: break-word;
+}
+
 .profile-pic-header {
   width: 40px;
   height: 40px;
@@ -1065,4 +1070,197 @@ h1 {
   color: #666;
   font-style: italic;
   text-align: center;
+}
+
+/* Liens sans décoration (utilisé partout) */
+.no-style-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Document View */
+.document-view-container {
+    margin-top: 120px;
+}
+
+/* Presentation Documents */
+.document-item {
+    position: relative;
+}
+
+/* Profil */
+.profil-icon-blue { background-color: blue; }
+.profil-icon-green { background-color: green; }
+.profil-icon-orange { background-color: orange; }
+.profil-icon-gray { background-color: gray; }
+
+#friend-request-container {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-message {
+    background-color: #00b09b;
+}
+
+.shared-docs-title {
+    text-align: left;
+    margin-left: 20px;
+}
+
+/* Messages & Recherche */
+.search-bar-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#user-search-input {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#search-results-container {
+    display: none; /* État initial masqué */
+    border: 1px solid #ccc;
+    border-radius: 0 0 5px 5px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    position: absolute;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.message-item-container {
+    align-items: center;
+    gap: 15px;
+}
+
+.message-profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.message-username {
+    margin: 0;
+}
+
+.message-preview {
+    margin: 0;
+    color: gray;
+    font-size: 0.9em;
+}
+
+/* Résultats de recherche JS */
+.search-result-status {
+    color: #00b09b;
+    font-size: 0.8em;
+}
+
+.search-result-item {
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    margin: 0;
+    width: 100%;
+    box-shadow: none;
+    border: none;
+    border-bottom: 1px solid #eee;
+    border-radius: 0;
+}
+
+.search-result-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.search-result-name {
+    margin: 0;
+    font-size: 1em;
+}
+
+.search-no-result {
+    padding: 10px;
+    color: gray;
+}
+
+/* Page Aide (Help) */
+.help-section {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.help-section details {
+    background-color: #f8f9fa;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.help-section summary {
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: white;
+    transition: background-color 0.2s;
+    list-style: none; /* Masquer la flèche par défaut */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.help-section summary::-webkit-details-marker {
+    display: none;
+}
+
+.help-section summary:hover {
+    background-color: #f1f3f5;
+}
+
+.help-section summary::after {
+    content: '+';
+    font-weight: bold;
+    color: #6a11cb;
+}
+
+.help-section details[open] summary::after {
+    content: '-';
+}
+
+.help-section p {
+    padding: 15px;
+    margin: 0;
+    background-color: #fff;
+    border-top: 1px solid #e9ecef;
+    color: #555;
+}
+
+.contact-section {
+    text-align: left;
+    background-color: #eef2ff;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #dbeafe;
+}
+
+.conversation-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+
+.conversation-header h2 {
+    margin: 0;
 }

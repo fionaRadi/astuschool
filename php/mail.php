@@ -5,17 +5,6 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 // ---------------------------------------------------------
-// LIBRARY LOADING
-// ---------------------------------------------------------
-
-
-// CASE 1: If you used Composer
-
-// CASE 2: If you downloaded files manually (uncomment these lines)
-
-
-
-// ---------------------------------------------------------
 // CONFIGURATION AND SENDING
 // ---------------------------------------------------------
 
