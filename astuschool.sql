@@ -2,10 +2,10 @@
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Hôte : localhost
--- Généré le : lun. 15 déc. 2025 à 14:32
--- Version du serveur : 10.3.39-MariaDB
--- Version de PHP : 8.2.28
+-- Hôte : 127.0.0.1
+-- Généré le : dim. 28 déc. 2025 à 15:42
+-- Version du serveur : 10.4.32-MariaDB
+-- Version de PHP : 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,38 +24,30 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_amitie`
+-- Structure de la table `as_friendship`
 --
 
-CREATE TABLE `as_amitie` (
-  `id_user1` int(11) NOT NULL,
-  `id_user2` int(11) NOT NULL
+CREATE TABLE `as_friendship` (
+  `user_id_1` int(11) NOT NULL,
+  `user_id_2` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_amitie`
---
-
-INSERT INTO `as_amitie` (`id_user1`, `id_user2`) VALUES
-(1, 2),
-(2, 3);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_appartient_groupe`
+-- Structure de la table `as_group_member`
 --
 
-CREATE TABLE `as_appartient_groupe` (
-  `id_user` int(11) DEFAULT NULL,
-  `id_group` int(11) DEFAULT NULL
+CREATE TABLE `as_group_member` (
+  `user_id` int(11) DEFAULT NULL,
+  `group_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_appartient_groupe`
+-- Déchargement des données de la table `as_group_member`
 --
 
-INSERT INTO `as_appartient_groupe` (`id_user`, `id_group`) VALUES
+INSERT INTO `as_group_member` (`user_id`, `group_id`) VALUES
 (2, 1),
 (2, 2),
 (3, 2);
@@ -63,56 +55,32 @@ INSERT INTO `as_appartient_groupe` (`id_user`, `id_group`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_a_consulte`
+-- Structure de la table `as_consulted`
 --
 
-CREATE TABLE `as_a_consulte` (
-  `id_user` int(11) NOT NULL,
-  `id_doc` int(11) NOT NULL,
-  `date_consult` datetime NOT NULL
+CREATE TABLE `as_consulted` (
+  `user_id` int(11) NOT NULL,
+  `doc_id` int(11) NOT NULL,
+  `consult_date` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_a_consulte`
---
-
-INSERT INTO `as_a_consulte` (`id_user`, `id_doc`, `date_consult`) VALUES
-(1, 1, '2025-12-11 13:43:19'),
-(1, 20, '2025-12-11 14:53:53'),
-(1, 26, '2025-12-11 14:51:43'),
-(1, 29, '2025-12-11 14:35:51'),
-(1, 30, '2025-12-11 14:42:21'),
-(1, 31, '2025-12-11 14:42:55'),
-(1, 34, '2025-12-11 14:50:02'),
-(1, 36, '2025-12-11 14:49:35'),
-(1, 37, '2025-12-11 14:50:39'),
-(1, 38, '2025-12-11 14:53:19'),
-(2, 1, '2023-11-15 10:30:00'),
-(2, 5, '2023-11-16 14:00:00'),
-(3, 10, '2023-11-17 09:15:00'),
-(4, 1, '2025-12-11 11:43:18'),
-(4, 2, '2025-12-11 11:43:21'),
-(4, 3, '2025-12-11 11:16:28'),
-(4, 4, '2025-12-11 11:32:15'),
-(4, 5, '2025-12-11 11:32:21');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_a_planifie`
+-- Structure de la table `as_planned`
 --
 
-CREATE TABLE `as_a_planifie` (
-  `id_slot` int(11) NOT NULL,
-  `id_user` int(11) NOT NULL,
+CREATE TABLE `as_planned` (
+  `slot_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
   `slot_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_a_planifie`
+-- Déchargement des données de la table `as_planned`
 --
 
-INSERT INTO `as_a_planifie` (`id_slot`, `id_user`, `slot_name`) VALUES
+INSERT INTO `as_planned` (`slot_id`, `user_id`, `slot_name`) VALUES
 (1, 2, 'Cours de Maths'),
 (2, 2, 'Révisions Partiel'),
 (3, 3, 'TP Java');
@@ -120,22 +88,22 @@ INSERT INTO `as_a_planifie` (`id_slot`, `id_user`, `slot_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_bibliotheque`
+-- Structure de la table `as_library`
 --
 
-CREATE TABLE `as_bibliotheque` (
-  `id_biblio` int(11) NOT NULL,
-  `nom` varchar(255) DEFAULT NULL,
-  `adresse` varchar(255) DEFAULT NULL,
+CREATE TABLE `as_library` (
+  `library_id` int(11) NOT NULL,
+  `name` varchar(255) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
   `latitude` double(10,6) NOT NULL,
   `longitude` double(10,6) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
--- Déchargement des données de la table `as_bibliotheque`
+-- Déchargement des données de la table `as_library`
 --
 
-INSERT INTO `as_bibliotheque` (`id_biblio`, `nom`, `adresse`, `latitude`, `longitude`) VALUES
+INSERT INTO `as_library` (`library_id`, `name`, `address`, `latitude`, `longitude`) VALUES
 (1, 'BU Sciences Doua', '20 avenue Gaston Berger, BP 72215, 69622 Villeurbanne Cedex', 45.781970, 4.870480),
 (3, 'Bibliothèque du Palais', '15 quai Claude Bernard, 69007 Lyon', 45.752220, 4.837400),
 (4, 'Bibliothèque du Palais', '15 quai Claude Bernard, 69007 Lyon', 45.752220, 4.837400),
@@ -183,11 +151,11 @@ INSERT INTO `as_bibliotheque` (`id_biblio`, `nom`, `adresse`, `latitude`, `longi
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_creneau`
+-- Structure de la table `as_slot`
 --
 
-CREATE TABLE `as_creneau` (
-  `id_slot` int(11) NOT NULL,
+CREATE TABLE `as_slot` (
+  `slot_id` int(11) NOT NULL,
   `place` varchar(100) NOT NULL,
   `day` date NOT NULL,
   `hour` varchar(10) NOT NULL,
@@ -195,10 +163,10 @@ CREATE TABLE `as_creneau` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_creneau`
+-- Déchargement des données de la table `as_slot`
 --
 
-INSERT INTO `as_creneau` (`id_slot`, `place`, `day`, `hour`, `type`) VALUES
+INSERT INTO `as_slot` (`slot_id`, `place`, `day`, `hour`, `type`) VALUES
 (1, 'Salle 204', '2023-12-01', '08:00', 'Cours'),
 (2, 'Bibliothèque Doua', '2023-12-01', '14:00', 'Revision'),
 (3, 'Salle TP Info', '2023-12-02', '10:00', 'TP');
@@ -206,61 +174,60 @@ INSERT INTO `as_creneau` (`id_slot`, `place`, `day`, `hour`, `type`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_doc`
+-- Structure de la table `as_friend_request`
 --
 
-CREATE TABLE `as_doc` (
-  `id_doc` int(11) NOT NULL,
-  `doc_name` varchar(50) NOT NULL,
-  `author` int(11) NOT NULL,
-  `study_lvl` varchar(50) NOT NULL,
-  `subject` varchar(100) NOT NULL,
-  `date_doc` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  `doc_content` text,
-  PRIMARY KEY (`id_doc`)
-) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=latin1;
-
---
--- Déchargement des données de la table `as_doc`
---
-
-INSERT INTO `as_doc` (`id_doc`, `doc_name`, `author`, `study_lvl`, `subject`, `date_doc`, `doc_content`) VALUES
-(1, 'Introduction à l Algèbre', 1, 'Master', 'Mathématiques', '2023-10-01 06:30:00', 'Document introductif présentant les bases de l’algèbre moderne et ses concepts fondamentaux.'),
-(2, 'Le Modèle OSI', 1, 'Master', 'Informatique', '2023-10-02 07:15:00', 'Présentation détaillée des sept couches du modèle OSI et de leur rôle dans les réseaux.'),
-(3, 'La Révolution Française', 2, 'Master', 'Histoire', '2023-10-05 12:00:00', 'Analyse des causes, événements majeurs et conséquences de la Révolution française.'),
-(4, 'Programmation Orientée Objet', 1, 'Master', 'Informatique', '2023-10-10 08:45:00', 'Cours complet sur les principes de la programmation orientée objet et leurs applications.'),
-(5, 'Droit Constitutionnel', 3, 'Master', 'Droit', '2023-10-12 09:00:00', 'Étude des fondements du droit constitutionnel et des institutions politiques.'),
-(6, 'Chimie Organique', 2, 'Master', 'Chimie', '2023-10-15 14:20:00', 'Introduction aux réactions, structures et mécanismes fondamentaux de la chimie organique.'),
-(7, 'Marketing Digital', 1, 'Master', 'Marketing', '2023-10-18 07:00:00', 'Présentation des stratégies et outils essentiels du marketing numérique moderne.'),
-(8, 'Philosophie de Kant', 3, 'Terminale', 'Philosophie', '2023-10-20 11:30:00', 'Synthèse des concepts majeurs de la pensée kantienne et de leur portée philosophique.'),
-(9, 'Macroéconomie', 2, 'Master', 'Économie', '2023-10-22 06:00:00', 'Document expliquant les grands agrégats macroéconomiques et leurs interactions.'),
-(10, 'Bases de données SQL', 1, 'BTS SIO', 'Informatique', '2023-10-25 13:10:00', 'Introduction aux bases de données relationnelles et aux commandes SQL essentielles.'),
-(11, 'Physique Quantique', 2, 'Master 1', 'Physique', '2023-10-28 08:00:00', 'Présentation des concepts fondamentaux de la mécanique quantique et de ses applications.'),
-(12, 'Littérature Anglaise', 3, 'Licence 3', 'Anglais', '2023-11-01 10:45:00', 'Analyse des œuvres majeures de la littérature anglaise et de leurs auteurs.'),
-(13, 'Gestion de Projet Agile', 1, 'Master 2', 'Gestion', '2023-11-03 13:20:00', 'Présentation des méthodes agiles et de leur mise en œuvre dans la gestion de projet.'),
-(14, 'Anatomie Humaine', 2, 'Médecine 1', 'Biologie', '2023-11-05 07:15:00', 'Document décrivant les systèmes anatomiques du corps humain et leurs fonctions.'),
-(15, 'Géopolitique Mondiale', 3, 'Terminale', 'Géographie', '2023-11-08 16:00:00', 'Étude des enjeux géopolitiques contemporains et des relations internationales.'),
-(16, 'Javascript Moderne', 1, 'BTS SIO', 'Informatique', '2023-11-10 08:30:00', 'Introduction aux fonctionnalités modernes de JavaScript et à leur utilisation pratique.'),
-(17, 'Comptabilité Générale', 2, 'BTS CG', 'Gestion', '2023-11-12 09:00:00', 'Présentation des principes fondamentaux de la comptabilité et des écritures comptables.'),
-(18, 'Psychologie Cognitive', 3, 'Licence 2', 'Psychologie', '2023-11-15 12:00:00', 'Document expliquant les mécanismes cognitifs et les processus mentaux humains.'),
-(19, 'Algorithmique Avancée', 1, 'Master 1', 'Informatique', '2023-11-18 10:15:00', 'Cours approfondi sur les algorithmes complexes et leurs stratégies d’optimisation.'),
-(20, 'Droit des Affaires', 3, 'Master 1', 'Droit', '2023-11-20 15:45:00', 'Présentation des règles juridiques encadrant les activités commerciales et les entreprises.');
+CREATE TABLE `as_friend_request` (
+  `friend_request_id` int(11) NOT NULL,
+  `requester_id` int(11) NOT NULL,
+  `receiver_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_edt`
+-- Structure de la table `as_document`
 --
 
-CREATE TABLE `as_edt` (
-  `id_sched` int(11) NOT NULL
+CREATE TABLE `as_document` (
+  `doc_id` int(11) NOT NULL,
+  `doc_name` varchar(50) NOT NULL,
+  `author_id` int(11) NOT NULL,
+  `study_level_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `doc_type_id` int(11) NOT NULL,
+  `doc_date` timestamp NULL DEFAULT current_timestamp(),
+  `doc_content` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_edt`
+-- Déchargement des données de la table `as_document`
 --
 
-INSERT INTO `as_edt` (`id_sched`) VALUES
+INSERT INTO `as_document` (`doc_id`, `doc_name`, `author_id`, `study_level_id`, `subject_id`, `doc_type_id`, `doc_date`, `doc_content`) VALUES
+(44, 'JOBV', 5, 1, 1, 1, '2025-12-24 13:05:21', 'J'),
+(45, 'sfbbf', 5, 1, 1, 3, '2025-12-24 13:15:29', 'dfdbd'),
+(46, 'sfbbf', 5, 1, 1, 3, '2025-12-24 13:16:51', 'dfdbd'),
+(52, 'tester pour b ', 6, 1, 9, 4, '2025-12-24 13:43:08', 'b'),
+(53, 'mon document ', 7, 4, 5, 1, '2025-12-26 17:08:41', 'test doc pdf'),
+(54, 'sdv', 5, 1, 10, 1, '2025-12-28 12:50:46', 'sdvsvsvsvtextettetetetette'),
+(55, 'test de fiche de revision', 5, 6, 8, 5, '2025-12-28 13:14:38', 'fiche de revision de francais pour le bac ');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_schedule`
+--
+
+CREATE TABLE `as_schedule` (
+  `schedule_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Déchargement des données de la table `as_schedule`
+--
+
+INSERT INTO `as_schedule` (`schedule_id`) VALUES
 (1),
 (2),
 (3);
@@ -268,44 +235,70 @@ INSERT INTO `as_edt` (`id_sched`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_events_calendrier`
+-- Structure de la table `as_calendar_event`
 --
 
-CREATE TABLE `as_events_calendrier` (
-  `id` int(11) NOT NULL,
-  `titre` varchar(255) NOT NULL,
-  `date` date NOT NULL,
-  `heure_debut` time NOT NULL,
-  `heure_fin` time NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+CREATE TABLE `as_calendar_event` (
+  `event_id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_events_calendrier`
+-- Déchargement des données de la table `as_calendar_event`
 --
 
-INSERT INTO `as_events_calendrier` (`id`, `titre`, `date`, `heure_debut`, `heure_fin`) VALUES
-(1, 'test', '2025-12-15', '15:00:00', '16:00:00'),
-(2, 'test', '2025-12-15', '16:00:00', '17:00:00');
+INSERT INTO `as_calendar_event` (`event_id`, `title`, `date`) VALUES
+(1, 'Rentrée Universitaire', '2023-09-04'),
+(2, 'Partiels Semestre 1', '2023-12-18'),
+(3, 'Vacances de Noël', '2023-12-23');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_groupe_revision`
+-- Structure de la table `as_study_group`
 --
 
-CREATE TABLE `as_groupe_revision` (
-  `id_group` int(11) NOT NULL,
+CREATE TABLE `as_study_group` (
+  `group_id` int(11) NOT NULL,
   `group_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_groupe_revision`
+-- Déchargement des données de la table `as_study_group`
 --
 
-INSERT INTO `as_groupe_revision` (`id_group`, `group_name`) VALUES
+INSERT INTO `as_study_group` (`group_id`, `group_name`) VALUES
 (1, 'Groupe Maths L1'),
 (2, 'Projet Informatique'),
 (3, 'Anglais Avancé');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_subject`
+--
+
+CREATE TABLE `as_subject` (
+  `subject_id` int(11) NOT NULL,
+  `subject_name` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `as_subject`
+--
+
+INSERT INTO `as_subject` (`subject_id`, `subject_name`) VALUES
+(1, 'Mathématiques'),
+(2, 'Physique'),
+(3, 'Chimie'),
+(4, 'Biologie'),
+(5, 'Informatique'),
+(6, 'Histoire'),
+(7, 'Géographie'),
+(8, 'Français'),
+(9, 'Anglais'),
+(10, 'Philosophie');
 
 -- --------------------------------------------------------
 
@@ -314,23 +307,53 @@ INSERT INTO `as_groupe_revision` (`id_group`, `group_name`) VALUES
 --
 
 CREATE TABLE `as_message` (
-  `msg_id` int(11) NOT NULL,
-  `msg_content` varchar(200) NOT NULL,
-  `id_author` int(11) DEFAULT NULL,
-  `id_dest` int(11) DEFAULT NULL,
-  `msg_vu` int(11) NOT NULL,
-  `date_message` timestamp NULL DEFAULT current_timestamp()
+  `message_id` int(11) NOT NULL,
+  `message_content` varchar(200) NOT NULL,
+  `author_id` int(11) DEFAULT NULL,
+  `dest_id` int(11) DEFAULT NULL,
+  `message_read` int(11) NOT NULL,
+  `message_date` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+-- --------------------------------------------------------
+
 --
--- Déchargement des données de la table `as_message`
+-- Structure de la table `as_school_level`
 --
 
-INSERT INTO `as_message` (`msg_id`, `msg_content`, `id_author`, `id_dest`, `msg_vu`, `date_message`) VALUES
-(1, 'Salut, tu as avancé sur le projet ?', 1, 3, 1, '2023-11-10 09:00:00'),
-(2, 'Oui, j ai fini la partie BDD.', 3, 1, 0, '2023-11-10 09:05:00'),
-(3, 'Super, on se voit demain à la BU ?', 1, 3, 0, '2023-11-10 09:10:00'),
-(4, 'Bonjour !', 1, 2, 0, '2025-12-09 10:36:19');
+CREATE TABLE `as_school_level` (
+  `level_id` int(11) NOT NULL,
+  `level_name` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `as_school_level`
+--
+
+INSERT INTO `as_school_level` (`level_id`, `level_name`) VALUES
+(1, 'sixieme'),
+(2, 'cinquieme'),
+(3, 'quatrieme'),
+(4, 'troisieme'),
+(5, 'seconde'),
+(6, 'premiere'),
+(7, 'terminale');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_notification`
+--
+
+CREATE TABLE `as_notification` (
+  `notification_id` int(11) NOT NULL,
+  `notification_description` varchar(200) NOT NULL,
+  `notification_link` varchar(200) NOT NULL,
+  `notification_read` tinyint(1) NOT NULL,
+  `requester_user_id` int(11) NOT NULL,
+  `receiver_user_id` int(11) NOT NULL,
+  `notification_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -339,19 +362,32 @@ INSERT INTO `as_message` (`msg_id`, `msg_content`, `id_author`, `id_dest`, `msg_
 --
 
 CREATE TABLE `as_token` (
-  `id_token` int(11) NOT NULL,
-  `id_user` int(11) NOT NULL,
+  `token_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
   `token_value` varchar(255) NOT NULL,
-  `date_created` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+-- --------------------------------------------------------
+
 --
--- Déchargement des données de la table `as_token`
+-- Structure de la table `as_doc_type`
 --
 
-INSERT INTO `as_token` (`id_token`, `id_user`, `token_value`, `date_created`) VALUES
-(1, 2, 'a1b2c3d4e5_token_alice', '2025-12-09 10:33:23'),
-(2, 3, 'f6g7h8i9j0_token_bob', '2025-12-09 10:33:23');
+CREATE TABLE `as_doc_type` (
+  `doc_type_id` int(11) NOT NULL,
+  `doc_type_name` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Déchargement des données de la table `as_doc_type`
+--
+
+INSERT INTO `as_doc_type` (`doc_type_id`, `doc_type_name`) VALUES
+(1, 'Cours'),
+(3, 'Astuce'),
+(4, 'Exercices'),
+(5, 'Fiche de Revision');
 
 -- --------------------------------------------------------
 
@@ -360,28 +396,20 @@ INSERT INTO `as_token` (`id_token`, `id_user`, `token_value`, `date_created`) VA
 --
 
 CREATE TABLE `as_user_confirmation_code` (
-  `id_code` int(11) NOT NULL,
+  `code_id` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `code` varchar(255) NOT NULL,
-  `date_created` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_user_confirmation_code`
---
-
-INSERT INTO `as_user_confirmation_code` (`id_code`, `email`, `code`, `date_created`) VALUES
-(1, 'alice@etudiant.fr', '123456', '2025-12-09 10:33:23'),
-(2, 'bob@etudiant.fr', '654321', '2025-12-09 10:33:23');
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `as_utilisateur`
+-- Structure de la table `as_user`
 --
 
-CREATE TABLE `as_utilisateur` (
-  `id_user` int(11) NOT NULL,
+CREATE TABLE `as_user` (
+  `user_id` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
@@ -389,14 +417,230 @@ CREATE TABLE `as_utilisateur` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Déchargement des données de la table `as_utilisateur`
+-- Déchargement des données de la table `as_user`
 --
 
-INSERT INTO `as_utilisateur` (`id_user`, `email`, `username`, `password`, `account_type`) VALUES
+INSERT INTO `as_user` (`user_id`, `email`, `username`, `password`, `account_type`) VALUES
 (1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin'),
 (2, 'alice@etudiant.fr', 'Alice_Student', '$2y$10$dummyHashAlice', 'user'),
 (3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user'),
-(4, 'blabla@mail.com', 'Blabla', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve');
+(4, 'blabla@mail.com', 'Blabla', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve'),
+(5, 'a@a', 'a', '$2y$10$5qZOLE8c4jz0l8vc.XhIKe.vPzu58blnQSras7kXIqjbmWjTyoUnG', 'eleve'),
+(6, 'b@b', 'b', '$2y$10$ggj3JZPHk.gWwtl8fIbK5ummLoxMm1EW7u5zjsXvCb6Ke5JRahksu', 'eleve'),
+(7, 'c@c', 'c', '$2y$10$Wj6jf2I.ulO.QOZf4z9P7O50nrVqBpgYx3Q7qUfmJ/rS8FurlVh/2', 'eleve');
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `as_friendship`
+--
+ALTER TABLE `as_friendship`
+  ADD PRIMARY KEY (`user_id_1`,`user_id_2`),
+  ADD KEY `user_id_2` (`user_id_2`);
+
+--
+-- Index pour la table `as_consulted`
+--
+ALTER TABLE `as_consulted`
+  ADD PRIMARY KEY (`user_id`,`doc_id`),
+  ADD KEY `doc_id` (`doc_id`);
+
+--
+-- Index pour la table `as_planned`
+--
+ALTER TABLE `as_planned`
+  ADD PRIMARY KEY (`slot_id`,`user_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Index pour la table `as_library`
+--
+ALTER TABLE `as_library`
+  ADD PRIMARY KEY (`library_id`);
+
+--
+-- Index pour la table `as_slot`
+--
+ALTER TABLE `as_slot`
+  ADD PRIMARY KEY (`slot_id`);
+
+--
+-- Index pour la table `as_friend_request`
+--
+ALTER TABLE `as_friend_request`
+  ADD PRIMARY KEY (`friend_request_id`);
+
+--
+-- Index pour la table `as_document`
+--
+ALTER TABLE `as_document`
+  ADD PRIMARY KEY (`doc_id`);
+
+--
+-- Index pour la table `as_schedule`
+--
+ALTER TABLE `as_schedule`
+  ADD PRIMARY KEY (`schedule_id`);
+
+--
+-- Index pour la table `as_calendar_event`
+--
+ALTER TABLE `as_calendar_event`
+  ADD PRIMARY KEY (`event_id`);
+
+--
+-- Index pour la table `as_study_group`
+--
+ALTER TABLE `as_study_group`
+  ADD PRIMARY KEY (`group_id`);
+
+--
+-- Index pour la table `as_subject`
+--
+ALTER TABLE `as_subject`
+  ADD PRIMARY KEY (`subject_id`);
+
+--
+-- Index pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  ADD PRIMARY KEY (`message_id`);
+
+--
+-- Index pour la table `as_school_level`
+--
+ALTER TABLE `as_school_level`
+  ADD PRIMARY KEY (`level_id`);
+
+--
+-- Index pour la table `as_notification`
+--
+ALTER TABLE `as_notification`
+  ADD PRIMARY KEY (`notification_id`);
+
+--
+-- Index pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  ADD PRIMARY KEY (`token_id`),
+  ADD UNIQUE KEY `user_id` (`user_id`);
+
+--
+-- Index pour la table `as_doc_type`
+--
+ALTER TABLE `as_doc_type`
+  ADD PRIMARY KEY (`doc_type_id`);
+
+--
+-- Index pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  ADD PRIMARY KEY (`code_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Index pour la table `as_user`
+--
+ALTER TABLE `as_user`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `pseudo` (`username`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `as_library`
+--
+ALTER TABLE `as_library`
+  MODIFY `library_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT pour la table `as_slot`
+--
+ALTER TABLE `as_slot`
+  MODIFY `slot_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_friend_request`
+--
+ALTER TABLE `as_friend_request`
+  MODIFY `friend_request_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_document`
+--
+ALTER TABLE `as_document`
+  MODIFY `doc_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+
+--
+-- AUTO_INCREMENT pour la table `as_schedule`
+--
+ALTER TABLE `as_schedule`
+  MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_calendar_event`
+--
+ALTER TABLE `as_calendar_event`
+  MODIFY `event_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_study_group`
+--
+ALTER TABLE `as_study_group`
+  MODIFY `group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_subject`
+--
+ALTER TABLE `as_subject`
+  MODIFY `subject_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  MODIFY `message_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_school_level`
+--
+ALTER TABLE `as_school_level`
+  MODIFY `level_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT pour la table `as_notification`
+--
+ALTER TABLE `as_notification`
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  MODIFY `token_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_doc_type`
+--
+ALTER TABLE `as_doc_type`
+  MODIFY `doc_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  MODIFY `code_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_user`
+--
+ALTER TABLE `as_user`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 -- --------------------------------------------------------
 
@@ -573,31 +817,18 @@ ALTER TABLE `as_utilisateur`
 --
 
 --
--- Contraintes pour la table `as_amitie`
+-- Contraintes pour la table `as_friendship`
 --
-ALTER TABLE `as_amitie`
-  ADD CONSTRAINT `as_amitie_ibfk_1` FOREIGN KEY (`id_user1`) REFERENCES `as_utilisateur` (`id_user`),
-  ADD CONSTRAINT `as_amitie_ibfk_2` FOREIGN KEY (`id_user2`) REFERENCES `as_utilisateur` (`id_user`);
+ALTER TABLE `as_friendship`
+  ADD CONSTRAINT `as_friendship_ibfk_1` FOREIGN KEY (`user_id_1`) REFERENCES `as_user` (`user_id`),
+  ADD CONSTRAINT `as_friendship_ibfk_2` FOREIGN KEY (`user_id_2`) REFERENCES `as_user` (`user_id`);
 
 --
--- Contraintes pour la table `as_a_consulte`
+-- Contraintes pour la table `as_planned`
 --
-ALTER TABLE `as_a_consulte`
-  ADD CONSTRAINT `as_a_consulte_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`),
-  ADD CONSTRAINT `as_a_consulte_ibfk_2` FOREIGN KEY (`id_doc`) REFERENCES `as_doc` (`id_doc`);
-
---
--- Contraintes pour la table `as_a_planifie`
---
-ALTER TABLE `as_a_planifie`
-  ADD CONSTRAINT `as_a_planifie_ibfk_1` FOREIGN KEY (`id_slot`) REFERENCES `as_creneau` (`id_slot`),
-  ADD CONSTRAINT `as_a_planifie_ibfk_2` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`);
-
---
--- Contraintes pour la table `as_token`
---
-ALTER TABLE `as_token`
-  ADD CONSTRAINT `as_token_ibfk_1` FOREIGN KEY (`id_user`) REFERENCES `as_utilisateur` (`id_user`) ON DELETE CASCADE;
+ALTER TABLE `as_planned`
+  ADD CONSTRAINT `as_planned_ibfk_1` FOREIGN KEY (`slot_id`) REFERENCES `as_slot` (`slot_id`),
+  ADD CONSTRAINT `as_planned_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `as_user` (`user_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

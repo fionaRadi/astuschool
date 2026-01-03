@@ -28,7 +28,7 @@ if (!$isMe) {
     $userDocs = $db->getDocumentsByUserId($targetId); 
 }
 ?>
-
+<script src="../../javascript/profil.js"></script>
 <section class="container">
 
     <h1><?php echo $isMe ? "Profil" : "Profil de " . htmlspecialchars($userInfo['username']); ?></h1>
@@ -70,34 +70,33 @@ if (!$isMe) {
             <section class="profil-parametre">
                 <a href="profil-modification.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: blue;">
+                        <section class="profil-container-image-section profil-icon-blue">
                             <i class="fas fa-user"></i>
                         </section>
                         <p>Informations personnelles</p>
                     </section>
                 </a>
 
-                <a href="dashboard.php">
+                <a href="mydocs.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: green;">
-                            <i class="fa-solid fa-shield-halved"></i>
+                        <section class="profil-container-image-section profil-icon-green">
+                            <i class="fa-solid fa-book"></i>
                         </section>
-                        <p>Sécurité et confidentialité</p>
+                        <p>Mes documents</p>
                     </section>
                 </a>
 
-                <a href="notifications.php">
-                    <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: orange;">
+                    <section class="profil-container-info" onclick="toggleNotifications()">
+                        <section class="profil-container-image-section profil-icon-orange">
                             <i class="fa-regular fa-bell"></i>
                         </section>
                         <p>Notification</p>
                     </section>
-                </a>
+                
 
                 <a href="help.php">
                     <section class="profil-container-info">
-                        <section class="profil-container-image-section" style="background-color: gray;">
+                        <section class="profil-container-image-section profil-icon-gray">
                             <i class="fa-solid fa-circle-question"></i>
                         </section>
                         <p>Aide et support</p>
@@ -109,35 +108,57 @@ if (!$isMe) {
 
         <?php else: ?>
 
-            <div style="margin: 20px 0; display:flex; justify-content:center; gap:10px;">
+            <section id="friend-request-container">
                 <?php if ($isFriend): ?>
-                    <a href="chat.php?with=<?php echo $targetId; ?>">
-                        <button class="btn btn-primary" style="background-color: #00b09b;">Message</button>
+                    <a href="message_details.php?destination=<?php echo $targetId; // set correct value and id to reach message with someone?>">
+                        <button class="btn btn-primary btn-message">Message</button>
                     </a>
-                <?php else: ?>
-                    <form action="traitement_friend_request.php" method="POST">
-                        <input type="hidden" name="target_id" value="<?php echo $targetId; ?>">
-                        <button type="submit" class="btn btn-primary">Ajouter en ami</button>
+                    <form action="friend_request.php" method="GET">
+                        <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                        <button type="submit" name="action" value="delete" class="btn btn-secondary">supprimer ami</button>
                     </form>
+                <?php else: 
+                    $friend_request = $db->isFriendRequest($myId,$targetId);
+                    if ($friend_request === 0): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="add" class="btn btn-primary">Ajouter</button>
+                        </form>
+                    <?php elseif($friend_request === 1): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="cancel" class="btn btn-secondary">Annuler demande d'ami</button>
+                        </form>
+                    <?php elseif($friend_request === 2): ?>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="accept" class="btn btn-primary">Accepter demande d'ami</button>
+                        </form>
+                        <form action="friend_request.php" method="GET">
+                            <input type="hidden" name="id" value="<?php echo $targetId; ?>">
+                            <button type="submit" name="action" value="refuse" class="btn btn-secondary">Refuser demande d'ami</button>
+                        </form>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <button class="btn btn-tertiary" onclick="shareProfile()">Partager</button>
-            </div>
+            </section>
 
-            <h2 style="text-align:left; margin-left: 20px;">Documents partagés</h2>
+            <h2 class="shared-docs-title">Documents partagés</h2>
             
             <section class="document">
                 <?php
                 if (!empty($userDocs)) {
                     foreach ($userDocs as $doc) {
                         ?>
-                        <section class="document-item" style="position: relative;">
-                            <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner"></a>
+                        <section class="document-item">
+                            <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner"></a>
                             <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
                             <section class="doc-meta">
-                                <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
-                                <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
-                                <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                                <span class="badge subject"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
+                                <span class="badge level"><?php echo htmlspecialchars($doc['level_name']); ?></span>
+                                <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
+                                <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                             </section>
                         </section>
                         <?php
@@ -153,16 +174,6 @@ if (!$isMe) {
     </section>
 </section>
 
-<script>
-function shareProfile() {
-    const url = window.location.href;
-    if (navigator.share) {
-        navigator.share({ title: 'Profil SchoolHub', url: url });
-    } else {
-        navigator.clipboard.writeText(url);
-        alert('Lien copié !');
-    }
-}
-</script>
+
 
 <?php include 'footer.php'; ?>

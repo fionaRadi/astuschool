@@ -15,13 +15,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["email"] = $user["email"];
         $_SESSION["username"] = $user["username"];
         $_SESSION["account_type"] = $user["account_type"];
-        $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["id_user"];
+        $_SESSION["user_id"] = $db->getUserByEmail($_SESSION["email"])["user_id"];
         if($_SESSION["account_type"]=="admin"){
             header("Location: ../app/dashboard.php");
         }
         else{
             $mail = new Mail();
             $mail->newConnection($_SESSION["email"]);
+            
             header("Location: ../app/dashboard.php");
         }
     } else {

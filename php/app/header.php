@@ -4,7 +4,7 @@
     ini_set("display_errors", 1);
     if(!isset($_SESSION["user_id"])){
         header("Location: ../../index.html");
-    } 
+    }
 
     if (!isset($_SESSION["current_page"])) {
         $_SESSION["current_page"] = "dashboard";
@@ -14,6 +14,17 @@
     }
     require_once "../pdo.php";
     $db = new Mypdo();
+
+    // Retrieve notifications and mark as "read" if on the relevant page
+    $notifications = $db->getNotificationByUserId($_SESSION['user_id']);
+    if($notifications){
+        foreach($notifications as $key => $n){
+            if(!$n['notification_read'] && strpos($_SERVER['REQUEST_URI'], $n['notification_link']) !== false){
+                $db->markNotificationAsRead($n['notification_id']);
+                $notifications[$key]['notification_read'] = 1; // Local update for immediate display
+            }
+        }
+    }
     ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -51,10 +62,36 @@
         </nav>
 
         <aside class="header-right">
-            <?php if($db -> getAccountType($_SESSION["user_id"])=="admin"){
-                echo '<a href="./reports.php"> <i class ="fa-regular fa-flag"></i> </a>';}
+            <?php
+                $unreadCount = 0;
+                if($notifications){
+                    foreach($notifications as $n){
+                        if(!$n['notification_read']){
+                            $unreadCount++;
+                        }
+                    }
+                }
             ?>
-            <i class="fa-regular fa-bell"></i>
+            
+            <i onclick="toggleNotifications()" class="fa-regular fa-bell"></i>
+            <?php if($unreadCount > 0): ?>
+                <span class="notif-badge"><?php echo $unreadCount; ?></span>
+            <?php endif; ?>
+            <div id="notifDropdown" class="notif-dropdown"> 
+                <div class="notification-container">
+                    <?php if($notifications): ?>
+                        <?php foreach($notifications as $notif): ?>
+                            <a href="<?php echo htmlspecialchars("../../".$notif['notification_link']); ?>" class="<?php echo !$notif['notification_read'] ? 'unread' : ''; ?>">
+                                <strong><?php echo htmlspecialchars($notif['username'] ?? 'Système'); ?></strong><br>
+                                <?php echo htmlspecialchars($notif['notification_description']); ?>
+                            </a>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="notif-empty">Aucune notification</div>
+                    <?php endif; ?>
+                </div>
+            </div>
+
             <a href="../logout.php">
                 <i class="fa-solid fa-right-from-bracket"></i>
             </a>
@@ -65,4 +102,15 @@
         </aside>
 
     </header>
+    <script>
+        function toggleNotifications() {
+            var dropdown = document.getElementById("notifDropdown");
+            if (dropdown.style.display === "block") {
+                dropdown.style.display = "none";
+            } else {
+                dropdown.style.display = "block";
+            }
+        }
+    </script>
+
     <main>

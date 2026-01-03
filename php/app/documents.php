@@ -20,37 +20,35 @@
         <form method="GET" action="documents-back.php" id="form_docs">
 
             <label>Niveau d'études</label>
-            <select name="etudes">
-                <option value="seconde">Seconde</option>
-                <option value="premiere">Première</option>
-                <option value="terminale">Terminale</option>
-                <option value="licence">Licence</option>
-                <option value="but">BUT</option>
-                <option value="bts">BTS</option>
-                <option value="prepa">Prépa</option>
-                <option value="master">Master</option>
-                <option value="ecole">Grandes Écoles</option>
-                <option value="autre">Autre</option>
+            <select name="study_level">
+                <?php $db = new Mypdo();
+                foreach($db->getSchoolLevel() as $level){
+                    echo '<option value="'.strtolower($level["level_name"]).'">'.$level["level_name"].'</option>';
+                } ?>
             </select>
 
             <label>Matière</label>
-            <select name="categorie">
-                <option value="maths">Mathématiques</option>
-                <option value="fr">Français</option>
-                <option value="sciences">Sciences</option>
-                <option value="social">Sc. Sociales</option>
-                <option value="eco">Économie</option>
-                <option value="histoire">Histoire</option>
-                <option value="anglais">Anglais</option>
-                <option value="langues">Langues Vivantes</option>
-                <option value="autre">Autre</option>
+            <select name="subject">
+                <?php
+                foreach($db->getSchoolSubject() as $subject){
+                    echo '<option value="'.strtolower($subject["subject_name"]).'">'.$subject["subject_name"].'</option>';
+                } ?>
+            </select>
+ 
+            <label>Type de document</label>
+            <select name="doc_type">
+                <option value="">Tous</option>
+                <?php
+                foreach($db->getDocumentType() as $type){
+                    echo '<option value="'.strtolower($type["doc_type_name"]).'">'.$type["doc_type_name"].'</option>';
+                } ?>
             </select>
 
             <label>Chapitre</label>
-            <input type="text" name="chapitre" placeholder="Rechercher">
+            <input type="text" name="chapter" placeholder="Rechercher">
 
             <label>Auteur</label>
-            <input type="text" name="auteur" placeholder="Rechercher">
+            <input type="text" name="author" placeholder="Rechercher">
 
             <button type="submit">Filtrer</button>
 
@@ -65,7 +63,7 @@
             <input 
                 type="search" 
                 id="doc-search" 
-                name="docsearch" 
+                name="doc_search" 
                 placeholder="Rechercher des ressources..." 
             />
             <button id="rechercherDocs">recherche</button>
@@ -84,17 +82,17 @@
 
     </section>
         <?php
-            if (isset($_SESSION['documentFilter']) && !empty($_SESSION['documentFilter'])) {
+            if (!empty($_SESSION['documentFilter'])) {
                 $db = new Mypdo();
-                $Documents = $_SESSION['documentFilter'];
+                $documents = $_SESSION['documentFilter'];
                 echo '<h3>Recherche de Documents</h3>';
                 include 'presentationDocuments.php';
                 unset($_SESSION['documentFilter']);
 
             } else {
                 $db = new Mypdo();
-                $Documents = $db->filterDocument(null,null,null,null,null,null);
-                echo '<h3>Recherche de Documents</h3>';
+                $documents = $db->filterDocument();
+                echo '<h3>Tout les Documents</h3>';
                 include 'presentationDocuments.php';
             }
         ?>

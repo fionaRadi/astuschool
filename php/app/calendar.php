@@ -8,10 +8,7 @@ $daysInMonth = date('t', $firstDay);
 $startWeek = date('N', $firstDay);
 
 $db = new Mypdo();
-$pdo = $db->getBddLink();
-
-$req = $pdo->query("SELECT * FROM as_events_calendrier WHERE MONTH(date)='$month' AND YEAR(date)='$year'");
-$events = $req->fetchAll(PDO::FETCH_ASSOC);
+$events = $db->getCalendarEvents($month, $year);
     
 /* pour le fonctionement des evenements */
 

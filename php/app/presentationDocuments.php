@@ -1,24 +1,25 @@
 <section class="document">
     <?php
     try {
-        if (!empty($Documents)) {
-            foreach ($Documents as $doc) {
+        if (!empty($documents)) {
+            foreach ($documents as $doc) {
                 ?>
-                <section class="document-item" style="position: relative;">
+                <section class="document-item">
                     
-                    <a href="document-view.php?id=<?php echo $doc['id_doc']; ?>" class="link-spanner" style="text-decoration:none; color:inherit;"></a>
+                    <a href="document-view.php?id=<?php echo $doc['doc_id']; ?>" class="link-spanner no-style-link"></a>
 
                     <h4><?php echo htmlspecialchars($doc['doc_name']); ?></h4>
 
                     <section class="doc-meta">
-                        <span class="badge subject"><?php echo htmlspecialchars($doc['subject']); ?></span>
-                        <span class="badge level"><?php echo htmlspecialchars($doc['study_lvl']); ?></span>
-                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['date_doc'])); ?></span>
+                        <span class="badge subject"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars($doc['level_name']); ?></span>
+                        <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
+                        <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                     </section>
 
                     <section class="author-section-wrapper">
-                        <a href="profil.php?id=<?php echo $doc['id_user']; ?>" class="author-link" style="text-decoration:none; color:inherit;">
-                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['id_user']); ?>" alt="Profil" class="profile-pic-header">
+                        <a href="profil.php?id=<?php echo $doc['user_id']; ?>" class="author-link no-style-link">
+                            <img src="../../image/ProfilImage/<?php echo $db->getImageByUserId($doc['user_id']); ?>" alt="Profil" class="profile-pic-header">
                             <p>Auteur : <?php echo htmlspecialchars($doc['username']); ?></p>
                         </a>
                     </section>
