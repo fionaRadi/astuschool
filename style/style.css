@@ -213,13 +213,13 @@ header {
   gap: 1em;
 }
 
-.header-right i {
+.header-right i, #reportflag {
   font-size: 20px;
   color: #6a11cb;
   transition: all 0.2s;
 }
 
-.header-right i:hover {
+.header-right i:hover, #reportflag:hover {
   font-size: 22px;
   color: #5a5af5;
 }

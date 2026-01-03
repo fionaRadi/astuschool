@@ -62,6 +62,12 @@
         </nav>
 
         <aside class="header-right">
+            <?php //if($db -> getAccountType($_SESSION["user_id"])=="admin"){
+            if($_SESSION['account_type'] == "admin"){
+                echo '<a href="./reports.php"> <i class ="fa-regular fa-flag"></i> </a>';}
+            ?>
+
+
             <?php
                 $unreadCount = 0;
                 if($notifications){

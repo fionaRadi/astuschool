@@ -416,6 +416,19 @@ CREATE TABLE `as_user` (
   `account_type` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+
+DROP TABLE IF EXISTS `as_report`;
+CREATE TABLE IF NOT EXISTS `as_report` (
+  `id_report` int NOT NULL AUTO_INCREMENT,
+  `id_sender` int NOT NULL,
+  `id_doc` int NOT NULL,
+  `cause` text NOT NULL,
+  `details` text,
+  PRIMARY KEY (`id_report`)
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+COMMIT;
+
+
 --
 -- Déchargement des données de la table `as_user`
 --

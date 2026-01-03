@@ -26,6 +26,7 @@ require_once '../pdo.php';
                         <span class="badge level"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
                         <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
+                        <a href="document-report.php?id=<?php echo htmlspecialchars($docId);?>"><i class = "fa-solid fa-flag" id="reportflag"></i></a>
                     </section>
                     <a href="profil.php?id=<?php echo $doc['user_id']; ?>" class="no-style-link">
                         <p class="author">

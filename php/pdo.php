@@ -689,10 +689,42 @@ class Mypdo
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Adds a calendar event
+    function addCalendarEvent($title, $date, $start, $end){
+        $sql = "INSERT INTO as_calendar_event (title, date, heure_debut, heure_fin) VALUES (?, ?, ?, ?)";
+        $stmt = $this->bddLink->prepare($sql);
+        return $stmt->execute([$title, $date, $start, $end]);
+    }
+
     // Retrieves coordinates of libraries
     function getCoordonnees(){
         $sql = "SELECT longitude, latitude, name FROM as_library";
         $res = $this->bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function getReports(){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req->execute();
+        $res = $req->fetchAll();
+        return $res;
+    }
+    function checkReoprt($id_user,$id_doc){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report WHERE id_sender = ? AND id_doc = ?");
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req->execute();
+        $res = $req->rowCount();
+        return $res;
+    }
+    function addReport($id_user,$id_doc,$cause,$details){
+        $req = $this->bddLink->prepare("INSERT INTO as_report (id_sender, id_doc, cause, details) VALUES (?,?,?,?)");
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req -> bindparam(3,$cause);
+        $req -> bindparam(4,$details);
+        $req->execute();
+        header("Location:./documents.php");
+    }
+
 }
