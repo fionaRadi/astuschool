@@ -15,7 +15,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029"); 
+            //$this->bddLink = new PDO("mysql:host=127.0.0.1;dbname=astuschool;charset=utf8", "astuschool", "EtudianT69");           
             $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
@@ -211,7 +212,152 @@ class Mypdo
         }
     }
     
-    // Creates a security token for password reset or other actions
+    function getAccountType($userid){
+        $req = $this -> getBddLink() -> prepare("SELECT account_type FROM as_utilisateur WHERE id_user = ?");
+        $req -> bindparam(1,$userid);
+        $req -> execute();
+        $res = $req -> fetch();
+        return $res["account_type"];
+    }
+
+    function resetPassword($email, $password){
+        $newPassword = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "UPDATE as_utilisateur SET password = ? WHERE email = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$newPassword, $email]);
+        return $stmt;
+    }
+    function getReports(){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req->execute();
+        $res = $req->fetchAll();
+        return $res;
+    }
+    function checkReoprt($id_user,$id_doc){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report WHERE id_sender = ? AND id_doc = ?");
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req->execute();
+        $res = $req->rowCount();
+        return $res;
+    }
+    function addReport($id_user,$id_doc,$cause,$details){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req->execute();
+        $res =  $req->rowCount();
+        if($res>0){
+            $req = $this->bddLink->prepare("INSERT INTO as_report VALUES (?,?,?,?)");
+        }else{
+            $req = $this->bddLink->prepare("INSERT INTO as_report VALUES (0,?,?,?,?)");
+        }
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req -> bindparam(3,$cause);
+        $req -> bindparam(4,$details);
+        $req->execute();
+        header("Location:./documents.php");
+    }
+    function changeUserName($userId, $username){
+        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET username = ? WHERE ? = id_user");
+        $res->execute([$username, $userId]);
+        return $res;
+    }
+
+    function changeUserEmail($userId, $email){
+        $res = $this->bddLink->prepare("UPDATE as_utilisateur SET email = ? WHERE ? = id_user");
+        $res->execute([$email, $userId]);
+        return $res;
+
+    }
+
+    function deleteImageByUserId($userId){
+        foreach ($this->extensions as $ext) {
+            if (file_exists("../../image/ProfilImage/".$_SESSION["user_id"].".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$_SESSION["user_id"].".".$ext;
+                unlink($imagePath);
+            }
+        }
+    }
+    
+    function getImageByUserId($userId){
+        $hasImage = false;
+
+        foreach ($this->extensions as $ext) {
+            if (file_exists("../../image/ProfilImage/".$userId.".".$ext)) {
+                $imagePath = "../../image/ProfilImage/".$userId.".".$ext;
+                $hasImage = true;
+                break;
+            }
+        }
+        if (!$hasImage) {
+            $imagePath = "../../image/ProfilImage/profil.png";
+        }
+        return $imagePath;
+    }
+
+    function getNbFriendByUserId($userId){
+        $sql = "SELECT COUNT(*) FROM as_amitie where id_user1 = ? OR id_user2 = ?;";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$userId, $userId]);
+        return $stmt->fetchColumn();
+    }
+
+    public function areFriends($id1, $id2) {
+    $sql = "SELECT COUNT(*) FROM as_amitie 
+            WHERE (id_user1 = ? AND id_user2 = ?) 
+            OR (id_user1 = ? AND id_user2 = ?)";
+            
+    $stmt = $this->bddLink->prepare($sql);
+    $stmt->execute([$id1, $id2, $id2, $id1]);
+    return $stmt->fetchColumn() > 0;
+}
+
+    function getNbSharedDocumentsByUserId($userId){
+        $sql = "SELECT COUNT(*) FROM as_doc where author = ?;";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchColumn();
+    }
+
+
+    function getCoordonnees($bddLink){
+        $sql = "SELECT longitude, latitude, nom FROM as_bibliotheque";
+        $res = $bddLink->query($sql);
+        return $res->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    function getBddLink(){
+        return $this->bddLink;
+    }
+    function getConversations($id){
+        $req = $this -> bddLink -> prepare("SELECT DISTINCT id_author FROM as_message WHERE id_dest=? ORDER BY date_message DESC");
+        $req -> bindparam(1, $id);
+        $req -> execute();
+        $res = $req->fetchAll();
+        return $res; 
+    }
+
+    function getMessages(){
+        $id_author = $_GET["destination"];
+        $id_user = $this -> getUserByEmail($_SESSION["email"])["id_user"];
+        $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE (id_dest=? AND id_author = ?) OR (id_dest=? AND id_author = ?) ORDER BY date_message ASC");
+        $req -> bindparam(1, $id_user);
+        $req -> bindparam(2, $id_author);
+        $req -> bindparam(4, $id_user);
+        $req -> bindparam(3, $id_author);
+        $req -> execute();
+        $messages = $req->fetchAll();
+        foreach($messages as $row){
+            if($row["id_author"]==$id_author){
+                echo "<p class = msg_1 >".$row["msg_content"]."</p></br>";
+            }
+            else{
+                echo "<p class = msg_2 >".$row["msg_content"]."</p></br>";
+            }
+        }
+    }
+
     function createToken($userId) {
         try {
             $token = bin2hex(random_bytes(16)); 
@@ -313,8 +459,21 @@ class Mypdo
         }
     }
 
-    // Retrieves a document by its ID
-    function getDocumentById($docId) {
+    function deleteDocument($id){
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_a_consulte WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_report WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_doc WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        if(file_exists("../../file/".$id.".pdf")){
+        unlink("../../file/".$id.".pdf");}
+    }
+
+    function getDocumentById($idDoc) {
         try {
             $sql = "SELECT *
                     FROM as_document 

@@ -1,5 +1,5 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `astuschool`
+-- Base de données : `p2410537`
 --
 
 -- --------------------------------------------------------
@@ -641,6 +641,176 @@ ALTER TABLE `as_user_confirmation_code`
 --
 ALTER TABLE `as_user`
   MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_report`
+--
+
+DROP TABLE IF EXISTS `as_report`;
+CREATE TABLE IF NOT EXISTS `as_report` (
+  `id_report` int NOT NULL AUTO_INCREMENT,
+  `id_sender` int NOT NULL,
+  `id_doc` int NOT NULL,
+  `cause` text NOT NULL,
+  `details` text,
+  PRIMARY KEY (`id_report`)
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+COMMIT;
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `as_amitie`
+--
+ALTER TABLE `as_amitie`
+  ADD PRIMARY KEY (`id_user1`,`id_user2`),
+  ADD KEY `id_user2` (`id_user2`);
+
+--
+-- Index pour la table `as_a_consulte`
+--
+ALTER TABLE `as_a_consulte`
+  ADD PRIMARY KEY (`id_user`,`id_doc`),
+  ADD KEY `id_doc` (`id_doc`);
+
+--
+-- Index pour la table `as_a_planifie`
+--
+ALTER TABLE `as_a_planifie`
+  ADD PRIMARY KEY (`id_slot`,`id_user`),
+  ADD KEY `id_user` (`id_user`);
+
+--
+-- Index pour la table `as_bibliotheque`
+--
+ALTER TABLE `as_bibliotheque`
+  ADD PRIMARY KEY (`id_biblio`);
+
+--
+-- Index pour la table `as_creneau`
+--
+ALTER TABLE `as_creneau`
+  ADD PRIMARY KEY (`id_slot`);
+
+--
+-- Index pour la table `as_doc`
+--
+ALTER TABLE `as_doc`
+  ADD PRIMARY KEY (`id_doc`);
+
+--
+-- Index pour la table `as_edt`
+--
+ALTER TABLE `as_edt`
+  ADD PRIMARY KEY (`id_sched`);
+
+--
+-- Index pour la table `as_events_calendrier`
+--
+ALTER TABLE `as_events_calendrier`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Index pour la table `as_groupe_revision`
+--
+ALTER TABLE `as_groupe_revision`
+  ADD PRIMARY KEY (`id_group`);
+
+--
+-- Index pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  ADD PRIMARY KEY (`msg_id`);
+
+--
+-- Index pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  ADD PRIMARY KEY (`id_token`),
+  ADD UNIQUE KEY `id_user` (`id_user`);
+
+--
+-- Index pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  ADD PRIMARY KEY (`id_code`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Index pour la table `as_utilisateur`
+--
+ALTER TABLE `as_utilisateur`
+  ADD PRIMARY KEY (`id_user`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `pseudo` (`username`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `as_bibliotheque`
+--
+ALTER TABLE `as_bibliotheque`
+  MODIFY `id_biblio` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT pour la table `as_creneau`
+--
+ALTER TABLE `as_creneau`
+  MODIFY `id_slot` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_doc`
+--
+ALTER TABLE `as_doc`
+  MODIFY `id_doc` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
+
+--
+-- AUTO_INCREMENT pour la table `as_edt`
+--
+ALTER TABLE `as_edt`
+  MODIFY `id_sched` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_events_calendrier`
+--
+ALTER TABLE `as_events_calendrier`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_groupe_revision`
+--
+ALTER TABLE `as_groupe_revision`
+  MODIFY `id_group` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  MODIFY `id_token` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  MODIFY `id_code` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_utilisateur`
+--
+ALTER TABLE `as_utilisateur`
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Contraintes pour les tables déchargées

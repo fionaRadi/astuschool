@@ -20,7 +20,6 @@ require_once '../pdo.php';
             <article class="document-full">
                 <section class="doc-header">
                     <h1><?php echo htmlspecialchars($doc['doc_name']); ?></h1>
-
                     <section class="doc-meta">
                         <span class="badge subject"><?php echo htmlspecialchars($doc['level_name']); ?></span>
                         <span class="badge level"><?php echo htmlspecialchars($doc['subject_name']); ?></span>

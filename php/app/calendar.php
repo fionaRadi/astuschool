@@ -10,6 +10,24 @@ $startWeek = date('N', $firstDay);
 $db = new Mypdo();
 $events = $db->getCalendarEvents($month, $year);
     
+/* pour le fonctionement des evenements */
+
+if (isset($_POST['add_event'])) {
+    $titre = $_POST['titre'];
+    $date = $_POST['date'];
+    $heure_debut = $_POST['heure_debut'];
+    $heure_fin = $_POST['heure_fin'];
+
+    $sql = "INSERT INTO as_events_calendrier (titre, date, heure_debut, heure_fin) VALUES (?, ?, ?, ?)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$titre, $date, $heure_debut, $heure_fin]);
+
+}
+
+$req = $pdo->prepare("SELECT * FROM as_events_calendrier WHERE MONTH(date) = ? AND YEAR(date) = ?");
+$req->execute([$month, $year]);
+$events = $req->fetchAll(PDO::FETCH_ASSOC);
+
     ?>
 
 <div class="text-header">
@@ -27,12 +45,12 @@ $events = $db->getCalendarEvents($month, $year);
     <div class="modal" id="modal">
         <div class="modal-content">
             <h3>Ajouter un évenement</h3>
-            <form>
-                <input type="text" placeholder="Nom de l'évenement" required>
-                <input type="date" required>
-                <input type="time" required>
-                <input type="time" required>
-                <button type="submit">Ajouter</button>
+            <form method="post" action="">
+                <input type="text" name="titre" placeholder="Nom de l'événement" required>
+                <input type="date" name="date" required>
+                <input type="time" name="heure_debut" required>
+                <input type="time" name="heure_fin" required>
+                <button type="submit" name="add_event">Ajouter</button>
             </form>
         </div>
     </div>
@@ -49,7 +67,15 @@ $events = $db->getCalendarEvents($month, $year);
     </div>
 
     <div class="calendar-days" id="calendar-days"></div>
+
+    <div class="planning-panel">
+        <h3>Événements du jour</h3>
+        <div id="events-container"></div>
+    </div>
 </div>
+<script>
+  const events = <?= json_encode($events) ?>;
+</script>
 <script src="../../javascript/calendar.js"></script>
 </body>
 </html>

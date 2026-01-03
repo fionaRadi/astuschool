@@ -213,13 +213,13 @@ header {
   gap: 1em;
 }
 
-.header-right i {
+.header-right i, #reportflag {
   font-size: 20px;
   color: #6a11cb;
   transition: all 0.2s;
 }
 
-.header-right i:hover {
+.header-right i:hover, #reportflag:hover {
   font-size: 22px;
   color: #5a5af5;
 }
@@ -315,7 +315,6 @@ a:has(.profil-container-info) {
 }
 
 /*dashboard*/
-
 .panel {
   background: white;
   padding: 30px;
@@ -328,6 +327,7 @@ a:has(.profil-container-info) {
   text-align: left;
 
 }
+
 
 #map {
   width: 450px;
@@ -456,7 +456,6 @@ h1 {
   padding: 20px;
   width: fit-content;
   margin: -60px auto 20px;
-  /* 👈 clé du chevauchement */
   display: flex;
   gap: 15px;
 }
@@ -922,34 +921,6 @@ p{
 
 #documents_list {
   margin-top: 20px;
-
-  .msg {
-    display: flex;
-    flex-direction: column;
-    overflow-y: scroll;
-    height: 60%;
-  }
-
-  .panel .msg_saisie {
-    width: 100%;
-    height: 20%;
-    border-color: #333;
-  }
-
-  .msg .msg_1 {
-    align-self: flex-start;
-    background-color: #aaa;
-    border-radius: 10px;
-    padding: 10px;
-  }
-
-  .msg .msg_2 {
-    align-self: flex-end;
-    background-color: #5a5af5;
-    color: white;
-    border-radius: 10px;
-    padding: 10px;
-  }
 }
 
 .document-view-container {
