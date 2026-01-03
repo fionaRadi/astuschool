@@ -398,6 +398,23 @@ INSERT INTO `as_utilisateur` (`id_user`, `email`, `username`, `password`, `accou
 (3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user'),
 (4, 'blabla@mail.com', 'Blabla', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve');
 
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `as_report`
+--
+
+DROP TABLE IF EXISTS `as_report`;
+CREATE TABLE IF NOT EXISTS `as_report` (
+  `id_report` int NOT NULL AUTO_INCREMENT,
+  `id_sender` int NOT NULL,
+  `id_doc` int NOT NULL,
+  `cause` text NOT NULL,
+  `details` text,
+  PRIMARY KEY (`id_report`)
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+COMMIT;
+
 --
 -- Index pour les tables déchargées
 --

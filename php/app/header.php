@@ -51,6 +51,9 @@
         </nav>
 
         <aside class="header-right">
+            <?php if($db -> getAccountType($_SESSION["user_id"])=="admin"){
+                echo '<a href="./reports.php"> <i class ="fa-regular fa-flag"></i> </a>';}
+            ?>
             <i class="fa-regular fa-bell"></i>
             <a href="../logout.php">
                 <i class="fa-solid fa-right-from-bracket"></i>

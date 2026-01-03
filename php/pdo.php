@@ -108,7 +108,36 @@ class Mypdo
         $stmt->execute([$newPassword, $email]);
         return $stmt;
     }
-
+    function getReports(){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req->execute();
+        $res = $req->fetchAll();
+        return $res;
+    }
+    function checkReoprt($id_user,$id_doc){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report WHERE id_sender = ? AND id_doc = ?");
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req->execute();
+        $res = $req->rowCount();
+        return $res;
+    }
+    function addReport($id_user,$id_doc,$cause,$details){
+        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req->execute();
+        $res =  $req->rowCount();
+        if($res>0){
+            $req = $this->bddLink->prepare("INSERT INTO as_report VALUES (?,?,?,?)");
+        }else{
+            $req = $this->bddLink->prepare("INSERT INTO as_report VALUES (0,?,?,?,?)");
+        }
+        $req -> bindparam(1,$id_user);
+        $req -> bindparam(2,$id_doc);
+        $req -> bindparam(3,$cause);
+        $req -> bindparam(4,$details);
+        $req->execute();
+        header("Location:./documents.php");
+    }
     function changeUserName($userId, $username){
         $res = $this->bddLink->prepare("UPDATE as_utilisateur SET username = ? WHERE ? = id_user");
         $res->execute([$username, $userId]);
@@ -332,6 +361,9 @@ class Mypdo
 
     function deleteDocument($id){
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_a_consulte WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_report WHERE id_doc = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_doc WHERE id_doc = ?");
