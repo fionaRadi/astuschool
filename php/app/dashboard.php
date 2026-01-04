@@ -31,15 +31,14 @@ foreach($bibliotheques as $bibli){
             </section>
         </section>
 
-        <?php /*<section class="Carte-Accueil">
-            <h2>Cartes</h2>
+        <section class="Carte-Accueil">
+            <h2>Carte</h2>
 
             <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
             <section id="map"></section>
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
             <script>
-
                 const map = L.map('map').setView([45.7640, 4.8357], 13);
 
                 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -55,7 +54,7 @@ foreach($bibliotheques as $bibli){
                 
 
             </script>
-        </section>*/ ?>
+        </section>
 </section>
 </main>
 </body>
