@@ -52,7 +52,6 @@ foreach($bibliotheques as $bibli){
                     L.marker([m.lat, m.lng]).addTo(map).bindPopup(m.name);
                 });
                 
-
             </script>
         </section>
 </section>

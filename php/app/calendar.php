@@ -15,7 +15,8 @@ if (isset($_POST['add_event'])) {
     $db->addCalendarEvent($_POST['titre'], $_POST['date'], $_POST['heure_debut'], $_POST['heure_fin']);
 }
 
-$events = $db->getCalendarEvents($month, $year);
+$events = $db->getCalendarEvents();
+
 
     ?>
 
@@ -61,6 +62,9 @@ $events = $db->getCalendarEvents($month, $year);
         <h3>Événements du jour</h3>
         <div id="events-container"></div>
     </div>
+    
+    <div id="groups-container"></div>
+
 </div>
 <script>
   const events = <?= json_encode($events) ?>;

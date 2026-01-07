@@ -165,9 +165,9 @@ class Mypdo
     function addConfirationCode($email){
         $code = rand(100000, 999999);
         try {
-            $sql = "INSERT INTO as_user_confirmation_code (email, code, created_at) 
+            $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
                     VALUES (?, ?, NOW()) 
-                    ON DUPLICATE KEY UPDATE code = ?, created_at = NOW()";
+                    ON DUPLICATE KEY UPDATE code = ?, date_created = NOW()";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$email, $code, $code]);
@@ -682,19 +682,29 @@ class Mypdo
     // ---------------------------------------------------------
 
     // Retrieves calendar events for a specific month and year
-    function getCalendarEvents($month, $year){
-        $sql = "SELECT * FROM as_calendar_event WHERE MONTH(date)=? AND YEAR(date)=?";
-        $stmt = $this->bddLink->prepare($sql);
-        $stmt->execute([$month, $year]);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+    public function getCalendarEvents() {
+    $sql = "SELECT * FROM as_events_calendrier";
+    $stmt = $this->getBddLink()->prepare($sql);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 
     // Adds a calendar event
-    function addCalendarEvent($title, $date, $start, $end){
-        $sql = "INSERT INTO as_calendar_event (title, date, heure_debut, heure_fin) VALUES (?, ?, ?, ?)";
+    
+    function addCalendarEvent($titre, $date, $heure_debut, $heure_fin){
+        $sql = "INSERT INTO as_events_calendrier (titre, date, heure_debut, heure_fin)
+                VALUES (:titre, :date, :heure_debut, :heure_fin)";
+
         $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$title, $date, $start, $end]);
+        $stmt->execute([
+            ':titre' => $titre,
+            ':date' => $date,
+            ':heure_debut' => $heure_debut,
+            ':heure_fin' => $heure_fin
+        ]);
     }
+
 
     // Retrieves coordinates of libraries
     function getCoordonnees(){
