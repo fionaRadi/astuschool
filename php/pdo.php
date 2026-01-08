@@ -15,8 +15,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -645,11 +645,26 @@ class Mypdo
         $sqlDelete = "DELETE FROM as_notification WHERE requester_user_id = ? AND receiver_user_id = ? AND notification_description = ?";
         $stmtDelete = $this->bddLink->prepare($sqlDelete);
         $stmtDelete->execute([$senderId, $receiverId, $description]);
-
+        
         $sql = "INSERT INTO as_notification (requester_user_id, receiver_user_id, notification_link, notification_description, notification_read) 
                 VALUES (?, ?, ?, ?, False)";
         $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$senderId, $receiverId, $link, $description]);
+        $stmt->execute([$senderId, $receiverId, $link, $description]);
+        
+        
+        $sqlCount = "SELECT COUNT(*) FROM as_notification WHERE receiver_user_id = ?";
+        $stmtCount = $this->bddLink->prepare($sqlCount);
+        $stmtCount->execute([$receiverId]);
+        $nbConsultations = $stmtCount->fetchColumn();
+
+        if ($nbConsultations > 3) {
+            $sqlClean = "DELETE FROM as_notification 
+                        WHERE receiver_user_id = ? 
+                        ORDER BY  notification_date ASC 
+                        LIMIT 1";
+            $stmtClean = $this->bddLink->prepare($sqlClean);
+            $stmtClean->execute([$receiverId]);
+        }
     }
 
     // Retrieves notifications for a specific user
