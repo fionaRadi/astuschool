@@ -15,8 +15,8 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029");            
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -165,9 +165,9 @@ class Mypdo
     function addConfirationCode($email){
         $code = rand(100000, 999999);
         try {
-            $sql = "INSERT INTO as_user_confirmation_code (email, code, date_created) 
+            $sql = "INSERT INTO as_user_confirmation_code (email, code, created_at) 
                     VALUES (?, ?, NOW()) 
-                    ON DUPLICATE KEY UPDATE code = ?, date_created = NOW()";
+                    ON DUPLICATE KEY UPDATE code = ?, created_at = NOW()";
 
             $stmt = $this->bddLink->prepare($sql);
             $stmt->execute([$email, $code, $code]);
@@ -705,6 +705,11 @@ class Mypdo
         ]);
     }
 
+    function maj($id){
+        $sql = "UPDATE as_events_calendrier set user_id = $id" ;
+        $stmt = $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([':user_id' => $id]);
+    }
 
     // Retrieves coordinates of libraries
     function getCoordonnees(){
