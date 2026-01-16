@@ -330,7 +330,7 @@ a:has(.profil-container-info) {
 }
 
 #map {
-  width: 450px;
+  width: auto;
   height: 300px;
   margin: 0 auto;
   border-radius: 12px;
@@ -1280,4 +1280,16 @@ p{
 }
 a{
   text-decoration: none;
+}
+
+.dash-event{
+  padding : 10px;
+  box-shadow: 0 1px 10px #000000;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c02bd,#2575fc ) ;
+}
+.dash-event *{
+  color : white;
+  display : inline;
+  padding-right: 10px;
 }

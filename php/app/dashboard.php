@@ -17,10 +17,13 @@ foreach($bibliotheques as $bibli){
             <h2>Emploi du temps</h2>
             <section class="lienEDT">
                 <?php
-                $events = $db -> getTodaysEvents();
+                $events = $db -> getTodaysEvents($_SESSION["user_id"]);
+                if(empty($events)){
+                    echo "<p>Il n'y a pas d'évenement prévu aujourd'hui.</p>";
+                }else{
                 foreach($events as $e){
-                    echo "<section class = 'report'><h3>".$e["titre"]."</h3><p>".$e["heure_debut"]."</p><p>".$e["heure_fin"]."</p></section>";
-                }?>
+                    echo "<section class = 'dash-event'><h3>".$e["titre"]."</h3><p>".$e["heure_debut"]."</p><p>".$e["heure_fin"]."</p></section>";
+                }}?>
             </section>
         </section>
         

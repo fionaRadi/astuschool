@@ -15,9 +15,9 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
 
-            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -698,9 +698,10 @@ class Mypdo
     // ---------------------------------------------------------
 
     // Retrieves calendar events for a specific month and year
-    public function getCalendarEvents() {
-    $sql = "SELECT * FROM as_events_calendrier";
+    public function getCalendarEvents($user_id) {
+    $sql = "SELECT * FROM as_events_calendrier WHERE user_id = ?";
     $stmt = $this->getBddLink()->prepare($sql);
+    $stmt -> bindparam(1,$user_id);
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
@@ -758,8 +759,9 @@ class Mypdo
         header("Location:./documents.php");
     }
 
-    function getTodaysEvents(){
-        $req = $this->bddLink->prepare("SELECT * FROM as_events_calendrier WHERE date = CURRENT_DATE()");
+    function getTodaysEvents($user_id){
+        $req = $this->bddLink->prepare("SELECT * FROM as_events_calendrier WHERE date = CURRENT_DATE() and user_id = ?");
+        $req->bindparam(1,$user_id);
         $req->execute();
         $res = $req->fetchAll();
         return $res;

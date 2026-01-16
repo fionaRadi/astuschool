@@ -24,7 +24,7 @@ $firstDay = strtotime("$year-$month-01");
 $daysInMonth = date('t', $firstDay);
 $startWeek = date('N', $firstDay);
 
-$events = $db->getCalendarEvents();
+$events = $db->getCalendarEvents($_SESSION["user_id"]);
     ?>
 
 <div class="text-header">

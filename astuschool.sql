@@ -112,21 +112,24 @@ INSERT INTO `as_doc_type` (`doc_type_id`, `doc_type_name`) VALUES
 --
 
 CREATE TABLE `as_events_calendrier` (
-  `id_event` int(11) NOT NULL,
+  `id_event` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
   `titre` varchar(255) NOT NULL,
   `date` date NOT NULL,
   `heure_debut` time NOT NULL,
   `heure_fin` time NOT NULL,
-  `user_id` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+  PRIMARY KEY (`id_event`)
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=latin1;
 
 --
 -- Déchargement des données de la table `as_events_calendrier`
 --
 
-INSERT INTO `as_events_calendrier` (`id_event`, `titre`, `date`, `heure_debut`, `heure_fin`, `user_id`) VALUES
-(1, 'maths', '2026-01-10', '18:00:00', '22:00:00', 0),
-(13, 'saÃ©', '2026-01-08', '15:00:00', '18:00:00', 0);
+INSERT INTO `as_events_calendrier` (`id_event`, `user_id`, `titre`, `date`, `heure_debut`, `heure_fin`) VALUES
+(1, 1, 'h', '2025-01-15', '15:00:00', '18:00:00'),
+(4, 1, 'rqhst', '2026-01-16', '10:00:00', '15:00:00'),
+(12, 1, 'maths', '2026-01-10', '18:00:00', '22:00:00');
+COMMIT;
 
 -- --------------------------------------------------------
 
