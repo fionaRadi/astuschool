@@ -65,10 +65,12 @@ nextBtn.addEventListener("click", (ev) => {
 calendar();
 
 const modal = document.getElementById("modal");
+const modal2 = document.getElementById("modal2");
 const open = document.getElementById("openModal");
 
 addButt.addEventListener("click", (ev) => {
     modal.style.display = "flex";
+    
 });
 
 modal.addEventListener("click", (ev) => {
@@ -78,7 +80,7 @@ modal.addEventListener("click", (ev) => {
 });
 
 groupButt.addEventListener("click", (ev) => {
-    console.log("ça marche")
+    modal2.style.display = "flex";
 });
 
 /* partie sur l'ajout d'evenements (en cours)*/
@@ -113,7 +115,7 @@ function showEventsForDate(dateStr) {
 /* Partie pour creer un groupe de discussion */
 
 
-const groupsContainer = document.getElementById("groups-container");
+/* const groupsContainer = document.getElementById("groups-container");
 
 groupButt.addEventListener("click", () => {
 
@@ -141,7 +143,7 @@ groupButt.addEventListener("click", () => {
     groupsContainer.appendChild(groupDiv);
 
     console.log("Groupe créé :", dayEvents);
-});
+}); */
 
 
 
