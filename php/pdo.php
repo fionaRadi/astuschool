@@ -714,7 +714,7 @@ class Mypdo
     }
 
     function getReports(){
-        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req = $this->bddLink->prepare("SELECT * FROM as_report ORDER BY id_report DESC");
         $req->execute();
         $res = $req->fetchAll();
         return $res;
@@ -735,6 +735,13 @@ class Mypdo
         $req -> bindparam(4,$details);
         $req->execute();
         header("Location:./documents.php");
+    }
+
+    function getTodaysEvents(){
+        $req = $this->bddLink->prepare("SELECT * FROM as_events_calendrier WHERE date = CURRENT_DATE()");
+        $req->execute();
+        $res = $req->fetchAll();
+        return $res;
     }
 
 }
