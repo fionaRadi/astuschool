@@ -1,17 +1,17 @@
 <?php 
 require_once '../pdo.php';
-
+require_once 'header.php';
 $db = new Mypdo();
 
 if (isset($_POST['add_event'])) {
-    $db->addCalendarEvent($_POST['titre'], $_POST['date'], $_POST['heure_debut'], $_POST['heure_fin']);
+    $db->addCalendarEvent($_SESSION["user_id"],$_POST['titre'], $_POST['date'], $_POST['heure_debut'], $_POST['heure_fin']);
     header("Location: calendar.php?success=1");
     exit;
 }
 
 
 
-require_once 'header.php';
+
 
 
 /* pour le fonctionement des evenements */

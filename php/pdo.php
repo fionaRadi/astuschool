@@ -709,12 +709,13 @@ class Mypdo
 
     // Adds a calendar event
     
-    function addCalendarEvent($titre, $date, $heure_debut, $heure_fin){
-        $sql = "INSERT INTO as_events_calendrier (titre, date, heure_debut, heure_fin)
-                VALUES (:titre, :date, :heure_debut, :heure_fin)";
+    function addCalendarEvent($user_id,$titre, $date, $heure_debut, $heure_fin){
+        $sql = "INSERT INTO as_events_calendrier (user_id,titre, date, heure_debut, heure_fin)
+                VALUES (:id,:titre, :date, :heure_debut, :heure_fin)";
 
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([
+            ':id' => $user_id,
             ':titre' => $titre,
             ':date' => $date,
             ':heure_debut' => $heure_debut,
