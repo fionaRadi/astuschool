@@ -52,7 +52,7 @@ $events = $db->getCalendarEvents($_SESSION["user_id"]);
         </div>
     </div>
 
-    <div class="modal2" id="modal">
+    <div class="modal2" id="modal2">
         <div class="modal-content">
             <h3>Creer un groupe</h3>
             <form method="post" action="">

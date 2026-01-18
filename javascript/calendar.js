@@ -83,7 +83,7 @@ groupButt.addEventListener("click", (ev) => {
     modal2.style.display = "flex";
 });
 
-/* partie sur l'ajout d'evenements (en cours)*/
+
 
 function showEventsForDate(dateStr) {
     const container = document.getElementById("events-container");
