@@ -1,10 +1,21 @@
 <?php include('header.php'); 
 $friendId = $_GET["destination"];
+
+// Traitement du formulaire d'envoi de message
+
+if(isset($_POST["content"])){
+    $userId = $_SESSION["user_id"]; 
+    $content = $_POST["content"];
+    
+    if(!empty($content)) {
+        $db->addMessage($content, $userId, $friendId);
+        $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
+    }
+}
 ?>
 <body>
     <section class ="panel">
         <?php
-        $db = new Mypdo();
         $friendUser = $db->getUserByID($friendId);
         $picPath = $db->getImageByUserId($friendId);
         echo "<a href='profil.php?id=".$friendId."' class='no-style-link conversation-header'>";
@@ -19,16 +30,11 @@ $friendId = $_GET["destination"];
         <input type="text" name="content" required></input>
         <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
         </form>
-        <?php
-            if(!empty($_POST["content"])){
-                $userId = $db -> getUserByEmail($_SESSION["email"])["user_id"];
-                $db->addMessage($_POST['content'], $userId, $friendId);
-                $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
-                header("Refresh:0");
-            }
-            
-        ?>
     </section>
+    <script>
+        // On transmet l'ID de l'utilisateur connecté au JavaScript
+        const myId = <?php echo $_SESSION['user_id']; ?>;
+    </script>
     <script src="../../javascript/refrech_message.js"></script>
 </body>
 
