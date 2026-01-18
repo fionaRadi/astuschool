@@ -17,7 +17,7 @@ class Mypdo
 
             //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
 
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=caac;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -414,6 +414,9 @@ class Mypdo
     // Deletes a document and its associated files/data
     function deleteDocument($id){
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_consulted WHERE doc_id = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_report WHERE id_doc = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_document WHERE doc_id = ?");
