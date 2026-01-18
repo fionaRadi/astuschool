@@ -422,6 +422,16 @@ a:has(.profil-container-info) {
   z-index: 2000;
 }
 
+.modal2 {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
 .modal-content {
   background: white;
   padding: 20px;
