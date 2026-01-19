@@ -16,7 +16,7 @@ if (isset($_GET['action']) && isset($_GET['id']) && is_numeric($_GET['id'])) {
             break;
 
         case 'modif':
-            header("Location:./modifDoc.php");
+            header("Location:./modifDoc.php?id=" .$_GET['id']);
             break;
     }
     
