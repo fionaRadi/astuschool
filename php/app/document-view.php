@@ -3,7 +3,7 @@ include 'header.php';
 require_once '../pdo.php';
 ?>
 
-<section class="document-view-container">
+<section class="panel">
 
     <?php
     if (isset($_GET['id']) && is_numeric($_GET['id'])) {
@@ -40,7 +40,7 @@ require_once '../pdo.php';
                     <p><?php echo nl2br(htmlspecialchars($doc['doc_content'])); ?></p>
                     <?php 
                     if (file_exists("../../file/" . $docId . ".pdf")) {
-                        echo "<iframe src='../../file/" . $docId . ".pdf' width='600px' height='800px'></iframe>";
+                        echo "<iframe src='../../file/" . $docId . ".pdf' width='100%' height='800px'></iframe>";
                     } 
                     ?>
                 </section>

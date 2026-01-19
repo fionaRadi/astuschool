@@ -65,8 +65,8 @@ calendar();
 
 
 /* Partie sur les boutons du calendrier --> quelques soucis à régler */
-const modal = document.getElementById("modal");
-const modalGroup = document.getElementById("modalGroup");
+const modal = document.querySelector("#modal");
+const modalGroup = document.querySelector("#modalGroup");
 const open = document.getElementById("openModal");
 
 

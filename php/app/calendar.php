@@ -69,7 +69,7 @@ $events = $db->getCalendarEvents($_SESSION["user_id"]);
 
     <div class="modal" id="modalGroup">
         <div class="modal-content">
-            <h3>Creer un groupe</h3>
+            <h3>Créer un événement de groupe</h3>
             <form method="post" action="">
                 <section class="search-bar-container">
                     <input type="text" id="user-search-input" placeholder="Rechercher un utilisateur pour discuter...">

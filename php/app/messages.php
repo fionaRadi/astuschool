@@ -29,6 +29,7 @@ $_SESSION["current_page"] = "messages";?>
 
         $dateMsg = new DateTime($row['message_date']);
         $now = new DateTime();
+        $now->modify("+1 hour");
         $interval = $now->diff($dateMsg);
         
         if ($interval->y > 0) $ago = $interval->y . " an(s)";
