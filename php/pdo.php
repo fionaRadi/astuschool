@@ -15,8 +15,9 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=base;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2405282", "p2405282","760127");            
+
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -415,6 +416,9 @@ class Mypdo
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_consulted WHERE doc_id = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
+        $req = $this -> getBddLink() -> prepare("DELETE FROM as_report WHERE id_doc = ?");
+        $req -> bindparam(1,$id);
+        $req -> execute();
         $req = $this -> getBddLink() -> prepare("DELETE FROM as_document WHERE doc_id = ?");
         $req -> bindparam(1,$id);
         $req -> execute();
@@ -645,11 +649,26 @@ class Mypdo
         $sqlDelete = "DELETE FROM as_notification WHERE requester_user_id = ? AND receiver_user_id = ? AND notification_description = ?";
         $stmtDelete = $this->bddLink->prepare($sqlDelete);
         $stmtDelete->execute([$senderId, $receiverId, $description]);
-
+        
         $sql = "INSERT INTO as_notification (requester_user_id, receiver_user_id, notification_link, notification_description, notification_read) 
                 VALUES (?, ?, ?, ?, False)";
         $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$senderId, $receiverId, $link, $description]);
+        $stmt->execute([$senderId, $receiverId, $link, $description]);
+        
+        
+        $sqlCount = "SELECT COUNT(*) FROM as_notification WHERE receiver_user_id = ?";
+        $stmtCount = $this->bddLink->prepare($sqlCount);
+        $stmtCount->execute([$receiverId]);
+        $nbConsultations = $stmtCount->fetchColumn();
+
+        if ($nbConsultations > 3) {
+            $sqlClean = "DELETE FROM as_notification 
+                        WHERE receiver_user_id = ? 
+                        ORDER BY  notification_date ASC 
+                        LIMIT 1";
+            $stmtClean = $this->bddLink->prepare($sqlClean);
+            $stmtClean->execute([$receiverId]);
+        }
     }
 
     // Retrieves notifications for a specific user
@@ -682,9 +701,10 @@ class Mypdo
     // ---------------------------------------------------------
 
     // Retrieves calendar events for a specific month and year
-    public function getCalendarEvents() {
-    $sql = "SELECT * FROM as_events_calendrier";
+    public function getCalendarEvents($user_id) {
+    $sql = "SELECT * FROM as_events_calendrier WHERE user_id = ?";
     $stmt = $this->getBddLink()->prepare($sql);
+    $stmt -> bindparam(1,$user_id);
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
@@ -692,12 +712,13 @@ class Mypdo
 
     // Adds a calendar event
     
-    function addCalendarEvent($titre, $date, $heure_debut, $heure_fin){
-        $sql = "INSERT INTO as_events_calendrier (titre, date, heure_debut, heure_fin)
-                VALUES (:titre, :date, :heure_debut, :heure_fin)";
+    function addCalendarEvent($user_id,$titre, $date, $heure_debut, $heure_fin){
+        $sql = "INSERT INTO as_events_calendrier (user_id,titre, date, heure_debut, heure_fin)
+                VALUES (:id,:titre, :date, :heure_debut, :heure_fin)";
 
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([
+            ':id' => $user_id,
             ':titre' => $titre,
             ':date' => $date,
             ':heure_debut' => $heure_debut,
@@ -705,6 +726,11 @@ class Mypdo
         ]);
     }
 
+    function maj($id){
+        $sql = "UPDATE as_events_calendrier set user_id = $id" ;
+        $stmt = $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([':user_id' => $id]);
+    }
 
     // Retrieves coordinates of libraries
     function getCoordonnees(){
@@ -714,7 +740,7 @@ class Mypdo
     }
 
     function getReports(){
-        $req = $this->bddLink->prepare("SELECT * FROM as_report");
+        $req = $this->bddLink->prepare("SELECT * FROM as_report ORDER BY id_report DESC");
         $req->execute();
         $res = $req->fetchAll();
         return $res;
@@ -735,6 +761,14 @@ class Mypdo
         $req -> bindparam(4,$details);
         $req->execute();
         header("Location:./documents.php");
+    }
+
+    function getTodaysEvents($user_id){
+        $req = $this->bddLink->prepare("SELECT * FROM as_events_calendrier WHERE date = CURRENT_DATE() and user_id = ?");
+        $req->bindparam(1,$user_id);
+        $req->execute();
+        $res = $req->fetchAll();
+        return $res;
     }
 
 }

@@ -16,7 +16,14 @@ foreach($bibliotheques as $bibli){
         <section class="EDT-Accueil">
             <h2>Emploi du temps</h2>
             <section class="lienEDT">
-                <p> a intégré </p>
+                <?php
+                $events = $db -> getTodaysEvents($_SESSION["user_id"]);
+                if(empty($events)){
+                    echo "<p>Il n'y a pas d'évenement prévu aujourd'hui.</p>";
+                }else{
+                foreach($events as $e){
+                    echo "<section class = 'dash-event'><h3>".$e["titre"]."</h3><p>".$e["heure_debut"]."</p><p>".$e["heure_fin"]."</p></section>";
+                }}?>
             </section>
         </section>
         
@@ -24,7 +31,7 @@ foreach($bibliotheques as $bibli){
         <section class="Docs-Accueil">
             <section class="lienDocs">
                 <?php 
-                $db = new Mypdo();
+                
                 $documents = $db->recentDocument($_SESSION['user_id']);
                 echo '<h2>Documents récemment consultés</h2>';
                 include 'presentationDocuments.php';?>

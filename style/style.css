@@ -26,7 +26,7 @@ main {
 }
 
 .container {
-  width: 100%;
+  width: 80vw;
   padding: 30px;
 }
 
@@ -330,7 +330,7 @@ a:has(.profil-container-info) {
 }
 
 #map {
-  width: 450px;
+  width: auto;
   height: 300px;
   margin: 0 auto;
   border-radius: 12px;
@@ -402,7 +402,6 @@ a:has(.profil-container-info) {
   color: #fff;
 }
 
-
 .add-panel,
 .group-button {
   background-color: #5c02bd;
@@ -414,6 +413,16 @@ a:has(.profil-container-info) {
 }
 
 .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal2 {
   display: none;
   position: fixed;
   inset: 0;
@@ -1262,4 +1271,35 @@ p{
 
 .conversation-header h2 {
     margin: 0;
+}
+
+/*Signalements*/
+.report {
+  width: 90%;
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  color: #333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  
+}
+a{
+  text-decoration: none;
+}
+
+.dash-event{
+  padding : 10px;
+  box-shadow: 0 1px 10px #000000;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #5c02bd,#2575fc ) ;
+}
+.dash-event *{
+  color : white;
+  display : inline;
+  padding-right: 10px;
 }

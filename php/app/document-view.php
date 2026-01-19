@@ -22,9 +22,9 @@ require_once '../pdo.php';
                     <h1><?php echo htmlspecialchars($doc['doc_name']); ?></h1>
 
                     <section class="doc-meta">
-                        <span class="badge subject"><?php echo htmlspecialchars($doc['level_name']); ?></span>
-                        <span class="badge level"><?php echo htmlspecialchars($doc['subject_name']); ?></span>
-                        <span class="badge type"><?php echo htmlspecialchars($doc['doc_type_name'] ?? ''); ?></span>
+                        <span class="badge subject"><?php echo htmlspecialchars(mb_convert_encoding($doc['level_name'], 'UTF-8', 'ISO-8859-1')); ?></span>
+                        <span class="badge level"><?php echo htmlspecialchars(mb_convert_encoding($doc['subject_name'], 'UTF-8', 'ISO-8859-1')); ?></span>
+                        <span class="badge type"><?php echo htmlspecialchars(mb_convert_encoding($doc['doc_type_name'], 'UTF-8', 'ISO-8859-1') ?? ''); ?></span>
                         <span class="date">Publié le : <?php echo date("d/m/Y", strtotime($doc['doc_date'])); ?></span>
                         <a href="document-report.php?id=<?php echo htmlspecialchars($docId);?>"><i class = "fa-solid fa-flag" id="reportflag"></i></a>
                     </section>

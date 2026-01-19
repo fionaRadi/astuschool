@@ -1,36 +1,95 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const wsUrl = 'ws://localhost:8080';
+    const msgContainer = document.querySelector('.msg');
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const destinationId = urlParams.get('destination');
 
+    if (!destinationId) return;
 
-function refreshMessages() {
-    // On utilise l'URL actuelle qui contient déjà le paramètre ?destination=ID
-    fetch(window.location.href)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Erreur réseau');
-            }
-            return response.text();
-        })
-        .then(html => {
-            // On convertit le texte HTML reçu en document DOM manipulable
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            
-            // On récupère la nouvelle section de messages et l'actuelle
-            const newMsgSection = doc.querySelector('.msg');
-            const currentMsgSection = document.querySelector('.msg');
+    let conn;
 
-            // Si les sections existent
-            if (newMsgSection && currentMsgSection) {
-                // On ne met à jour que si le contenu a changé (évite les clignotements)
-                if (newMsgSection.innerHTML !== currentMsgSection.innerHTML) {
-                    currentMsgSection.innerHTML = newMsgSection.innerHTML;
+    function initWebSocket() {
+        conn = new WebSocket(wsUrl);
+
+        conn.onopen = function(e) {
+            console.log("Connexion WebSocket établie !");
+        };
+
+        conn.onmessage = function(e) {
+            try {
+                const data = JSON.parse(e.data);
+                
+                // Vérification du type et de si le message concerne cette conversation
+                if (data.type === 'chat' && (data.author_id == destinationId || data.dest_id == destinationId)) {
                     
-                    // Optionnel : Scroller automatiquement vers le bas pour voir le dernier message
-                    // currentMsgSection.scrollTop = currentMsgSection.scrollHeight;
+                    const p = document.createElement('p');
+                    
+                    // Si l'auteur est le destinataire de la page (l'ami), c'est msg_1 (gauche)
+                    p.className = (data.author_id == destinationId) ? 'msg_1' : 'msg_2';
+                    p.textContent = data.message;
+                    
+                    if (msgContainer) {
+                        msgContainer.appendChild(p);
+                        msgContainer.appendChild(document.createElement('br'));
+                        msgContainer.scrollTop = msgContainer.scrollHeight;
+                    }
                 }
+            } catch (error) {
+                console.error("Erreur parsing message WebSocket:", error);
             }
-        })
-        .catch(error => console.error('Erreur lors de la récupération des messages:', error));
-}
+        };
 
-// Exécuter la fonction toutes les 3000 millisecondes (3 secondes)
-setInterval(refreshMessages, 3000);
+        conn.onerror = function(e) {
+            console.error("Erreur WebSocket:", e);
+        };
+        
+        // Rendre la connexion accessible globalement pour l'envoi de messages
+        window.chatConnection = conn;
+    }
+
+    initWebSocket();
+
+    // GESTION DE L'ENVOI DU MESSAGE
+    const form = document.querySelector('.saisie');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Empêche le rechargement de la page
+            
+            const input = this.querySelector('input[name="content"]');
+            if (!input) return;
+            const message = input.value;
+            
+            if (!message.trim()) return;
+
+            // 1
+            // Envoyer au WebSocket (pour le temps réel)
+            if (conn && conn.readyState === WebSocket.OPEN) {
+                const data = {
+                    type: 'chat',
+                    author_id: myId, // Variable définie dans message_details.php
+                    dest_id: destinationId,
+                    message: message
+                };
+                conn.send(JSON.stringify(data));
+            } else {
+                console.error("WebSocket non connecté, message non envoyé en temps réel");
+            }
+
+            // 2
+            // Sauvegarder en Base de Données via AJAX
+            const formData = new FormData();
+            formData.append('content', message);
+            formData.append('ajax', '1'); // Dit au PHP que c'est de l'AJAX
+
+            fetch(window.location.href, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(res => console.log("Réponse serveur:", res)); // Affiche les erreurs PHP éventuelles
+
+            input.value = ''; // Vider le champ
+        });
+    }
+});

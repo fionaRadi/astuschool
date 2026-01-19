@@ -1,5 +1,22 @@
-<?php require_once 'header.php';
+<?php 
 require_once '../pdo.php';
+require_once 'header.php';
+$db = new Mypdo();
+
+if (isset($_POST['add_event'])) {
+    $db->addCalendarEvent($_SESSION["user_id"],$_POST['titre'], $_POST['date'], $_POST['heure_debut'], $_POST['heure_fin']);
+    header("Location: calendar.php?success=1");
+    exit;
+}
+
+
+
+
+
+
+/* pour le fonctionement des evenements */
+
+
 $month = date('m');
 $year = date('Y');
 
@@ -7,17 +24,7 @@ $firstDay = strtotime("$year-$month-01");
 $daysInMonth = date('t', $firstDay);
 $startWeek = date('N', $firstDay);
 
-$db = new Mypdo();
-    
-/* pour le fonctionement des evenements */
-
-if (isset($_POST['add_event'])) {
-    $db->addCalendarEvent($_POST['titre'], $_POST['date'], $_POST['heure_debut'], $_POST['heure_fin']);
-}
-
-$events = $db->getCalendarEvents();
-
-
+$events = $db->getCalendarEvents($_SESSION["user_id"]);
     ?>
 
 <div class="text-header">
@@ -44,6 +51,19 @@ $events = $db->getCalendarEvents();
             </form>
         </div>
     </div>
+
+    <div class="modal2" id="modal2">
+        <div class="modal-content">
+            <h3>Creer un groupe</h3>
+            <form method="post" action="">
+                <!-- <section class="search-bar-container">
+                    <input type="text" id="user-search-input" placeholder="Rechercher un utilisateur pour discuter...">
+                    <div id="search-results-container">
+                    </div>
+                </section> -->
+                <button type="submit" name="add_event">Ajouter</button>
+            </form>
+        </div>
 
 
     <div class="calendar-header">
