@@ -48,13 +48,19 @@ require_once '../pdo.php';
                 <hr>
                 <?php 
                     if($_SESSION['user_id'] == $doc['author_id'] || $db->getAccountType($_SESSION['user_id'])=="admin"){
-                        ?><form method="POST"><input type="text" class="invisible" name = "suppr" value="suppr"></input><button type=submit>Supprimer le document</button></form>
+                        ?>
+                        <form action="document-view-back.php" method="GET">
+                            <input type="text" class="invisible" name="id" value=<?php echo $_GET["id"]?>>    
+                            <input type="text" class="invisible" name="action" value="suppr"><button type="submit">🗑️ Supprimer le document</button>
+                        </form>
+                        <form action="document-view-back.php" method="GET" >
+                            <input type="text" class="invisible" name="id" value=<?php echo $_GET["id"]?>>
+                            <input type="text" class="invisible" name="action" value="modif"><button type="submit">✏️ Modifier le document</button>
+                        </form>
                     <?php    
-                        if(!empty($_POST)){
-                        $db -> deleteDocument($docId);
-                        header("Location:./documents.php");
-                        }
-                    }?>
+                        
+                    }
+                    ?>
                 <section class="doc-actions">
                     <button onclick="history.back()">← Retour</button>
                 </section>
