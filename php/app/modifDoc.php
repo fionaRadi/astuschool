@@ -11,7 +11,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 <main>
 <h1><?php echo isset($doc) && $doc ? 'Modifier le document' : 'Nouveau document'; ?></h1>
 <section class="panel">
-    <form action="newDocument-Back.php" method="POST" enctype="multipart/form-data" id="newdoc">
+    <form action="modifDoc-Back.php?id=<?php echo $docId?>" method="POST" enctype="multipart/form-data" id="newdoc">
         <?php if (!empty($doc['doc_id'])): ?>
             <input type="hidden" name="doc_id" value="<?php echo htmlspecialchars($doc['doc_id']); ?>">
         <?php endif; ?>

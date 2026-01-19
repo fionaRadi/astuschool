@@ -51,11 +51,11 @@ require_once '../pdo.php';
                         ?>
                         <form action="document-view-back.php" method="GET">
                             <input type="text" class="invisible" name="id" value=<?php echo $_GET["id"]?>>    
-                            <input type="text" class="invisible" name="action" value="suppr"><button type="submit">🗑️ Supprimer le document</button>
+                            <input type="text" class="invisible" name="action" value="suppr"><button type="submit">Supprimer le document</button>
                         </form>
                         <form action="document-view-back.php" method="GET" >
                             <input type="text" class="invisible" name="id" value=<?php echo $_GET["id"]?>>
-                            <input type="text" class="invisible" name="action" value="modif"><button type="submit">✏️ Modifier le document</button>
+                            <input type="text" class="invisible" name="action" value="modif"><button type="submit">Modifier le document</button>
                         </form>
                     <?php    
                         

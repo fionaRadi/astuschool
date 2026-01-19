@@ -55,7 +55,10 @@ class Mypdo
         $user = $stmt->fetch();
         return $user;
     }
-
+    function modifDocument($id,$title, $study_level, $subject, $content, $doc_type){
+        $stmt = $this->bddLink->prepare("UPDATE as_document SET doc_name= ?,study_level_id=?,subject_id=?,doc_content=?,doc_type_id=? WHERE doc_id = ?");
+        $stmt->execute([$title,$study_level,$subject,$content,$doc_type,$id]);
+    }
     // Retrieves all users excluding the one with the specific email
     function getUsersExcludingEmail($email){
         $sql = "SELECT * FROM as_user WHERE email NOT LIKE ?";
