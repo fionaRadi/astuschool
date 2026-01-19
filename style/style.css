@@ -422,15 +422,6 @@ a:has(.profil-container-info) {
   z-index: 2000;
 }
 
-.modal2 {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  justify-content: center;
-  align-items: center;
-  z-index: 2000;
-}
 
 .modal-content {
   background: white;
@@ -465,22 +456,10 @@ h1 {
   padding: 20px;
   width: fit-content;
   margin: -60px auto 20px;
-  /* 👈 clé du chevauchement */
+  /* Test pour le chevauchement --> a voir car ça ne marche pas pour l'instant */
   display: flex;
   gap: 15px;
 }
-
-/* A voir si vraiment utile */
-/* @keyframes popup {
-  from {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-} */
 
 
 

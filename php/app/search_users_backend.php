@@ -2,6 +2,7 @@
 session_start();
 require_once '../pdo.php';
 
+
 header('Content-Type: application/json');
 
 if (!isset($_SESSION['user_id'])) {

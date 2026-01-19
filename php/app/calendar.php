@@ -9,7 +9,22 @@ if (isset($_POST['add_event'])) {
     exit;
 }
 
+if (isset($_POST['add_group_event'])) {
+    $userIds = explode(',', $_POST['user_ids']);
 
+    foreach ($userIds as $userId) {
+        $db->addCalendarEvent(
+            $userId,
+            $_POST['titre'],
+            $_POST['date'],
+            $_POST['heure_debut'],
+            $_POST['heure_fin']
+        );
+    }
+
+    header("Location: calendar.php?group_success=1");
+    exit;
+}
 
 
 
@@ -52,19 +67,27 @@ $events = $db->getCalendarEvents($_SESSION["user_id"]);
         </div>
     </div>
 
-    <div class="modal2" id="modal2">
+    <div class="modal" id="modalGroup">
         <div class="modal-content">
             <h3>Creer un groupe</h3>
             <form method="post" action="">
-                <!-- <section class="search-bar-container">
+                <section class="search-bar-container">
                     <input type="text" id="user-search-input" placeholder="Rechercher un utilisateur pour discuter...">
                     <div id="search-results-container">
                     </div>
-                </section> -->
-                <button type="submit" name="add_event">Ajouter</button>
+                </section> 
+
+                <input type="text" name="titre" placeholder="Nom de l'événement" required>
+                <input type="date" name="date" required>
+                <input type="time" name="heure_debut" required>
+                <input type="time" name="heure_fin" required>
+
+                <div id="selected-users"></div>
+                <input type="hidden" name="user_ids" id="user-ids-input">               
+                <button type="submit" name="add_group_event">Ajouter</button>
             </form>
         </div>
-
+    </div>
 
     <div class="calendar-header">
         <button id="prev-month">←</button>
@@ -88,8 +111,11 @@ $events = $db->getCalendarEvents($_SESSION["user_id"]);
 </div>
 <script>
   const events = <?= json_encode($events) ?>;
+  const currentUserId = <?= $_SESSION['user_id'] ?>;
+   const currentUserName = "<?= addslashes($_SESSION['username']) ?>";
 </script>
 <script src="../../javascript/calendar.js"></script>
+
 </body>
 </html>
 
