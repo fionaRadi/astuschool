@@ -143,7 +143,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (u.id !== currentUserId) {
                 const removeBtn = document.createElement('button');
                 removeBtn.type = 'button';
-                removeBtn.textContent = 'x';
+                const icon = document.createElement("i")
+                icon.classList.toggle("fa-solid");
+                icon.classList.toggle("fa-x");
+                removeBtn.appendChild(icon);
                 removeBtn.addEventListener('click', () => {
                     selectedUsers = selectedUsers.filter(user => user.id !== u.id);
                     updateSelectedUsers();

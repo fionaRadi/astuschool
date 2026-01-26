@@ -1282,3 +1282,20 @@ a{
   display : inline;
   padding-right: 10px;
 }
+
+.selected-user{
+  display : flex;
+  flex-direction : row;
+}
+
+.selected-user button{
+  background-color: transparent;
+  width:5%;
+  height:fit-content;
+}
+
+.selected-user button i{
+  position : relative;
+  bottom:20px;
+  color:crimson;
+}
