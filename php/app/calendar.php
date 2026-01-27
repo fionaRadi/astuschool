@@ -10,17 +10,25 @@ if (isset($_POST['add_event'])) {
 }
 
 if (isset($_POST['add_group_event'])) {
+    $group = $db->addGroup($_POST["titre"],$_SESSION["user_id"]);
     $userIds = explode(',', $_POST['user_ids']);
-
+    $db->addCalendarEvent(
+        $_SESSION["user_id"],
+        $_POST['titre'],
+        $_POST['date'],
+        $_POST['heure_debut'],
+        $_POST['heure_fin'],
+        $group["group_id"]
+    );
+    
     foreach ($userIds as $userId) {
-        $db->addCalendarEvent(
-            $userId,
-            $_POST['titre'],
-            $_POST['date'],
-            $_POST['heure_debut'],
-            $_POST['heure_fin']
-        );
-    }
+        if($userId != $_SESSION["user_id"]){
+            $db -> addNotification ($_SESSION["user_id"], $userId, "php/app/calendar.php?page=calendar&id=".$group["group_id"], "souhaite vous ajouter dans un groupe");
+            $db->addGroupMember($userId,$group["group_id"],0);
+        }
+        else{
+            $db->addGroupMember($userId,$group["group_id"],1);
+        } }
 
     header("Location: calendar.php?group_success=1");
     exit;
@@ -47,6 +55,52 @@ $events = $db->getCalendarEvents($_SESSION["user_id"]);
     <p>Organisez vos cours et groupes de révision</p>
 </div>
 
+<?php
+if(isset($_GET["id"])){
+    $st = $db -> getBddLink()-> prepare("SELECT * FROM as_group_member WHERE group_id=? AND user_id = ?");
+    $int = intval($_GET["id"]);
+    $st -> bindparam(1,$int);
+    $st -> bindparam(2,$_SESSION["user_id"]);    
+    $st ->execute();
+    $gr = $st->fetch();
+    if($gr["accepted"]==0){
+        $st = $db -> getBddLink()-> prepare("SELECT * FROM as_study_group WHERE group_id=?");
+        $int = intval($_GET["id"]);
+        $st -> bindparam(1,$int);
+        $st ->execute();
+        $gr = $st->fetch();
+        $st = $db -> getBddLink()-> prepare("SELECT * FROM as_events_calendrier WHERE group_id=?");
+        $int = intval($_GET["id"]);
+        $st -> bindparam(1,$int);
+        $st ->execute();
+        $evt = $st->fetch();
+        echo "<div class='actions-card'><h3>Voulez-vous rejoindre le groupe ".$gr["group_name"]."?</h3><form method='POST'><input type=text name='choice' value='oui' class='invisible'/><button name='y'>Oui</button></form><form method='POST'><input type=text name='choice' value='non' class='invisible'/><button name='n'>Non</button></form></div>";
+        if($_POST && $_POST['choice']=="oui"){
+            $st = $db -> getBddLink()-> prepare("UPDATE as_group_member SET accepted = 1 WHERE group_id = ? AND user_id = ?");
+            $int = intval($_GET["id"]);
+            $st -> bindparam(1,$int);
+            $st -> bindparam(2,$_SESSION["user_id"]);
+            $st ->execute();
+            $db->addCalendarEvent(
+            $_SESSION["user_id"],
+            $evt['titre'],
+            $evt['date'],
+            $evt['heure_debut'],
+            $evt['heure_fin'],
+            $evt["group_id"]);
+            
+        }else{
+            $st = $db -> getBddLink()-> prepare("UPDATE as_group_member SET accepted = -1 WHERE group_id = ? AND user_id = ?");
+            $int = intval($_GET["id"]);
+            $st -> bindparam(1,$int);
+            $st -> bindparam(2,$_SESSION["user_id"]);
+            $st ->execute();
+        }
+        header("Refresh:0");
+        }
+
+}
+?>
 
 <div class="actions-card">
     <div class="add-panel" id="openModal"><h3>Ajouter Cours</h3></div>

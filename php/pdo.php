@@ -711,13 +711,30 @@ class Mypdo
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
-
+    function addGroupMember($id_u,$id_g,$nb){
+        $stmt = $this->bddLink->prepare("INSERT INTO as_group_member VALUES (?,?,?)");
+        $stmt->bindparam(1,$id_u);
+        $stmt ->bindparam(2,$id_g);
+        $stmt->bindparam(3,$nb);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+    function addGroup($name,$creator_id){
+        $stmt = $this->bddLink->prepare("INSERT INTO as_study_group(group_name,creator_id) VALUES (?,?)");
+        $stmt->bindparam(1,$name);
+        $stmt->bindparam(2,$creator_id);
+        $stmt->execute();
+        $stmt = $this->bddLink->prepare("SELECT * FROM as_study_group WHERE group_name = ? ORDER BY group_name DESC");
+        $stmt->bindparam(1,$name);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
 
     // Adds a calendar event
     
-    function addCalendarEvent($user_id,$titre, $date, $heure_debut, $heure_fin){
-        $sql = "INSERT INTO as_events_calendrier (user_id,titre, date, heure_debut, heure_fin)
-                VALUES (:id,:titre, :date, :heure_debut, :heure_fin)";
+    function addCalendarEvent($user_id,$titre, $date, $heure_debut, $heure_fin,$g_id=null){
+        $sql = "INSERT INTO as_events_calendrier (user_id,titre, date, heure_debut, heure_fin,group_id)
+                VALUES (:id,:titre, :date, :heure_debut, :heure_fin, :group_id)";
 
         $stmt = $this->bddLink->prepare($sql);
         $stmt->execute([
@@ -725,7 +742,8 @@ class Mypdo
             ':titre' => $titre,
             ':date' => $date,
             ':heure_debut' => $heure_debut,
-            ':heure_fin' => $heure_fin
+            ':heure_fin' => $heure_fin,
+            ':group_id' => $g_id
         ]);
     }
 
