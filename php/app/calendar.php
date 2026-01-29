@@ -75,7 +75,8 @@ if(isset($_GET["id"])){
         $st ->execute();
         $evt = $st->fetch();
         echo "<div class='actions-card'><h3>Voulez-vous rejoindre le groupe ".$gr["group_name"]."?</h3><form method='POST'><input type=text name='choice' value='oui' class='invisible'/><button name='y'>Oui</button></form><form method='POST'><input type=text name='choice' value='non' class='invisible'/><button name='n'>Non</button></form></div>";
-        if($_POST && $_POST['choice']=="oui"){
+        if(!empty($_POST)){
+        if($_POST['choice']=="oui"){
             $st = $db -> getBddLink()-> prepare("UPDATE as_group_member SET accepted = 1 WHERE group_id = ? AND user_id = ?");
             $int = intval($_GET["id"]);
             $st -> bindparam(1,$int);
@@ -88,6 +89,7 @@ if(isset($_GET["id"])){
             $evt['heure_debut'],
             $evt['heure_fin'],
             $evt["group_id"]);
+            header("Location: calendar.php?group_success=1");
             
         }else{
             $st = $db -> getBddLink()-> prepare("UPDATE as_group_member SET accepted = -1 WHERE group_id = ? AND user_id = ?");
@@ -95,9 +97,10 @@ if(isset($_GET["id"])){
             $st -> bindparam(1,$int);
             $st -> bindparam(2,$_SESSION["user_id"]);
             $st ->execute();
+            header("Location: calendar.php?group_success=1");
         }
-        header("Refresh:0");
         }
+    }
 
 }
 ?>
