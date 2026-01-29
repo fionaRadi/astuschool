@@ -1,0 +1,20 @@
+# On utilise une image Node.js récente
+image: node:latest
+
+stages:
+  - deploy
+
+deploy_to_vercel:
+  stage: deploy
+  only:
+    - master  # /!\ REMPLACE par 'master' si ta branche s'appelle master
+  script:
+    # 1. On utilise npx pour éviter les problèmes de commande non reconnue
+    # 2. On récupère les réglages de Vercel (en utilisant tes variables secrètes)
+    - npx vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    
+    # 3. On build le projet (Vercel va compiler ton HTML/JS)
+    - npx vercel build --prod --token=$VERCEL_TOKEN
+    
+    # 4. On envoie le résultat final sur les serveurs de Vercel
+    - npx vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
