@@ -78,11 +78,12 @@
                     }
                 }
             ?>
-            
-            <i onclick="toggleNotifications()" class="fa-regular fa-bell"></i>
-            <?php if($unreadCount > 0): ?>
+            <section id="notif">
+                <?php if($unreadCount > 0): ?>
                 <span class="notif-badge"><?php echo $unreadCount; ?></span>
             <?php endif; ?>
+            <i onclick="toggleNotifications()" class="fa-regular fa-bell"></i>
+            
             <div id="notifDropdown" class="notif-dropdown"> 
                 <div class="notification-container">
                     <?php if($notifications): ?>
@@ -97,7 +98,7 @@
                     <?php endif; ?>
                 </div>
             </div>
-
+            </section>
             <a href="../logout.php">
                 <i class="fa-solid fa-right-from-bracket"></i>
             </a>
