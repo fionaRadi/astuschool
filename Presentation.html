@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>App Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    
+    html {
+        scroll-behavior: smooth;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 25px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    header nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      background: white;
+      color: #c83cb9;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5a4fcf, #ff4aa2);
+      display: flex;
+      align-items: center;
+      padding: 120px 80px;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 50%;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      margin-right: 15px;
+      padding: 12px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .primary {
+      background: white;
+      color: #ff4aa2;
+    }
+
+    .secondary {
+      border: 2px solid white;
+      color: white;
+    }
+
+    .hero-image {
+      max-width: 50%;
+      text-align: right;
+    }
+
+    .hero-image img {
+      width: 260px;
+      margin-left: 20px;
+      filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 80px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .feature-box {
+      padding: 40px 25px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .feature-box h3 {
+      margin: 20px 0 10px;
+      font-size: 20px;
+    }
+
+    .feature-box p {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* DATA SECTION */
+    .data {
+      padding: 80px;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .data img {
+      width: 300px;
+    }
+
+    .data h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .data p {
+      font-size: 15px;
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .data a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #ff4aa2;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content,
+      .hero-image {
+        max-width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .data {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <strong style="color:white;">MyApp</strong>
+  <nav>
+    <a href="Presentation.html">Home</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+    <a href="#" class="btn">S'inscrire</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Une application pour<br>organiser sa réussite.</h1>
+    <p>
+      Organiser vos cours, votre emploi du temps et trouvez des amis de 
+      travail avec Astuschool.
+    </p>
+    <div class="hero-buttons">
+      <a href="index.html" class="primary">S'inscrire</a>
+      <a href="#contact" class="secondary">Nous contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://via.placeholder.com/260x520" alt="App screen">
+    <img src="https://via.placeholder.com/260x520" alt="App screen">
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="feature-box">
+    <h3>Partagez des documents</h3>
+    <p>Partagez vos documents avec les autres utilisateurs, 
+        et consulter ceux dont vous avez besoins .</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>Gérez votre Planning</h3>
+    <p>Plannifiez vos révisions et évenements à l'avance.
+        Reservez des salles de révisions en groupes.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>Conversez avec des amis</h3>
+    <p>Ajoutez des amis et rejoignez des groupes pour 
+        s'entraider et travailler efficacement.</p>
+  </div>
+</section>
+
+<section class="data">
+  <img src="https://via.placeholder.com/300x600" alt="App data">
+  <div>
+    <h2>Easy to manage<br>Your all data by this app</h2>
+    <p>
+      Oxford hunky dory chinwag old boy crikey geeza cheeky
+      bugger blower.
+    </p>
+    <a href="#">Explore More →</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Easy to manage<br>Your all data by this app</h2>
+    <p>
+      Oxford hunky dory chinwag old boy crikey geeza cheeky
+      bugger blower.
+    </p>
+    
+  </div>
+</section>
+
+</body>
+</html>

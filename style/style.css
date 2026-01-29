@@ -1,3 +1,11 @@
+/* Presentation*/
+
+.presentation-container {
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
 /* Authentification*/
 body {
   margin-top: 6em;
