@@ -455,7 +455,8 @@ h1 {
   border-radius: 20px;
   padding: 20px;
   width: fit-content;
-  margin: -60px auto 20px;
+  margin: 20px;
+  justify-self: center;
   /* Test pour le chevauchement --> a voir car ça ne marche pas pour l'instant */
   display: flex;
   gap: 15px;
