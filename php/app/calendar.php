@@ -10,7 +10,7 @@ if (isset($_POST['add_event'])) {
 }
 
 if (isset($_POST['add_group_event'])) {
-    $group = $db->addGroup($_POST["titre"],$_SESSION["user_id"]);
+    $group = $db->addGroup($_POST["titre"],$_POST["desc"],$_SESSION["user_id"]);
     $userIds = explode(',', $_POST['user_ids']);
     $db->addCalendarEvent(
         $_SESSION["user_id"],
@@ -19,8 +19,7 @@ if (isset($_POST['add_group_event'])) {
         $_POST['heure_debut'],
         $_POST['heure_fin'],
         $group["group_id"]
-    );
-    
+    );    
     foreach ($userIds as $userId) {
         if($userId != $_SESSION["user_id"]){
             $db -> addNotification ($_SESSION["user_id"], $userId, "php/app/calendar.php?page=calendar&id=".$group["group_id"], "souhaite vous ajouter dans un groupe");
@@ -134,7 +133,8 @@ if(isset($_GET["id"])){
                     </div>
                 </section> 
 
-                <input type="text" name="titre" placeholder="Nom de l'événement" required>
+                <input type="text" name="titre" placeholder="Nom de l'événement *" required>
+                <textarea maxlength="255" name="desc" placeholder="Description de l'événement (255 caractères max)" required></textarea>
                 <input type="date" name="date" required>
                 <input type="time" name="heure_debut" required>
                 <input type="time" name="heure_fin" required>
