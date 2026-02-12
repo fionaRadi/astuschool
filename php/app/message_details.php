@@ -9,21 +9,40 @@ if(isset($_POST["content"])){
     
     if(!empty($content)) {
         $db->addMessage($content, $userId, $friendId);
-        $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
+        if(!str_contains($friendId,"g")){
+            $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
+        }else{
+            $sql = "SELECT * FROM as_group_member WHERE group_id = ? AND accepted = 1";
+            $stmt = $this->bddLink->prepare($sql);
+            $stmt->execute([substr($friendId,1)]);
+            $members = $stmt -> fetchAll();
+            foreach($members as $row){
+                $db->addNotification($userId, $row["user_id"],'php/app/message_details.php?destination='.$friendId, 'nouveau message recu.');
+            }
+        }
     }
 }
 ?>
 <body>
     <section class ="panel">
         <?php
+        if (!str_contains($friendId,"g")){
         $friendUser = $db->getUserByID($friendId);
         $picPath = $db->getImageByUserId($friendId);
         echo "<a href='profil.php?id=".$friendId."' class='no-style-link conversation-header'>";
         echo "<img src='../../image/ProfilImage/".$picPath."' alt='Profil' class='profile-pic-header'>";
         echo "<h2>".$friendUser["username"]."</h2>";
-        echo "</a>";
+        echo "</a>";}
+        else{
+           $group = substr($friendId,1);
+           $friendUser = $db->getGroupByID($group);
+            echo "<h2>".$friendUser["group_name"]."</h2>";
+ 
+        }
         echo "<section class = 'msg'>";
-        $db->getMessages();
+        if (!str_contains($friendId,"g")){
+        $db->getMessages();}
+        else{$db->getGroupMessages(substr($friendId,1));}
         echo "</section>";
         ?>
         <form class="saisie" method="POST">
