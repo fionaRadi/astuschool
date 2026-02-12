@@ -1,6 +1,7 @@
 <?php include('header.php'); 
 $_SESSION["current_page"] = "messages";?>
 <script src="../../javascript/search_users.js"></script>
+<script src="../../javascript/messageTuto.js" defer></script>
 <body>
 <h1>Messages</h1>
 <section class="panel">

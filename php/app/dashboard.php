@@ -5,10 +5,18 @@ include_once '../pdo.php';
 $db = new Mypdo() ;
 $bibliotheques = $db->getCoordonnees();
 
+$markers = [];
 foreach($bibliotheques as $bibli){
     $markers[] = ["lat" => $bibli["latitude"], "lng" => $bibli["longitude"], "name" => $bibli["name"]];
 }
 
+?>
+<?php
+$user = $db->getUserById($_SESSION['user_id']);
+if(isset($user) && $user['new_account'] == 1){
+    echo '<script src="../../javascript/dashboardTuto.js?v=' . time() . '" defer></script>';
+    $db -> setNotNewAccount($_SESSION['user_id']);
+}
 ?>
 
 
@@ -62,7 +70,4 @@ foreach($bibliotheques as $bibli){
             </script>
         </section>
 </section>
-</main>
-</body>
-</html>
-<?php include 'footer.php'; 
+<?php include 'footer.php'; ?>

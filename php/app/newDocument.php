@@ -1,5 +1,6 @@
 <?php include_once 'header.php';
 $db = new Mypdo();?> 
+<script src="../../javascript/creationDocTuto.js" defer></script>
 <main>
 <h1>Nouveau document</h1>
 <section class="panel">

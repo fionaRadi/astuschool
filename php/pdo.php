@@ -17,7 +17,7 @@ class Mypdo
 
             //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029");            
 
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=base;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -87,7 +87,7 @@ class Mypdo
     // Registers a new user in the database
     function addUser($username, $email, $password, $account_type){
         $password = password_hash($password, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO as_user (username, email, password, account_type) VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO as_user (username, email, password, account_type, new_account) VALUES (?, ?, ?, ?, 1)";
         $stmt = $this->bddLink->prepare($sql);
         return $stmt->execute([$username, $email, $password, $account_type]);
     }
@@ -160,6 +160,13 @@ class Mypdo
         }
         return $imagePath;
     }
+
+    function setNotNewAccount($userId){
+        $sql = "UPDATE as_user SET new_account = 0 WHERE user_id = ?";
+        $stmt = $this->bddLink->prepare($sql); 
+        $stmt->execute([$userId]);
+        return $stmt;
+    }  
 
     // ---------------------------------------------------------
     // AUTHENTICATION & SECURITY
