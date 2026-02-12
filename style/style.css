@@ -318,9 +318,12 @@ a:has(.profil-container-info) {
 
 /*dashboard*/
 
+
 .panel {
   background: white;
   padding: 30px;
+  display : flex;
+  flex-direction : column;
   border-radius: 12px;
   text-align: center;
   margin: 0 auto;
