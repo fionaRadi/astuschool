@@ -4,9 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     const urlParams = new URLSearchParams(window.location.search);
     const destinationId = urlParams.get('destination');
-
     if (!destinationId) return;
-
     let conn;
 
     function initWebSocket() {
@@ -19,14 +17,15 @@ document.addEventListener('DOMContentLoaded', function() {
         conn.onmessage = function(e) {
             try {
                 const data = JSON.parse(e.data);
-                
+                console.log(data);
+                console.log(data.type === 'chat'  && (data.author_id == destinationId || data.dest_id == destinationId));
                 // Vérification du type et de si le message concerne cette conversation
-                if (data.type === 'chat' && (data.author_id == destinationId || data.dest_id == destinationId)) {
+                if (data.type === 'chat'  && (data.author_id == destinationId || data.dest_id == destinationId)) {
                     
                     const p = document.createElement('p');
                     
                     // Si l'auteur est le destinataire de la page (l'ami), c'est msg_1 (gauche)
-                    p.className = (data.author_id == destinationId) ? 'msg_1' : 'msg_2';
+                    p.className = (data.author_id == myId) ? 'msg_2' : 'msg_1';
                     p.textContent = data.message;
                     
                     if (msgContainer) {
