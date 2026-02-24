@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
         function showStep() {
             if (currentStep >= steps.length) {
-                window.location.href = 'documents.php';
+                window.location.href = 'dashboard.php';
                 return;
             }
 
@@ -45,12 +45,13 @@ document.addEventListener("DOMContentLoaded", function() {
                 bubble.style.top = (rect.bottom + window.scrollY + 10) + 'px';
                 bubble.style.left = (rect.left + window.scrollX) + 'px';
 
-                setTimeout(() => {
+                bubble.style.cursor = "pointer";
+                bubble.addEventListener("click", () => {
                     bubble.remove();
-                    element.style.border = originalBorder;
+                    element.style.border = "";
                     currentStep++;
                     showStep();
-                }, 4000);
+                });
             } else {
                 // Si l'élément n'est pas trouvé, on passe à l'étape suivante
                 currentStep++;
