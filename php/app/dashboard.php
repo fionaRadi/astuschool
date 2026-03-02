@@ -3,7 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 /**
- * Fonction pour forcer l’UTF-8 (corrige les caractères mal encodés)
+ * Fonction pour forcer l’UTF-8 (pour le bug sur les PC de l'IUT)
  */
 function cleanUtf8($string) {
     return mb_convert_encoding($string, 'UTF-8', 'UTF-8, ISO-8859-1, Windows-1252');
@@ -26,6 +26,7 @@ if (is_array($bibliotheques)) {
                 'lat'  => (float)$bibli['latitude'],
                 'lng'  => (float)$bibli['longitude'],
                 'name' => cleanUtf8($bibli['name'] ?? ''),
+                'adr' => cleanUtf8($bibli['address'] ?? ''),
                 'id'   => $bibli['id'] ?? null // on garde l'id pour la réservation
             ];
         }
@@ -77,31 +78,6 @@ if (is_array($bibliotheques)) {
         <!-- Conteneur carte -->
         <section id="map" style="height:400px; width:100%;"></section>
 
-        <!-- Fenêtre modale réservation -->
-        <div id="reservationModal" style="
-            display:none;
-            position:fixed;
-            top:50%;
-            left:50%;
-            transform:translate(-50%,-50%);
-            background:white;
-            padding:20px;
-            border:2px solid #444;
-            z-index:1000;
-        ">
-            <h3 id="modalBibli">Réserver une salle</h3>
-            <form id="reservationForm">
-                <input type="hidden" name="bibli_id" id="bibli_id">
-                <label>Salle :</label>
-                <input type="text" name="salle" required><br><br>
-                <label>Date :</label>
-                <input type="date" name="date" required><br><br>
-                <label>Heure :</label>
-                <input type="time" name="heure" required><br><br>
-                <button type="submit">Envoyer la réservation</button>
-                <button type="button" id="closeModal">Annuler</button>
-            </form>
-        </div>
 
         <script>
             const markers = <?= json_encode($markers, JSON_UNESCAPED_UNICODE) ?>;
@@ -114,48 +90,23 @@ if (is_array($bibliotheques)) {
 
 
 
-
-
-            // Références modal
-            const modal = document.getElementById('reservationModal');
+       
             const modalTitle = document.getElementById('modalBibli');
             const bibliIdInput = document.getElementById('bibli_id');
-            const closeModal = document.getElementById('closeModal');
+           
             const form = document.getElementById('reservationForm');
 
-            closeModal.addEventListener('click', () => modal.style.display = 'none');
+     
 
             markers.forEach(m => {
                 L.marker([m.lat, m.lng])
                     .addTo(map)
-                    .bindPopup(`<b>${m.name}</b><br><button onclick="openReservation(${m.id}, '${m.name.replace("'", "\\'")}')">Réserver une salle</button>`);
+                    .bindPopup(`<b>${m.name}</b></br><br>Adresse : ${m.adr}</br>`);
             });
 
-            function openReservation(id, name) {
-                modal.style.display = 'block';
-                modalTitle.textContent = "Réserver une salle à " + name;
-                bibliIdInput.value = id;
-            }
+            
 
-            // Envoi réservation
-            form.addEventListener('submit', function(e){
-                e.preventDefault();
-                const data = new FormData(form);
-
-                fetch('/php/api/reserveRoom.php', {
-                    method: 'POST',
-                    body: data
-                })
-                .then(resp => resp.json())
-                .then(res => {
-                    alert(res.message);
-                    if(res.success) modal.style.display = 'none';
-                })
-                .catch(err => {
-                    console.error(err);
-                    alert("Erreur lors de la réservation");
-                });
-            });
+            
 
         </script>
 

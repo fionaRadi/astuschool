@@ -794,7 +794,7 @@ class Mypdo
 
     // Retrieves coordinates of libraries
     function getCoordonnees(){
-        $sql = "SELECT longitude, latitude, name FROM as_library";
+        $sql = "SELECT longitude, latitude, address, name FROM as_library";
         $res = $this->bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
