@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.0
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1:3306
--- Généré le : mar. 10 fév. 2026 à 15:17
--- Version du serveur : 9.1.0
--- Version de PHP : 8.3.14
+-- Hôte : 127.0.0.1
+-- Généré le : jeu. 05 mars 2026 à 14:00
+-- Version du serveur : 10.4.32-MariaDB
+-- Version de PHP : 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `p2410537`
+-- Base de données : `astuschool`
 --
 
 -- --------------------------------------------------------
@@ -33,14 +33,6 @@ CREATE TABLE `as_calendar_event` (
   `date` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
---
--- Déchargement des données de la table `as_calendar_event`
---
-
-INSERT INTO `as_calendar_event` (`event_id`, `title`, `date`) VALUES
-(1, 'Rentrée Universitaire', '2023-09-04'),
-(2, 'Partiels Semestre 1', '2023-12-18');
-
 -- --------------------------------------------------------
 
 --
@@ -52,17 +44,6 @@ CREATE TABLE `as_consulted` (
   `doc_id` int(11) NOT NULL,
   `consult_date` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_consulted`
---
-
-INSERT INTO `as_consulted` (`user_id`, `doc_id`, `consult_date`) VALUES
-(1, 56, '2026-01-19 14:59:28'),
-(1, 57, '2026-01-19 14:28:40'),
-(4, 56, '2026-01-19 10:47:04'),
-(4, 57, '2026-01-19 10:50:51'),
-(5, 57, '2026-01-19 10:51:40');
 
 -- --------------------------------------------------------
 
@@ -81,27 +62,16 @@ CREATE TABLE `as_document` (
   `doc_content` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
---
--- Déchargement des données de la table `as_document`
---
-
-INSERT INTO `as_document` (`doc_id`, `doc_name`, `author_id`, `study_level_id`, `subject_id`, `doc_type_id`, `doc_date`, `doc_content`) VALUES
-(56, 'Tuto doc AstuSchool Maths 6', 1, 1, 1, 1, '2026-01-19 09:46:37', 'Pour ajouter un document, faut cliquer sur document'),
-(57, 'Un diapo qui n\'est pas le mien', 4, 7, 6, 1, '2026-01-19 09:50:23', 'YA TOUTES LES CORRECTIONS DANS LE DIAPORAMA POUR BIEN TRICHER\r\nNE ME REMERCIEZ PAS'),
-(58, 'Théorème de Pythagore', 5, 3, 1, 1, '2026-01-19 09:55:11', 'A² + B² = C²');
-
 -- --------------------------------------------------------
 
 --
 -- Structure de la table `as_doc_type`
 --
 
-DROP TABLE IF EXISTS `as_doc_type`;
-CREATE TABLE IF NOT EXISTS `as_doc_type` (
-  `doc_type_id` int NOT NULL AUTO_INCREMENT,
-  `doc_type_name` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  PRIMARY KEY (`doc_type_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `as_doc_type` (
+  `doc_type_id` int(11) NOT NULL,
+  `doc_type_name` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `as_doc_type`
@@ -126,9 +96,8 @@ CREATE TABLE `as_events_calendrier` (
   `titre` varchar(255) NOT NULL,
   `date` date NOT NULL,
   `heure_debut` time NOT NULL,
-  `heure_fin` time NOT NULL,
-  PRIMARY KEY (`id_event`)
-) ENGINE=InnoDB AUTO_INCREMENT=48 DEFAULT CHARSET=latin1;
+  `heure_fin` time NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -141,27 +110,17 @@ CREATE TABLE `as_friendship` (
   `user_id_2` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
---
--- Déchargement des données de la table `as_friendship`
---
-
-INSERT INTO `as_friendship` (`user_id_1`, `user_id_2`) VALUES
-(1, 4),
-(4, 5);
-
 -- --------------------------------------------------------
 
 --
 -- Structure de la table `as_friend_request`
 --
 
-DROP TABLE IF EXISTS `as_friend_request`;
-CREATE TABLE IF NOT EXISTS `as_friend_request` (
-  `friend_request_id` int NOT NULL AUTO_INCREMENT,
-  `requester_id` int NOT NULL,
-  `receiver_id` int NOT NULL,
-  PRIMARY KEY (`friend_request_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `as_friend_request` (
+  `friend_request_id` int(11) NOT NULL,
+  `requester_id` int(11) NOT NULL,
+  `receiver_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -247,24 +206,12 @@ INSERT INTO `as_library` (`library_id`, `name`, `address`, `latitude`, `longitud
 CREATE TABLE `as_message` (
   `message_id` int(11) NOT NULL,
   `message_content` varchar(200) NOT NULL,
-  `author_id` int DEFAULT NULL,
-  `dest_id` int DEFAULT NULL,
-  `group_id` int DEFAULT NULL,
-  `message_read` int NOT NULL,
-  `message_date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`message_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=latin1;
-
---
--- Déchargement des données de la table `as_message`
---
-
-INSERT INTO `as_message` (`message_id`, `message_content`, `author_id`, `dest_id`, `group_id`, `message_read`, `message_date`) VALUES
-(1, 'bonjour', 4, 1, NULL, 0, '2026-01-18 22:30:14'),
-(2, 'Bonjour', 4, 1, NULL, 0, '2026-01-18 22:50:04'),
-(3, 'Salut', 1, 4, NULL, 0, '2026-01-18 22:50:19'),
-(4, 'Au revoir', 1, 4, NULL, 0, '2026-01-19 13:30:31'),
-(7, 'Holà', 5, 4, NULL, 0, '2026-02-09 19:48:18');
+  `author_id` int(11) DEFAULT NULL,
+  `dest_id` int(11) DEFAULT NULL,
+  `group_id` int(11) DEFAULT NULL,
+  `message_read` int(11) NOT NULL,
+  `message_date` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -272,28 +219,15 @@ INSERT INTO `as_message` (`message_id`, `message_content`, `author_id`, `dest_id
 -- Structure de la table `as_notification`
 --
 
-DROP TABLE IF EXISTS `as_notification`;
-CREATE TABLE IF NOT EXISTS `as_notification` (
-  `notification_id` int NOT NULL AUTO_INCREMENT,
-  `notification_description` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `notification_link` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+CREATE TABLE `as_notification` (
+  `notification_id` int(11) NOT NULL,
+  `notification_description` varchar(200) NOT NULL,
+  `notification_link` varchar(200) NOT NULL,
   `notification_read` tinyint(1) NOT NULL,
-  `requester_user_id` int NOT NULL,
-  `receiver_user_id` int NOT NULL,
-  `notification_date` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`notification_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Déchargement des données de la table `as_notification`
---
-
-INSERT INTO `as_notification` (`notification_id`, `notification_description`, `notification_link`, `notification_read`, `requester_user_id`, `receiver_user_id`, `notification_date`) VALUES
-(2, 'a accepté votre demande d\'ami.', 'php/app/profil.php?id=4', 1, 4, 1, '2026-01-18 22:29:42'),
-(4, 'nouveau message recu.', 'php/app/message_details.php?destination=4', 1, 4, 1, '2026-01-18 22:50:04'),
-(17, 'nouvelle demande d\'ami.', 'php/app/profil.php?id=4', 1, 4, 5, '2026-02-09 19:47:38'),
-(18, 'a accepté votre demande d\'ami.', 'php/app/profil.php?id=5', 1, 5, 4, '2026-02-09 19:48:12'),
-(19, 'nouveau message recu.', 'php/app/message_details.php?destination=5', 1, 5, 4, '2026-02-09 19:48:18');
+  `requester_user_id` int(11) NOT NULL,
+  `receiver_user_id` int(11) NOT NULL,
+  `notification_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -306,15 +240,6 @@ CREATE TABLE `as_planned` (
   `user_id` int(11) NOT NULL,
   `slot_name` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
-
---
--- Déchargement des données de la table `as_planned`
---
-
-INSERT INTO `as_planned` (`slot_id`, `user_id`, `slot_name`) VALUES
-(1, 2, 'Cours de Maths'),
-(2, 2, 'Révisions Partiel'),
-(3, 3, 'TP Java');
 
 -- --------------------------------------------------------
 
@@ -355,25 +280,32 @@ INSERT INTO `as_schedule` (`schedule_id`) VALUES
 -- Structure de la table `as_school_level`
 --
 
-DROP TABLE IF EXISTS `as_school_level`;
-CREATE TABLE IF NOT EXISTS `as_school_level` (
-  `level_id` int NOT NULL AUTO_INCREMENT,
-  `level_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  PRIMARY KEY (`level_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `as_school_level` (
+  `level_id` int(11) NOT NULL,
+  `level_name` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `as_school_level`
 --
 
 INSERT INTO `as_school_level` (`level_id`, `level_name`) VALUES
-(1, 'sixieme'),
-(2, 'cinquieme'),
-(3, 'quatrieme'),
-(4, 'troisieme'),
-(5, 'seconde'),
-(6, 'premiere'),
-(7, 'terminale');
+(1, 'Sixieme'),
+(2, 'Cinquieme'),
+(3, 'Quatrieme'),
+(4, 'Troisieme'),
+(5, 'Seconde'),
+(6, 'Premiere'),
+(7, 'Terminale'),
+(8, 'BUT'),
+(9, 'Licence'),
+(11, 'CAP'),
+(15, 'classe préparatoire'),
+(17, "Ecole d\'ingénieur"),
+(18, 'Master'),
+(19, 'BTS'),
+(20, 'PASS / LAS'),
+(21, 'Doctorat');
 
 -- --------------------------------------------------------
 
@@ -408,9 +340,8 @@ CREATE TABLE `as_study_group` (
   `group_id` int(11) NOT NULL,
   `group_name` varchar(100) NOT NULL,
   `description` varchar(255) DEFAULT NULL,
-  `creator_id` int NOT NULL,
-  PRIMARY KEY (`group_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=latin1;
+  `creator_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -418,12 +349,10 @@ CREATE TABLE `as_study_group` (
 -- Structure de la table `as_subject`
 --
 
-DROP TABLE IF EXISTS `as_subject`;
-CREATE TABLE IF NOT EXISTS `as_subject` (
-  `subject_id` int NOT NULL AUTO_INCREMENT,
-  `subject_name` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  PRIMARY KEY (`subject_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE `as_subject` (
+  `subject_id` int(11) NOT NULL,
+  `subject_name` varchar(30) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Déchargement des données de la table `as_subject`
@@ -439,7 +368,11 @@ INSERT INTO `as_subject` (`subject_id`, `subject_name`) VALUES
 (7, 'Géographie'),
 (8, 'Français'),
 (9, 'Anglais'),
-(10, 'Philosophie');
+(10, 'Philosophie'),
+(11, 'Droit'),
+(12, 'Économie / Gestion'),
+(13, 'Marketing / Communication'),
+(14, 'Comptabilité');
 
 -- --------------------------------------------------------
 
@@ -466,23 +399,15 @@ CREATE TABLE `as_user` (
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
   `account_type` varchar(50) NOT NULL,
-  PRIMARY KEY (`user_id`),
-  UNIQUE KEY `email` (`email`),
-  UNIQUE KEY `pseudo` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=latin1;
+  `new_account` tinyint(1) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_user`
 --
 
 INSERT INTO `as_user` (`user_id`, `email`, `username`, `password`, `account_type`, `new_account`) VALUES
-(1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin', 0),
-(2, 'alice@etudiant.fr', 'Alice_Student', '$2y$10$dummyHashAlice', 'user', 0),
-(3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user', 0),
-(4, 'blabla@mail.com', 'Blabla1', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve', 0),
-(5, 'a@a', 'a', '$2y$10$5qZOLE8c4jz0l8vc.XhIKe.vPzu58blnQSras7kXIqjbmWjTyoUnG', 'eleve', 0),
-(6, 'b@b', 'b', '$2y$10$ggj3JZPHk.gWwtl8fIbK5ummLoxMm1EW7u5zjsXvCb6Ke5JRahksu', 'eleve', 0),
-(7, 'c@c', 'c', '$2y$10$Wj6jf2I.ulO.QOZf4z9P7O50nrVqBpgYx3Q7qUfmJ/rS8FurlVh/2', 'eleve', 0);
+(1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin', 0);
 
 -- --------------------------------------------------------
 
@@ -494,10 +419,129 @@ CREATE TABLE `as_user_confirmation_code` (
   `code_id` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `code` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`code_id`),
-  UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=latin1;
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `as_doc_type`
+--
+ALTER TABLE `as_doc_type`
+  ADD PRIMARY KEY (`doc_type_id`);
+
+--
+-- Index pour la table `as_events_calendrier`
+--
+ALTER TABLE `as_events_calendrier`
+  ADD PRIMARY KEY (`id_event`);
+
+--
+-- Index pour la table `as_friendship`
+--
+ALTER TABLE `as_friendship`
+  ADD KEY `as_friendship_ibfk_1` (`user_id_1`),
+  ADD KEY `as_friendship_ibfk_2` (`user_id_2`);
+
+--
+-- Index pour la table `as_friend_request`
+--
+ALTER TABLE `as_friend_request`
+  ADD PRIMARY KEY (`friend_request_id`);
+
+--
+-- Index pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  ADD PRIMARY KEY (`message_id`);
+
+--
+-- Index pour la table `as_notification`
+--
+ALTER TABLE `as_notification`
+  ADD PRIMARY KEY (`notification_id`);
+
+--
+-- Index pour la table `as_planned`
+--
+ALTER TABLE `as_planned`
+  ADD PRIMARY KEY (`slot_id`,`user_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Index pour la table `as_school_level`
+--
+ALTER TABLE `as_school_level`
+  ADD PRIMARY KEY (`level_id`);
+
+--
+-- Index pour la table `as_slot`
+--
+ALTER TABLE `as_slot`
+  ADD PRIMARY KEY (`slot_id`);
+
+--
+-- Index pour la table `as_study_group`
+--
+ALTER TABLE `as_study_group`
+  ADD PRIMARY KEY (`group_id`);
+
+--
+-- Index pour la table `as_subject`
+--
+ALTER TABLE `as_subject`
+  ADD PRIMARY KEY (`subject_id`);
+
+--
+-- Index pour la table `as_user`
+--
+ALTER TABLE `as_user`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `pseudo` (`username`);
+
+--
+-- Index pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  ADD PRIMARY KEY (`code_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `as_doc_type`
+--
+ALTER TABLE `as_doc_type`
+  MODIFY `doc_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT pour la table `as_friend_request`
+--
+ALTER TABLE `as_friend_request`
+  MODIFY `friend_request_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_notification`
+--
+ALTER TABLE `as_notification`
+  MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_school_level`
+--
+ALTER TABLE `as_school_level`
+  MODIFY `level_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT pour la table `as_subject`
+--
+ALTER TABLE `as_subject`
+  MODIFY `subject_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- Contraintes pour les tables déchargées
