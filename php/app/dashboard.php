@@ -38,7 +38,7 @@ $user = $db->getUserById($_SESSION['user_id']);
 if(isset($user) && $user['new_account'] == 1){
     $_SESSION['new_account'] = true;
     echo '<script src="../../javascript/dashboardTuto.js?v=' . time() . '" defer></script>';
-    //$db -> setNotNewAccount($_SESSION['user_id']);
+    $db -> setNotNewAccount($_SESSION['user_id']);
 }
 ?>
 

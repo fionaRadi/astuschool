@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 const bubble = document.createElement('div');
                 bubble.className = 'tutorial-bubble';
                 bubble.innerHTML = `
-                    <img src="/astuschool/image/tuto/bonhommeAS.png" alt="Guide">
+                    <img src="../../image/tuto/bonhommeAS.png" alt="Guide">
                     <div>
                         <p>${step.message}</p>
                         <p style="font-size: 10px; color: #888; margin-top: 5px;">(Cliquez n'importe où pour continuer)</p>
