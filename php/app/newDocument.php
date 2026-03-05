@@ -1,5 +1,12 @@
 <?php include_once 'header.php';
 $db = new Mypdo();?> 
+
+<?php 
+if(isset($_SESSION['new_account']) && $_SESSION['new_account'] == true){
+    echo '<script src="../../javascript/creationDocTuto.js" defer></script>';
+}
+?>
+
 <main>
 <h1>Nouveau document</h1>
 <section class="panel">
