@@ -12,6 +12,7 @@ class Mypdo
     public function __construct()
     {
         try {
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "astuschool", "astuschool");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {

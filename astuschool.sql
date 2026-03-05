@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : jeu. 05 mars 2026 à 14:00
+-- Généré le : jeu. 05 mars 2026 à 15:22
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -427,6 +427,18 @@ CREATE TABLE `as_user_confirmation_code` (
 --
 
 --
+-- Index pour la table `as_calendar_event`
+--
+ALTER TABLE `as_calendar_event`
+  ADD PRIMARY KEY (`event_id`);
+
+--
+-- Index pour la table `as_document`
+--
+ALTER TABLE `as_document`
+  ADD PRIMARY KEY (`doc_id`);
+
+--
 -- Index pour la table `as_doc_type`
 --
 ALTER TABLE `as_doc_type`
@@ -452,6 +464,12 @@ ALTER TABLE `as_friend_request`
   ADD PRIMARY KEY (`friend_request_id`);
 
 --
+-- Index pour la table `as_library`
+--
+ALTER TABLE `as_library`
+  ADD PRIMARY KEY (`library_id`);
+
+--
 -- Index pour la table `as_message`
 --
 ALTER TABLE `as_message`
@@ -469,6 +487,18 @@ ALTER TABLE `as_notification`
 ALTER TABLE `as_planned`
   ADD PRIMARY KEY (`slot_id`,`user_id`),
   ADD KEY `user_id` (`user_id`);
+
+--
+-- Index pour la table `as_report`
+--
+ALTER TABLE `as_report`
+  ADD PRIMARY KEY (`id_report`);
+
+--
+-- Index pour la table `as_schedule`
+--
+ALTER TABLE `as_schedule`
+  ADD PRIMARY KEY (`schedule_id`);
 
 --
 -- Index pour la table `as_school_level`
@@ -495,6 +525,12 @@ ALTER TABLE `as_subject`
   ADD PRIMARY KEY (`subject_id`);
 
 --
+-- Index pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  ADD PRIMARY KEY (`token_id`);
+
+--
 -- Index pour la table `as_user`
 --
 ALTER TABLE `as_user`
@@ -514,10 +550,28 @@ ALTER TABLE `as_user_confirmation_code`
 --
 
 --
+-- AUTO_INCREMENT pour la table `as_calendar_event`
+--
+ALTER TABLE `as_calendar_event`
+  MODIFY `event_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_document`
+--
+ALTER TABLE `as_document`
+  MODIFY `doc_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `as_doc_type`
 --
 ALTER TABLE `as_doc_type`
   MODIFY `doc_type_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT pour la table `as_events_calendrier`
+--
+ALTER TABLE `as_events_calendrier`
+  MODIFY `id_event` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `as_friend_request`
@@ -526,10 +580,34 @@ ALTER TABLE `as_friend_request`
   MODIFY `friend_request_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT pour la table `as_library`
+--
+ALTER TABLE `as_library`
+  MODIFY `library_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+
+--
+-- AUTO_INCREMENT pour la table `as_message`
+--
+ALTER TABLE `as_message`
+  MODIFY `message_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `as_notification`
 --
 ALTER TABLE `as_notification`
   MODIFY `notification_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_report`
+--
+ALTER TABLE `as_report`
+  MODIFY `id_report` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_schedule`
+--
+ALTER TABLE `as_schedule`
+  MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT pour la table `as_school_level`
@@ -538,10 +616,40 @@ ALTER TABLE `as_school_level`
   MODIFY `level_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
+-- AUTO_INCREMENT pour la table `as_slot`
+--
+ALTER TABLE `as_slot`
+  MODIFY `slot_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT pour la table `as_study_group`
+--
+ALTER TABLE `as_study_group`
+  MODIFY `group_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `as_subject`
 --
 ALTER TABLE `as_subject`
   MODIFY `subject_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT pour la table `as_token`
+--
+ALTER TABLE `as_token`
+  MODIFY `token_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `as_user`
+--
+ALTER TABLE `as_user`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT pour la table `as_user_confirmation_code`
+--
+ALTER TABLE `as_user_confirmation_code`
+  MODIFY `code_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Contraintes pour les tables déchargées
