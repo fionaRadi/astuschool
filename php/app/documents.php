@@ -1,7 +1,13 @@
 <?php include 'header.php'; ?>
 
 <script src="../../javascript/document.js"></script>
-<script src="../../javascript/documentTuto.js" defer></script>
+
+<?php 
+if(isset($_SESSION['new_account']) && $_SESSION['new_account'] == true){
+    echo '<script src="../../javascript/documentTuto.js" defer></script>';
+}
+?>
+
 
 
 <body>
