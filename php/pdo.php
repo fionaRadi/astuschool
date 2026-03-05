@@ -12,12 +12,7 @@ class Mypdo
     public function __construct()
     {
         try {
-
-            //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
-
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029");            
-
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "astuschool", "605ab1f3cb3718f4701a22de80c7a00ecf03a6b9959eedab");
+            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "astuschool", "astuschool");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
