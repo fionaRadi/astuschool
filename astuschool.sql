@@ -1,5 +1,5 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `astuschool`
+-- Base de données : `p2410537`
 --
 
 -- --------------------------------------------------------
@@ -27,13 +27,11 @@ SET time_zone = "+00:00";
 -- Structure de la table `as_calendar_event`
 --
 
-DROP TABLE IF EXISTS `as_calendar_event`;
-CREATE TABLE IF NOT EXISTS `as_calendar_event` (
-  `event_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_calendar_event` (
+  `event_id` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
-  `date` date NOT NULL,
-  PRIMARY KEY (`event_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
+  `date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_calendar_event`
@@ -49,14 +47,11 @@ INSERT INTO `as_calendar_event` (`event_id`, `title`, `date`) VALUES
 -- Structure de la table `as_consulted`
 --
 
-DROP TABLE IF EXISTS `as_consulted`;
-CREATE TABLE IF NOT EXISTS `as_consulted` (
-  `user_id` int NOT NULL,
-  `doc_id` int NOT NULL,
-  `consult_date` datetime NOT NULL,
-  PRIMARY KEY (`user_id`,`doc_id`),
-  KEY `doc_id` (`doc_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_consulted` (
+  `user_id` int(11) NOT NULL,
+  `doc_id` int(11) NOT NULL,
+  `consult_date` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_consulted`
@@ -75,18 +70,16 @@ INSERT INTO `as_consulted` (`user_id`, `doc_id`, `consult_date`) VALUES
 -- Structure de la table `as_document`
 --
 
-DROP TABLE IF EXISTS `as_document`;
-CREATE TABLE IF NOT EXISTS `as_document` (
-  `doc_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_document` (
+  `doc_id` int(11) NOT NULL,
   `doc_name` varchar(50) NOT NULL,
-  `author_id` int NOT NULL,
-  `study_level_id` int NOT NULL,
-  `subject_id` int NOT NULL,
-  `doc_type_id` int NOT NULL,
-  `doc_date` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
-  `doc_content` text,
-  PRIMARY KEY (`doc_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=61 DEFAULT CHARSET=latin1;
+  `author_id` int(11) NOT NULL,
+  `study_level_id` int(11) NOT NULL,
+  `subject_id` int(11) NOT NULL,
+  `doc_type_id` int(11) NOT NULL,
+  `doc_date` timestamp NULL DEFAULT current_timestamp(),
+  `doc_content` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_document`
@@ -126,11 +119,10 @@ INSERT INTO `as_doc_type` (`doc_type_id`, `doc_type_name`) VALUES
 -- Structure de la table `as_events_calendrier`
 --
 
-DROP TABLE IF EXISTS `as_events_calendrier`;
-CREATE TABLE IF NOT EXISTS `as_events_calendrier` (
-  `id_event` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
-  `group_id` int DEFAULT NULL,
+CREATE TABLE `as_events_calendrier` (
+  `id_event` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `group_id` int(11) DEFAULT NULL,
   `titre` varchar(255) NOT NULL,
   `date` date NOT NULL,
   `heure_debut` time NOT NULL,
@@ -144,13 +136,10 @@ CREATE TABLE IF NOT EXISTS `as_events_calendrier` (
 -- Structure de la table `as_friendship`
 --
 
-DROP TABLE IF EXISTS `as_friendship`;
-CREATE TABLE IF NOT EXISTS `as_friendship` (
-  `user_id_1` int NOT NULL,
-  `user_id_2` int NOT NULL,
-  PRIMARY KEY (`user_id_1`,`user_id_2`),
-  KEY `user_id_2` (`user_id_2`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_friendship` (
+  `user_id_1` int(11) NOT NULL,
+  `user_id_2` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_friendship`
@@ -180,12 +169,11 @@ CREATE TABLE IF NOT EXISTS `as_friend_request` (
 -- Structure de la table `as_group_member`
 --
 
-DROP TABLE IF EXISTS `as_group_member`;
-CREATE TABLE IF NOT EXISTS `as_group_member` (
-  `user_id` int DEFAULT NULL,
-  `group_id` int DEFAULT NULL,
-  `accepted` int NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_group_member` (
+  `user_id` int(11) DEFAULT NULL,
+  `group_id` int(11) DEFAULT NULL,
+  `accepted` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -193,15 +181,13 @@ CREATE TABLE IF NOT EXISTS `as_group_member` (
 -- Structure de la table `as_library`
 --
 
-DROP TABLE IF EXISTS `as_library`;
-CREATE TABLE IF NOT EXISTS `as_library` (
-  `library_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_library` (
+  `library_id` int(11) NOT NULL,
   `name` varchar(255) DEFAULT NULL,
   `address` varchar(255) DEFAULT NULL,
   `latitude` double(10,6) NOT NULL,
-  `longitude` double(10,6) NOT NULL,
-  PRIMARY KEY (`library_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb3;
+  `longitude` double(10,6) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Déchargement des données de la table `as_library`
@@ -258,9 +244,8 @@ INSERT INTO `as_library` (`library_id`, `name`, `address`, `latitude`, `longitud
 -- Structure de la table `as_message`
 --
 
-DROP TABLE IF EXISTS `as_message`;
-CREATE TABLE IF NOT EXISTS `as_message` (
-  `message_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_message` (
+  `message_id` int(11) NOT NULL,
   `message_content` varchar(200) NOT NULL,
   `author_id` int DEFAULT NULL,
   `dest_id` int DEFAULT NULL,
@@ -316,14 +301,11 @@ INSERT INTO `as_notification` (`notification_id`, `notification_description`, `n
 -- Structure de la table `as_planned`
 --
 
-DROP TABLE IF EXISTS `as_planned`;
-CREATE TABLE IF NOT EXISTS `as_planned` (
-  `slot_id` int NOT NULL,
-  `user_id` int NOT NULL,
-  `slot_name` varchar(100) NOT NULL,
-  PRIMARY KEY (`slot_id`,`user_id`),
-  KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE `as_planned` (
+  `slot_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `slot_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_planned`
@@ -340,15 +322,13 @@ INSERT INTO `as_planned` (`slot_id`, `user_id`, `slot_name`) VALUES
 -- Structure de la table `as_report`
 --
 
-DROP TABLE IF EXISTS `as_report`;
-CREATE TABLE IF NOT EXISTS `as_report` (
-  `id_report` int NOT NULL AUTO_INCREMENT,
-  `id_sender` int NOT NULL,
-  `id_doc` int NOT NULL,
+CREATE TABLE `as_report` (
+  `id_report` int(11) NOT NULL,
+  `id_sender` int(11) NOT NULL,
+  `id_doc` int(11) NOT NULL,
   `cause` text NOT NULL,
-  `details` text,
-  PRIMARY KEY (`id_report`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=latin1;
+  `details` text DEFAULT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -356,11 +336,9 @@ CREATE TABLE IF NOT EXISTS `as_report` (
 -- Structure de la table `as_schedule`
 --
 
-DROP TABLE IF EXISTS `as_schedule`;
-CREATE TABLE IF NOT EXISTS `as_schedule` (
-  `schedule_id` int NOT NULL AUTO_INCREMENT,
-  PRIMARY KEY (`schedule_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
+CREATE TABLE `as_schedule` (
+  `schedule_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_schedule`
@@ -403,15 +381,13 @@ INSERT INTO `as_school_level` (`level_id`, `level_name`) VALUES
 -- Structure de la table `as_slot`
 --
 
-DROP TABLE IF EXISTS `as_slot`;
-CREATE TABLE IF NOT EXISTS `as_slot` (
-  `slot_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_slot` (
+  `slot_id` int(11) NOT NULL,
   `place` varchar(100) NOT NULL,
   `day` date NOT NULL,
   `hour` varchar(10) NOT NULL,
-  `type` varchar(20) NOT NULL,
-  PRIMARY KEY (`slot_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
+  `type` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Déchargement des données de la table `as_slot`
@@ -428,9 +404,8 @@ INSERT INTO `as_slot` (`slot_id`, `place`, `day`, `hour`, `type`) VALUES
 -- Structure de la table `as_study_group`
 --
 
-DROP TABLE IF EXISTS `as_study_group`;
-CREATE TABLE IF NOT EXISTS `as_study_group` (
-  `group_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_study_group` (
+  `group_id` int(11) NOT NULL,
   `group_name` varchar(100) NOT NULL,
   `description` varchar(255) DEFAULT NULL,
   `creator_id` int NOT NULL,
@@ -472,15 +447,12 @@ INSERT INTO `as_subject` (`subject_id`, `subject_name`) VALUES
 -- Structure de la table `as_token`
 --
 
-DROP TABLE IF EXISTS `as_token`;
-CREATE TABLE IF NOT EXISTS `as_token` (
-  `token_id` int NOT NULL AUTO_INCREMENT,
-  `user_id` int NOT NULL,
+CREATE TABLE `as_token` (
+  `token_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
   `token_value` varchar(255) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`token_id`),
-  UNIQUE KEY `user_id` (`user_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- --------------------------------------------------------
 
@@ -488,9 +460,8 @@ CREATE TABLE IF NOT EXISTS `as_token` (
 -- Structure de la table `as_user`
 --
 
-DROP TABLE IF EXISTS `as_user`;
-CREATE TABLE IF NOT EXISTS `as_user` (
-  `user_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_user` (
+  `user_id` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(100) NOT NULL,
@@ -504,14 +475,14 @@ CREATE TABLE IF NOT EXISTS `as_user` (
 -- Déchargement des données de la table `as_user`
 --
 
-INSERT INTO `as_user` (`user_id`, `email`, `username`, `password`, `account_type`) VALUES
-(1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin'),
-(2, 'alice@etudiant.fr', 'Alice_Student', '$2y$10$dummyHashAlice', 'user'),
-(3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user'),
-(4, 'blabla@mail.com', 'Blabla1', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve'),
-(5, 'a@a', 'a', '$2y$10$5qZOLE8c4jz0l8vc.XhIKe.vPzu58blnQSras7kXIqjbmWjTyoUnG', 'eleve'),
-(6, 'b@b', 'b', '$2y$10$ggj3JZPHk.gWwtl8fIbK5ummLoxMm1EW7u5zjsXvCb6Ke5JRahksu', 'eleve'),
-(7, 'c@c', 'c', '$2y$10$Wj6jf2I.ulO.QOZf4z9P7O50nrVqBpgYx3Q7qUfmJ/rS8FurlVh/2', 'eleve');
+INSERT INTO `as_user` (`user_id`, `email`, `username`, `password`, `account_type`, `new_account`) VALUES
+(1, 'modo@mail.fr', 'Administrateur', '$2y$10$LqbWIebIZx6IgtpqkPlB8OES1LnCSJ7JkD2XhEYBHCr6JKeNaw1ye', 'admin', 0),
+(2, 'alice@etudiant.fr', 'Alice_Student', '$2y$10$dummyHashAlice', 'user', 0),
+(3, 'bob@etudiant.fr', 'Bob_Revisions', '$2y$10$dummyHashBob', 'user', 0),
+(4, 'blabla@mail.com', 'Blabla1', '$2y$10$8uvSR3LlW4RduM7mMQXD2uoKUldCCbPrWjC1eCwEZ2811r.Q8yKxG', 'eleve', 0),
+(5, 'a@a', 'a', '$2y$10$5qZOLE8c4jz0l8vc.XhIKe.vPzu58blnQSras7kXIqjbmWjTyoUnG', 'eleve', 0),
+(6, 'b@b', 'b', '$2y$10$ggj3JZPHk.gWwtl8fIbK5ummLoxMm1EW7u5zjsXvCb6Ke5JRahksu', 'eleve', 0),
+(7, 'c@c', 'c', '$2y$10$Wj6jf2I.ulO.QOZf4z9P7O50nrVqBpgYx3Q7qUfmJ/rS8FurlVh/2', 'eleve', 0);
 
 -- --------------------------------------------------------
 
@@ -519,9 +490,8 @@ INSERT INTO `as_user` (`user_id`, `email`, `username`, `password`, `account_type
 -- Structure de la table `as_user_confirmation_code`
 --
 
-DROP TABLE IF EXISTS `as_user_confirmation_code`;
-CREATE TABLE IF NOT EXISTS `as_user_confirmation_code` (
-  `code_id` int NOT NULL AUTO_INCREMENT,
+CREATE TABLE `as_user_confirmation_code` (
+  `code_id` int(11) NOT NULL,
   `email` varchar(50) NOT NULL,
   `code` varchar(255) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,

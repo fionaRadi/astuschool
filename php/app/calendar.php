@@ -172,7 +172,11 @@ if(isset($_GET["id"])){
    const currentUserName = "<?= addslashes($_SESSION['username']) ?>";
 </script>
 <script src="../../javascript/calendar.js"></script>
-
+<?php 
+if(isset($_SESSION['new_account']) && $_SESSION['new_account'] == true){
+    echo '<script src="../../javascript/calendarTuto.js" defer></script>';
+}
+?>
 </body>
 </html>
 

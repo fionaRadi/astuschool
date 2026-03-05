@@ -1,6 +1,13 @@
 <?php include('header.php'); 
 $_SESSION["current_page"] = "messages";?>
 <script src="../../javascript/search_users.js"></script>
+<?php 
+if(isset($_SESSION['new_account']) && $_SESSION['new_account'] == true){
+    echo '<script src="../../javascript/messageTuto.js" defer></script>';
+    unset($_SESSION['new_account']);
+}
+?>
+
 <body>
 <h1>Messages</h1>
 <section class="panel">
@@ -13,7 +20,7 @@ $_SESSION["current_page"] = "messages";?>
         <div id="search-results-container">
         </div>
     </section>
-
+     <section class="msg">
     <h2>Messages</h2>
     <?php
     //$id_user = $db -> getUserByEmail($_SESSION["email"])["id_user"];
@@ -87,6 +94,7 @@ $_SESSION["current_page"] = "messages";?>
         echo "</section></a>";
     }
     ?>
+    </section>
 </section>
 </body>
 <?php include('footer.php'); ?>
