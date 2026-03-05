@@ -11,19 +11,19 @@ use PHPMailer\PHPMailer\Exception;
 
 class Mail {
     private $mail;
-    private $link = 'https://davin-unoratorical-disputatiously.ngrok-free.dev/astuschool/'; // base link to the website
+    private $link = 'http://134.209.24.31/'; // base link to the website
     private $sendMail = True;
 
     public function __construct(){
         $this->mail = new PHPMailer(true);  // Create a new instance. 'true' enables exceptions (detailed errors)
         try {
             $this->mail->isSMTP();                                            // Set mailer to use SMTP
-            $this->mail->Host       = 'smtp.gmail.com';                       // Gmail server
+            $this->mail->Host       = 'smtp-relay.brevo.com';                       // Gmail server
             $this->mail->SMTPAuth   = true;                                   // Enable SMTP authentication
-            $this->mail->Username   = 'astuschool@gmail.com';                  // Your Gmail address
-            $this->mail->Password   = 'mryt sfui wdoe obte';                  // YOUR APP PASSWORD (the 16-letter code)
+            $this->mail->Username   = 'a41612001@smtp-brevo.com';                  // Your Gmail address
+            $this->mail->Password   = '5jUzbph2LIKMfWdm';                  // YOUR APP PASSWORD (the 16-letter code)
             $this->mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;         // TLS encryption
-            $this->mail->Port       = 587;      
+            $this->mail->Port       = 2525;      
             $this->mail->setFrom('astuschool@gmail.com', 'AstuSchool');  
         } catch (Exception $e) {
             echo "Le message n'a pas pu être envoyé. Erreur Mailer : {$this->mail->ErrorInfo}";
