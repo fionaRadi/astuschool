@@ -15,9 +15,9 @@ class Mypdo
 
             //https://iutdoua-web.univ-lyon1.fr/phpmyadmin/
 
-            //$this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029");            
+            $this->bddLink = new PDO("mysql:host=iutdoua-web.univ-lyon1.fr;dbname=p2410537", "p2410537","765029");            
 
-            $this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
+            //$this->bddLink = new PDO("mysql:host=localhost;dbname=astuschool;charset=utf8", "root", "");
             $this->bddLink->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             die('Erreur de connexion PDO : ' . $e->getMessage());
@@ -596,9 +596,16 @@ class Mypdo
 
     // Sends a message to another user
     function addMessage($content, $authorId, $destId){
-        $sql = "INSERT INTO as_message(message_content,author_id,dest_id,message_read) VALUES (?,?,?,0)";
-        $stmt = $this->bddLink->prepare($sql);
-        return $stmt->execute([$content, $authorId, $destId]);
+        if(!str_contains($destId,"g")){
+            $sql = "INSERT INTO as_message(message_content,author_id,dest_id) VALUES (?,?,?)";
+            $stmt = $this->bddLink->prepare($sql);
+            return $stmt->execute([$content, $authorId, $destId]);}
+        else{
+            $sql = "INSERT INTO as_message(message_content,author_id,group_id) VALUES (?,?,?)";
+            $stmt = $this->bddLink->prepare($sql);
+            return $stmt->execute([$content, $authorId, substr($destId,1)]);
+        }
+        
     }
 
     // Retrieves and displays messages between two users
@@ -622,6 +629,22 @@ class Mypdo
         }
     }
 
+    function getGroupMessages($gid){
+        $userId = $this -> getUserByEmail($_SESSION["email"])["user_id"];
+        $req = $this -> getBddLink() -> prepare("SELECT * FROM as_message WHERE (group_id=?) ORDER BY message_date ASC");
+        $req -> bindparam(1, $gid);
+        $req -> execute();
+        $messages = $req->fetchAll();
+        foreach($messages as $row){
+            if($row["author_id"]!=$userId){
+                echo "<p class = msg_1 >".$row["message_content"]."</p></br>";
+            }
+            else{
+                echo "<p class = msg_2 >".$row["message_content"]."</p></br>";
+            }
+        }
+    }
+
     // Retrieves the list of users with whom a conversation exists
     function getConversations($id){
         $sql = "SELECT 
@@ -636,7 +659,7 @@ class Mypdo
                 INNER JOIN (
                     SELECT MAX(message_id) as max_id
                     FROM as_message
-                    WHERE author_id = ? OR dest_id = ?
+                    WHERE (author_id = ? OR dest_id = ?) AND group_id IS NULL
                     GROUP BY 
                         CASE 
                             WHEN author_id = ? THEN dest_id 
@@ -647,7 +670,12 @@ class Mypdo
         $req = $this -> bddLink -> prepare($sql);
         $req -> execute([$id, $id, $id, $id]);
         $res = $req->fetchAll();
-        return $res; 
+        $sql = "SELECT * FROM as_message m 
+        JOIN as_group_member g ON m.group_id = g.group_id WHERE user_id = ? AND accepted = 1 GROUP BY m.group_id";
+        $req = $this -> bddLink -> prepare($sql);
+        $req -> execute([$id]);
+        $res2 = $req->fetchAll();
+        return [$res,$res2]; 
     }
 
     // ---------------------------------------------------------
@@ -726,14 +754,25 @@ class Mypdo
         $stmt->execute();
         return $stmt->fetch();
     }
-    function addGroup($name,$creator_id){
-        $stmt = $this->bddLink->prepare("INSERT INTO as_study_group(group_name,creator_id) VALUES (?,?)");
+    function addGroup($name,$desc,$creator_id){
+        $stmt = $this->bddLink->prepare("INSERT INTO as_study_group(group_name,description,creator_id) VALUES (?,?,?)");
         $stmt->bindparam(1,$name);
-        $stmt->bindparam(2,$creator_id);
+        $stmt->bindparam(2,$desc);
+        $stmt->bindparam(3,$creator_id);
         $stmt->execute();
         $stmt = $this->bddLink->prepare("SELECT * FROM as_study_group WHERE group_name = ? ORDER BY group_name DESC");
         $stmt->bindparam(1,$name);
         $stmt->execute();
+        $groupline = $stmt->fetch();
+        $sql = "INSERT INTO as_message(message_content,author_id,group_id) VALUES (?,?,?)";
+        $stmt2 = $this->bddLink->prepare($sql);
+        $stmt2->execute(["Bienvenue dans le groupe ".$name.". Message du créateur du groupe :".$desc, $creator_id, $groupline["group_id"]]);
+        return $groupline;
+    }
+    function getGroupById($id){
+        $sql = "SELECT * FROM as_study_group WHERE group_id = ?";
+        $stmt = $this->bddLink->prepare($sql);
+        $stmt->execute([$id]);
         return $stmt->fetch();
     }
 
@@ -762,7 +801,7 @@ class Mypdo
 
     // Retrieves coordinates of libraries
     function getCoordonnees(){
-        $sql = "SELECT longitude, latitude, name FROM as_library";
+        $sql = "SELECT longitude, latitude, address, name FROM as_library";
         $res = $this->bddLink->query($sql);
         return $res->fetchAll(PDO::FETCH_ASSOC);
     }
