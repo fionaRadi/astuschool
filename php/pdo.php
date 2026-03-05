@@ -666,8 +666,16 @@ class Mypdo
         $req = $this -> bddLink -> prepare($sql);
         $req -> execute([$id, $id, $id, $id]);
         $res = $req->fetchAll();
-        $sql = "SELECT * FROM as_message m 
-        JOIN as_group_member g ON m.group_id = g.group_id WHERE user_id = ? AND accepted = 1 GROUP BY m.group_id";
+        $sql = "SELECT m.* 
+                FROM as_message m
+                INNER JOIN (
+                    SELECT MAX(m2.message_id) as max_id
+                    FROM as_message m2
+                    INNER JOIN as_group_member gm ON m2.group_id = gm.group_id
+                    WHERE gm.user_id = ? AND gm.accepted = 1
+                    GROUP BY m2.group_id
+                ) latest ON m.message_id = latest.max_id
+                ORDER BY m.message_date DESC";
         $req = $this -> bddLink -> prepare($sql);
         $req -> execute([$id]);
         $res2 = $req->fetchAll();
