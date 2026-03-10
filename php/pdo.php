@@ -768,7 +768,7 @@ class Mypdo
         $stmt->bindparam(1,$name);
         $stmt->execute();
         $groupline = $stmt->fetch();
-        $sql = "INSERT INTO as_message(message_content,author_id,group_id) VALUES (?,?,?)";
+        $sql = "INSERT INTO as_message(message_content,author_id,group_id,message_read) VALUES (?,?,?,0)";
         $stmt2 = $this->bddLink->prepare($sql);
         $stmt2->execute(["Bienvenue dans le groupe ".$name.". Message du créateur du groupe :".$desc, $creator_id, $groupline["group_id"]]);
         return $groupline;
