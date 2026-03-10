@@ -13,7 +13,8 @@ if(isset($_POST["content"])){
             $db->addNotification($userId, $friendId,'php/app/message_details.php?destination='.$userId, 'nouveau message recu.');
         }else{
             $sql = "SELECT * FROM as_group_member WHERE group_id = ? AND accepted = 1";
-            $stmt = $this->bddLink->prepare($sql);
+            $bddLink = $db->getBddLink();
+            $stmt = $bddLink->prepare($sql);
             $stmt->execute([substr($friendId,1)]);
             $members = $stmt -> fetchAll();
             foreach($members as $row){
