@@ -51,7 +51,14 @@ if(isset($_POST["content"])){
         </form>
     </section>
     <script>
-        // On transmet l'ID de l'utilisateur connecté au JavaScript
+        function scrollToBottom() {
+            const msgContainer = document.querySelector('.msg');
+            if (msgContainer) {
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            }
+        }
+
+        window.addEventListener('load', scrollToBottom);
         const myId = <?php echo $_SESSION['user_id']; ?>;
     </script>
     <script src="../../javascript/refrech_message.js"></script>

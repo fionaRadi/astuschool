@@ -1,12 +1,11 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const wsUrl = 'ws://localhost:8080';
+document.addEventListener('DOMContentLoaded', functon() {
+    const wsUrl = 'ws://134.209.24.31:8080';
     const msgContainer = document.querySelector('.msg');
     
     const urlParams = new URLSearchParams(window.location.search);
     const destinationId = urlParams.get('destination');
     if (!destinationId) return;
     let conn;
-
     function initWebSocket() {
         conn = new WebSocket(wsUrl);
 

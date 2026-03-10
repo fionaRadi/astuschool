@@ -498,7 +498,7 @@ h1 {
 .msg {
   display: flex;
   flex-direction: column;
-  overflow-y: scroll;
+  overflow-y: auto;
   height: 25vw;
 }
 

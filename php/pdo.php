@@ -593,11 +593,11 @@ class Mypdo
     // Sends a message to another user
     function addMessage($content, $authorId, $destId){
         if(!str_contains($destId,"g")){
-            $sql = "INSERT INTO as_message(message_content,author_id,dest_id) VALUES (?,?,?)";
+            $sql = "INSERT INTO as_message(message_content,author_id,dest_id,message_read) VALUES (?,?,?,0)";
             $stmt = $this->bddLink->prepare($sql);
             return $stmt->execute([$content, $authorId, $destId]);}
         else{
-            $sql = "INSERT INTO as_message(message_content,author_id,group_id) VALUES (?,?,?)";
+            $sql = "INSERT INTO as_message(message_content,author_id,group_id,message_read) VALUES (?,?,?,0)";
             $stmt = $this->bddLink->prepare($sql);
             return $stmt->execute([$content, $authorId, substr($destId,1)]);
         }
